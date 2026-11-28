@@ -160,20 +160,12 @@ collections:
                 label_singular: Foto
                 widget: list
                 summary: '{{fields.descripcion}}'
+                hint: 'Se muestran en un carrusel, en el orden de esta lista. Use fotos horizontales.'
                 fields:
                   - { name: imagen, label: Foto, widget: image, choose_url: false,
                       hint: 'Solo fotos con autorización de imagen de las personas que aparecen.' }
                   - { name: descripcion, label: Descripción de la foto, widget: string,
-                      hint: 'Diga qué se ve, para personas que usan lector de pantalla.' }
-                  - name: tamano
-                    label: Tamaño
-                    widget: select
-                    default: normal
-                    options:
-                      - { label: Normal, value: normal }
-                      - { label: Ancha, value: wide }
-                      - { label: Alta, value: tall }
-                      - { label: Todo el ancho, value: full }
+                      hint: 'Se muestra sobre la foto. Diga qué se ve, en una frase corta.' }
           - name: contacto
             label: Contacto
             widget: object

@@ -47,10 +47,6 @@ body { font-size: 17px; line-height: 1.7; }
 .dlg-body h2 { font-size: 26px; }
 .dlg-body .desc { font-size: 17px; }
 .dlg-nav .btn { min-height: 48px; }
-.g-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; gap: 16px; }
-.g-item { aspect-ratio: 4 / 3; }
-.g-item.wide, .g-item.full, .g-item.tall { grid-column: auto; grid-row: auto; }
-@media (max-width: 767px) { .g-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: auto; gap: 12px; } }
 .contact-item .lbl { font-size: 14px; letter-spacing: .3px; }
 .contact-item .val { font-size: 18px; }
 .copy { font-size: 15px; min-height: 48px; }
