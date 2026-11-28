@@ -16,10 +16,10 @@
     },
     {
       "id": "incubacion",
-      "titulo": "Programa de Incubación y Pre-incubación",
-      "texto": "El camino para validar tu idea y acceder a capital semilla.",
+      "titulo": "Incubación y preincubación",
+      "texto": "Un camino en dos pasos: el Taller de Pre-incubación para validar tu idea y Catalitec para acceder a capital semilla.",
       "filtro": "Incubación",
-      "etiqueta": "Incubación y Pre-incubación"
+      "etiqueta": "Incubación y preincubación"
     },
     {
       "id": "asesorias",
@@ -30,7 +30,7 @@
     },
     {
       "id": "charlas",
-      "titulo": "Charlas y Talleres",
+      "titulo": "Charlas y talleres",
       "texto": "Espacios para aprender con personas expertas.",
       "filtro": "Charlas y talleres",
       "etiqueta": "Charlas y talleres"

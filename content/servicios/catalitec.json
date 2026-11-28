@@ -1,6 +1,6 @@
 {
   "visible": true,
-  "orden": 50,
+  "orden": 60,
   "area": "incubacion",
   "titulo": "Catalitec",
   "nombre_completo": "Incubación y capital semilla Catalitec",
@@ -40,7 +40,7 @@
         "Contrapartida del 10 % en efectivo.",
         "Dirigido a proyectos con énfasis en ciencia y tecnología.",
         "Se abre por convocatorias: consulta por la próxima ronda.",
-        "Dirigido a proyectos con un componente científico o tecnológico."
+        "Antes de postular, te recomendamos completar el Taller de Pre-incubación. No es obligatorio, pero es un paso importante para preparar tu proyecto."
       ]
     }
   ]

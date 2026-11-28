@@ -1,13 +1,13 @@
 {
   "visible": true,
-  "orden": 60,
+  "orden": 50,
   "area": "incubacion",
   "titulo": "Taller de Pre-incubación",
   "nombre_completo": "Taller de Pre-incubación",
   "subtitulo": "Valida tu modelo de negocio",
   "etiqueta": "Taller",
   "cinta": "",
-  "descripcion": "Primer paso de la ruta de incubación para equipos sin proceso previo: validas tu modelo de negocio y preparas tu proyecto para una eventual postulación a fondos.",
+  "descripcion": "Primer paso de la ruta de incubación para equipos sin proceso previo: validas tu modelo de negocio y preparas tu proyecto para postular a Catalitec.",
   "imagen": "/assets/img/preincubacion.jpg",
   "posicion_imagen": "center 40%",
   "pie_foto": "Modalidad: virtual",
@@ -38,6 +38,7 @@
         "₡20.000 + 2 % de IVA por equipo, pago único.",
         "Certificado digital para cada integrante.",
         "Puedes participar solo o en equipo.",
+        "Es el paso previo recomendado para postular a Catalitec. No es obligatorio, pero te ayuda a llegar con tu proyecto mejor preparado.",
         "Completarlo no garantiza fondos. Consulta por las próximas fechas."
       ]
     }
