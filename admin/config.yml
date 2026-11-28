@@ -92,7 +92,7 @@ collections:
             summary: '{{fields.titulo}}'
             fields:
               - { name: titulo, label: Título, widget: string }
-              - { name: texto, label: Texto, widget: text }
+              - { name: texto, label: Texto, widget: text, hint: 'Deje una línea en blanco para separar párrafos.' }
           - name: lista
             label: Lista de puntos
             summary: '{{fields.titulo}}'
@@ -148,7 +148,7 @@ collections:
             widget: object
             fields:
               - { name: titulo, label: Título, widget: string }
-              - { name: texto, label: Texto, widget: text }
+              - { name: texto, label: Texto, widget: text, hint: 'Deje una línea en blanco para separar párrafos.' }
           - name: galeria
             label: Galería
             widget: object
