@@ -28,6 +28,10 @@ function cssPos(pos) {
   return /^[a-z0-9 .%-]{1,40}$/i.test(p) ? p : 'center 50%';
 }
 const soloDigitos = s => String(s || '').replace(/\D/g, '');
+/* Una línea en blanco dentro de un texto separa párrafos */
+const parrafos = (texto, sangria) => String(texto || '').split(/\n\s*\n/)
+  .map(t => t.trim()).filter(Boolean)
+  .map(t => `${sangria}<p>${esc(t)}</p>`).join('\n');
 
 /* ---------- Validación: los errores detienen la publicación ---------- */
 export function validar({ sitio, secciones, servicios }) {
@@ -63,7 +67,7 @@ function detalleHtml(bloques = []) {
   for (const b of bloques) {
     if (b.titulo && b.titulo !== ultimoTitulo) out.push(`                <h4>${esc(b.titulo)}</h4>`);
     ultimoTitulo = b.titulo;
-    if (b.type === 'parrafo') out.push(`                <p>${esc(b.texto)}</p>`);
+    if (b.type === 'parrafo') out.push(parrafos(b.texto, '                '));
     else if (b.type === 'lista') {
       out.push('                <ul>');
       for (const p of b.puntos || []) out.push(`                  <li>${esc(p)}</li>`);
@@ -136,6 +140,7 @@ ${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo)).
       `            <li class="c-slide"><figure><div class="c-img" aria-hidden="true" style="${esc('--img: ' + cssUrl(f.imagen))}"></div><figcaption>${esc(f.descripcion)}</figcaption></figure></li>`
     ).join('\n'),
     indice: visibles.map(s => `            <li><a href="#${esc(s.id)}">${esc(s.nombre_completo)}</a></li>`).join('\n'),
+    catalogo_texto: parrafos(sitio.catalogo.texto, '        '),
     portada_estilo: esc(sitio.portada.imagen ? '--img-hero: ' + cssUrl(sitio.portada.imagen) : ''),
     contacto_estilo: esc(sitio.contacto.imagen ? '--img-contacto: ' + cssUrl(sitio.contacto.imagen) : '')
   };
