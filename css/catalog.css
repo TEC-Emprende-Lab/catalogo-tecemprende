@@ -77,12 +77,10 @@ dialog .dlg-img { background-position: var(--pos, center); }
 .site-header { transition: box-shadow .25s; }
 .site-header.scrolled { box-shadow: 0 4px 18px rgba(26, 22, 18, .1); }
 .thumb { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.g-item { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
 @media (hover: hover) and (pointer: fine) {
   .card { transition: border-color .15s, box-shadow .25s, transform .25s cubic-bezier(.2, .7, .2, 1); }
   .card:hover { transform: translateY(-4px); }
   .card:hover .thumb { transform: scale(1.06); }
-  .g-item:hover { transform: scale(1.025); box-shadow: 0 10px 26px rgba(26, 22, 18, .18); }
 }
 dialog[open] { animation: dlgIn .22s cubic-bezier(.2, .8, .2, 1); }
 dialog[open]::backdrop { animation: fadeIn .2s ease; }

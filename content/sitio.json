@@ -15,33 +15,27 @@
     "fotos": [
       {
         "imagen": "/assets/img/g1.jpg",
-        "descripcion": "Entrega de reconocimientos en la feria de emprendimientos",
-        "tamano": "wide"
+        "descripcion": "Entrega de reconocimientos en la feria de emprendimientos"
       },
       {
         "imagen": "/assets/img/g2.jpg",
-        "descripcion": "Equipo trabajando con computadoras durante un evento",
-        "tamano": "normal"
+        "descripcion": "Equipo trabajando con computadoras durante un evento"
       },
       {
         "imagen": "/assets/img/g3.jpg",
-        "descripcion": "Vitrina con trofeos y reconocimientos en el espacio del Lab",
-        "tamano": "tall"
+        "descripcion": "Vitrina con trofeos y reconocimientos en el espacio del Lab"
       },
       {
         "imagen": "/assets/img/g4.jpg",
-        "descripcion": "Participantes frente a un afiche en la feria de emprendimientos",
-        "tamano": "wide"
+        "descripcion": "Participantes frente a un afiche en la feria de emprendimientos"
       },
       {
         "imagen": "/assets/img/g5.jpg",
-        "descripcion": "Demostración de un dron en el campus",
-        "tamano": "normal"
+        "descripcion": "Demostración de un dron en el campus"
       },
       {
         "imagen": "/assets/img/g6.jpg",
-        "descripcion": "Edificio de TEC Emprende Lab visto desde el parqueo",
-        "tamano": "full"
+        "descripcion": "Edificio de TEC Emprende Lab visto desde el parqueo"
       }
     ]
   },

@@ -10,7 +10,6 @@ const AREAS_CLASE = {
   tecnico: 'svc-tec', cursos: 'svc-cursos', incubacion: 'svc-inc',
   asesorias: 'svc-ase', charlas: 'svc-cha', alquiler: 'svc-alq'
 };
-const TAMANOS = ['normal', 'wide', 'tall', 'full'];
 
 export function esc(v) {
   return String(v ?? '')
@@ -133,10 +132,9 @@ ${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo)).
 
           </div>
         </section>`).join('\n\n'),
-    fotos: (sitio.galeria.fotos || []).map(f => {
-      const t = TAMANOS.includes(f.tamano) ? f.tamano : 'normal';
-      return `          <div class="g-item${t === 'normal' ? '' : ' ' + t}" role="img" aria-label="${esc(f.descripcion)}" style="${esc('--img: ' + cssUrl(f.imagen))}"></div>`;
-    }).join('\n'),
+    fotos: (sitio.galeria.fotos || []).map(f =>
+      `            <li class="c-slide"><figure><div class="c-img" aria-hidden="true" style="${esc('--img: ' + cssUrl(f.imagen))}"></div><figcaption>${esc(f.descripcion)}</figcaption></figure></li>`
+    ).join('\n'),
     indice: visibles.map(s => `            <li><a href="#${esc(s.id)}">${esc(s.nombre_completo)}</a></li>`).join('\n'),
     portada_estilo: esc(sitio.portada.imagen ? '--img-hero: ' + cssUrl(sitio.portada.imagen) : ''),
     contacto_estilo: esc(sitio.contacto.imagen ? '--img-contacto: ' + cssUrl(sitio.contacto.imagen) : '')
