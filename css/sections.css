@@ -47,7 +47,7 @@
 
 @media (max-width: 767px) {
   .container { padding: 0 16px; }
-  .top-nav a:not(.btn) { display: none; }
+  .top-nav a { display: none; }
   .hero .container { padding-top: 56px; padding-bottom: 52px; }
   .result-count { margin-left: 0; width: 100%; }
   .search { max-width: none; flex-basis: 100%; }

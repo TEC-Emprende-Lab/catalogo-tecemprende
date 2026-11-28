@@ -6,11 +6,17 @@
   html { scroll-padding-top: calc(var(--header-h) + 12px); }
   body { font-size: 16px; }
   .brand-logo { height: 28px; }
-  .brand span { font-size: 10.5px; }
+  .topbar { font-size: 12.5px; }
+  .topbar .container { justify-content: center; min-height: 36px; }
+  .topbar-list { justify-content: center; gap: 4px 18px; }
+  .topbar-list .tb-dir, .tb-label, .topbar-inst { display: none; }
+  .site-header .container { gap: 8px; }
 }
 @media (max-width: 479px) {
-  .brand span { display: none; }
-  .top-nav .btn { min-height: 40px; padding: 6px 14px; }
+  .social { width: 36px; height: 36px; }
+  .social .icon { width: 18px; height: 18px; }
+  .header-actions { gap: 6px; }
+  .header-actions .btn-pill { min-height: 40px; padding: 6px 14px; }
   .hero .container { padding-top: 40px; padding-bottom: 40px; }
   .hero h1 { font-size: 32px; }
   .hero .lead { font-size: 16px; margin-top: 14px; }
