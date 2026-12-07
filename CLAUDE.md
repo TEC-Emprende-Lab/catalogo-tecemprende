@@ -3,7 +3,7 @@
 Página estática (HTML, CSS y JS puros) que presenta los servicios del Lab. Se muestra en ferias y se incrusta en Google Sites. Se publica en Vercel desde este repositorio (`TEC-Emprende-Lab/catalogo-tecemprende`, rama `main`).
 
 ## Reglas del proyecto
-- Idioma: español de Costa Rica, tono formal pero cercano. Sin emojis.
+- Idioma: español de Costa Rica con voseo (Conocé, Elegí, podés, tenés), tono respetuoso y cercano. Sin emojis.
 - Solo servicios reales; no inventar precios, fechas ni condiciones. Si falta un dato, decir "por anunciarse" o "por consulta".
 - Sin año de creación, sin "áreas de trabajo", sin conteo de servicios, sin estados con fecha (ediciones, "próximamente").
 - El énfasis en ciencia y tecnología aplica solo a la incubación con Catalitec; el resto es abierto al público.

@@ -7,7 +7,7 @@
   "subtitulo": "Para tu emprendimiento",
   "etiqueta": "Asesoría",
   "cinta": "",
-  "descripcion": "Recibe acompañamiento a la medida de tu emprendimiento, según lo que necesites en este momento.",
+  "descripcion": "Recibí acompañamiento a la medida de tu emprendimiento, según lo que necesités en este momento.",
   "imagen": "/assets/img/g4.jpg",
   "posicion_imagen": "center 40%",
   "pie_foto": "Acompañamiento a tu medida",
@@ -30,8 +30,8 @@
       "type": "lista",
       "titulo": "Cómo funciona",
       "puntos": [
-        "Nos cuentas qué necesita tu emprendimiento.",
-        "El equipo define contigo el alcance de la asesoría y su costo, que depende de tus necesidades."
+        "Nos contás qué necesita tu emprendimiento.",
+        "El equipo define con vos el alcance de la asesoría y su costo, que depende de tus necesidades."
       ]
     }
   ]

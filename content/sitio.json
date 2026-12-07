@@ -7,7 +7,7 @@
   },
   "catalogo": {
     "titulo": "Servicios disponibles",
-    "texto": "Conoce lo que ofrecemos para acompañarte en cada etapa de tu emprendimiento. Toca un servicio para ver qué incluye.\n\nTodos están abiertos al público en general; solo la incubación con Catalitec está dirigida a proyectos con énfasis en ciencia y tecnología."
+    "texto": "Conocé lo que ofrecemos para acompañarte en cada etapa de tu emprendimiento. Tocá un servicio para ver qué incluye.\n\nTodos están abiertos al público en general; solo la incubación con Catalitec está dirigida a proyectos con énfasis en ciencia y tecnología."
   },
   "galeria": {
     "titulo": "El Lab en acción",
@@ -40,8 +40,8 @@
     ]
   },
   "contacto": {
-    "titulo": "Habla con el equipo",
-    "texto": "Escríbenos para conocer fechas, costos y requisitos de cada servicio.",
+    "titulo": "Hablá con el equipo",
+    "texto": "Escribinos para conocer fechas, costos y requisitos de cada servicio.",
     "correo": "tecemprendelab@itcr.ac.cr",
     "telefono": "2550-9270",
     "whatsapp": "8748-6464",
@@ -55,6 +55,6 @@
     "linea": "TEC Emprende Lab · Instituto Tecnológico de Costa Rica",
     "sitio_web": "https://www.tec.ac.cr/tec-emprende-lab",
     "instagram": "https://www.instagram.com/tecemprendelab/",
-    "nota": "Costos y fechas pueden cambiar. Confirma con el equipo antes de planificar."
+    "nota": "Costos y fechas pueden cambiar. Confirmá con el equipo antes de planificar."
   }
 }

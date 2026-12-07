@@ -30,8 +30,8 @@
     }
   ],
   "incluye": "Herramientas útiles de la mano de profesionales con experiencia en cada área.",
-  "beca_titulo": "¿Eres persona beneficiaria del IMAS y necesitas apoyo económico?",
-  "beca_texto": "Contáctanos y te ayudamos con la documentación para solicitar una beca en nuestros programas.",
+  "beca_titulo": "¿Sos persona beneficiaria del IMAS y necesitás apoyo económico?",
+  "beca_texto": "Contactanos y te ayudamos con la documentación para solicitar una beca en nuestros programas.",
   "calendly": "",
   "detalle": [
     {
@@ -63,7 +63,7 @@
           "numero": "Módulo 1",
           "nombre": "Liderazgo e innovación",
           "meta": "84 horas · 7 semanas · 2 cursos · Sin requisitos previos",
-          "objetivo": "Parte de ti y de tu entorno: revisas tu perfil como persona emprendedora, conoces quién te puede apoyar y aprendes a detectar oportunidades reales.",
+          "objetivo": "Partís de vos y de tu entorno: revisás tu perfil como persona emprendedora, conocés quién te puede apoyar y aprendés a detectar oportunidades reales.",
           "cursos": [
             {
               "nombre": "TGE-001 · Liderazgo emprendedor y ecosistema empresarial",
@@ -79,7 +79,7 @@
             {
               "nombre": "TGE-002 · Innovación aplicada y generación de oportunidades",
               "meta": "3 h de clase y 3 h extraclase por semana · Requisito: ninguno",
-              "descripcion": "Herramientas prácticas de creatividad e innovación para mejorar lo que ya haces o abrir nuevas líneas.",
+              "descripcion": "Herramientas prácticas de creatividad e innovación para mejorar lo que ya hacés o abrir nuevas líneas.",
               "temas": [
                 "Creatividad, ideación e innovación en productos, servicios y procesos.",
                 "Herramientas de innovación como design thinking y lean startup.",
@@ -94,12 +94,12 @@
           "numero": "Módulo 2",
           "nombre": "Modelo de negocio y clientes",
           "meta": "84 horas · 7 semanas · 2 cursos · Requisito: módulo 1",
-          "objetivo": "Ordenas tu negocio en papel y lo contrastas con el mercado: qué ofreces, a quién y por qué te elegirían.",
+          "objetivo": "Ordenás tu negocio en papel y lo contrastás con el mercado: qué ofrecés, a quién y por qué te elegirían.",
           "cursos": [
             {
               "nombre": "TGE-003 · Diseño y validación de modelos de negocio",
               "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-001 y TGE-002",
-              "descripcion": "Estructura tu negocio con el modelo Canvas y valida tus supuestos antes de invertir más.",
+              "descripcion": "Estructurá tu negocio con el modelo Canvas y validá tus supuestos antes de invertir más.",
               "temas": [
                 "Fundamentos de administración y direccionamiento estratégico: propósito, visión y valores.",
                 "Propuesta de valor y segmentos de clientes.",
@@ -110,7 +110,7 @@
             {
               "nombre": "TGE-004 · Gestión comercial y experiencia del cliente",
               "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-001 y TGE-002",
-              "descripcion": "Entiende mejor a tus clientes y mejora cómo les vendes, los atiendes y los fidelizas.",
+              "descripcion": "Entendé mejor a tus clientes y mejorá cómo les vendés, los atendés y los fidelizás.",
               "temas": [
                 "Segmentación, necesidades y expectativas del cliente.",
                 "Proceso de venta, puntos de contacto y satisfacción.",
@@ -125,12 +125,12 @@
           "numero": "Módulo 3",
           "nombre": "Marketing y operación",
           "meta": "84 horas · 7 semanas · 2 cursos · Requisito: módulo 2",
-          "objetivo": "Llevas el negocio a la práctica: cómo te das a conocer, cómo vendes en digital y cómo funciona tu operación día a día.",
+          "objetivo": "Llevás el negocio a la práctica: cómo te das a conocer, cómo vendés en digital y cómo funciona tu operación día a día.",
           "cursos": [
             {
               "nombre": "TGE-005 · Marketing digital y herramientas tecnológicas",
               "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-003 y TGE-004",
-              "descripcion": "Elige las herramientas digitales y tradicionales que mejor funcionan para tu mercado y úsalas con criterio.",
+              "descripcion": "Elegí las herramientas digitales y tradicionales que mejor funcionan para tu mercado y usalas con criterio.",
               "temas": [
                 "Presencia digital, estrategia y calendario de contenidos.",
                 "Marketing de contenidos y redes sociales para negocios.",
@@ -142,7 +142,7 @@
             {
               "nombre": "TGE-006 · Gestión operativa y cadena de suministro",
               "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-003 y TGE-004",
-              "descripcion": "Organiza la producción o el servicio, las compras, los inventarios y la entrega al cliente.",
+              "descripcion": "Organizá la producción o el servicio, las compras, los inventarios y la entrega al cliente.",
               "temas": [
                 "Procesos operativos y planificación de la producción o del servicio.",
                 "Planificación de compras, clasificación de proveedores y órdenes de compra.",
@@ -157,12 +157,12 @@
           "numero": "Módulo 4",
           "nombre": "Finanzas y legal",
           "meta": "84 horas · 7 semanas · 2 cursos · Requisito: módulo 3",
-          "objetivo": "Pones en orden los números y los papeles del negocio para tomar decisiones con información y cumplir con la normativa.",
+          "objetivo": "Ponés en orden los números y los papeles del negocio para tomar decisiones con información y cumplir con la normativa.",
           "cursos": [
             {
               "nombre": "TGE-007 · Finanzas para la toma de decisiones",
               "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-005 y TGE-006",
-              "descripcion": "Aprende a registrar, calcular y leer los números de tu negocio.",
+              "descripcion": "Aprendé a registrar, calcular y leer los números de tu negocio.",
               "temas": [
                 "Fundamentos contables, registro de ingresos, costos y gastos con herramientas digitales.",
                 "Costeo y fijación de precios, y punto de equilibrio.",
@@ -173,7 +173,7 @@
             {
               "nombre": "TGE-008 · Gestión legal y formalización",
               "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-005 y TGE-006",
-              "descripcion": "Conoce qué requisitos aplican a tu emprendimiento y cómo formalizarlo.",
+              "descripcion": "Conocé qué requisitos aplican a tu emprendimiento y cómo formalizarlo.",
               "temas": [
                 "Formas de operación: persona física y persona jurídica.",
                 "Permisos, patentes, uso de suelo y Ley 7600.",
@@ -189,7 +189,7 @@
           "numero": "Módulo 5",
           "nombre": "Crecimiento",
           "meta": "63 horas · 7 semanas · 1 curso (6 horas de clase por semana) · Requisito: módulo 4",
-          "objetivo": "Integras lo aprendido para decidir hacia dónde crece tu negocio y cómo financiarlo.",
+          "objetivo": "Integrás lo aprendido para decidir hacia dónde crece tu negocio y cómo financiarlo.",
           "cursos": [
             {
               "nombre": "TGE-009 · Gestión del crecimiento y escalabilidad",
@@ -210,7 +210,7 @@
           "numero": "Módulo 6",
           "nombre": "Laboratorio integrador",
           "meta": "63 horas · 7 semanas · 1 curso (6 horas de clase por semana) · Requisito: módulo 5",
-          "objetivo": "Cierras el técnico presentando tu emprendimiento con criterios técnicos, comerciales, operativos, financieros y legales.",
+          "objetivo": "Cerrás el técnico presentando tu emprendimiento con criterios técnicos, comerciales, operativos, financieros y legales.",
           "cursos": [
             {
               "nombre": "TGE-010 · Laboratorio de emprendimientos y negociación",
@@ -237,7 +237,7 @@
         "Módulos 1 a 4: dos cursos por módulo, de 42 horas cada uno (3 horas de clase y 3 extraclase por semana).",
         "Módulos 5 y 6: un curso por módulo, de 63 horas (6 horas de clase y 3 extraclase por semana).",
         "Precio: por anunciarse.",
-        "Si eres persona beneficiaria del IMAS y necesitas apoyo económico, contáctanos: te ayudamos con la documentación para solicitar una beca en nuestros programas.",
+        "Si sos persona beneficiaria del IMAS y necesitás apoyo económico, contactanos: te ayudamos con la documentación para solicitar una beca en nuestros programas.",
         "Se avanza por módulos: cada uno tiene como requisito el anterior.",
         "Requisito de ingreso: II Ciclo de Educación General Básica aprobado.",
         "Para aprobar cada curso se requiere una nota mínima de 70. Al completar el plan se otorga el diploma de Técnico en Gestión y Desarrollo de Emprendimientos (nivel Técnico 1).",

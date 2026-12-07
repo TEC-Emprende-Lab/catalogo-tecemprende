@@ -7,7 +7,7 @@
   "subtitulo": "Espacios de TEC Emprende Lab",
   "etiqueta": "Espacio",
   "cinta": "",
-  "descripcion": "Consulta con el equipo la disponibilidad y las condiciones para alquilar un espacio de TEC Emprende Lab para tu actividad.",
+  "descripcion": "Consultá con el equipo la disponibilidad y las condiciones para alquilar un espacio de TEC Emprende Lab para tu actividad.",
   "imagen": "/assets/img/contacto.jpg",
   "posicion_imagen": "center 50%",
   "pie_foto": "Campus Tecnológico Central",
@@ -34,7 +34,7 @@
       "type": "lista",
       "titulo": "Cómo solicitarlo",
       "puntos": [
-        "Escríbenos por WhatsApp o correo, o llámanos, e indícanos la fecha, el horario y el tipo de actividad.",
+        "Escribinos por WhatsApp o correo, o llamanos, e indicanos la fecha, el horario y el tipo de actividad.",
         "El equipo confirma la disponibilidad, la tarifa y las condiciones de uso."
       ]
     }
