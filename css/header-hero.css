@@ -37,8 +37,6 @@
 .hero h1 { margin: 0; max-width: 760px; font-size: clamp(36px, 6vw, 58px); font-weight: 700; line-height: 1.08; letter-spacing: -.6px; }
 .hero .lead { margin: 18px 0 0; max-width: 620px; font-size: clamp(17px, 2.2vw, 21px); font-weight: 300; }
 .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-actions .btn-ghost-light { border-color: rgba(255, 255, 255, .55); color: #fff; }
-.hero-actions .btn-ghost-light:hover { background: rgba(255, 255, 255, .14); border-color: #fff; }
 .hero-stats { margin: 44px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 40px; }
 .hero-stats li { display: flex; flex-direction: column; }
 .hero-stats strong { font-size: 28px; font-weight: 600; line-height: 1.2; }

@@ -4,18 +4,16 @@
 /* ---------- Guirnalda con luces ---------- */
 .guirnalda { position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 34px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath stroke='%231F4D2E' stroke-width='10' d='M0 5Q30 22 60 5Q90 22 120 5'/%3E%3Cpath stroke='%23347A47' stroke-width='14' stroke-dasharray='1.5 5' d='M0 5Q30 22 60 5Q90 22 120 5'/%3E%3C/g%3E%3Cg fill='%238A6A2F'%3E%3Cpath d='M12 13h6v5h-6zM42 13h6v5h-6zM72 13h6v5h-6zM102 13h6v5h-6z'/%3E%3C/g%3E%3Cg opacity='.55'%3E%3Cellipse cx='15' cy='23' rx='5' ry='7' fill='%23D62828'/%3E%3Cellipse cx='45' cy='23' rx='5' ry='7' fill='%23FFD166'/%3E%3Cellipse cx='75' cy='23' rx='5' ry='7' fill='%23E8521A'/%3E%3Cellipse cx='105' cy='23' rx='5' ry='7' fill='%235BC0EB'/%3E%3C/g%3E%3C/svg%3E") repeat-x; }
-/* Dos juegos de focos que se encienden por turnos, despacio */
+/* Dos juegos de focos. Solo en la portada se encienden por turnos; en el pie quedan fijos */
 .guirnalda::before, .guirnalda::after { content: ""; position: absolute; inset: 0; background-repeat: repeat-x; }
 .guirnalda::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cg%3E%3Ccircle cx='15' cy='23' r='10' fill='%23FF4D4D' opacity='.35'/%3E%3Cellipse cx='15' cy='23' rx='5' ry='7' fill='%23FF4D4D'/%3E%3Ccircle cx='75' cy='23' r='10' fill='%23FF7A33' opacity='.35'/%3E%3Cellipse cx='75' cy='23' rx='5' ry='7' fill='%23FF7A33'/%3E%3C/g%3E%3C/svg%3E"); }
 .guirnalda::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cg%3E%3Ccircle cx='45' cy='23' r='10' fill='%23FFE08A' opacity='.4'/%3E%3Cellipse cx='45' cy='23' rx='5' ry='7' fill='%23FFE08A'/%3E%3Ccircle cx='105' cy='23' r='10' fill='%238FDBFF' opacity='.35'/%3E%3Cellipse cx='105' cy='23' rx='5' ry='7' fill='%238FDBFF'/%3E%3C/g%3E%3C/svg%3E"); }
-.js .guirnalda::before { animation: luz 2.4s ease-in-out infinite alternate; }
-.js .guirnalda::after { animation: luz 2.4s ease-in-out -2.4s infinite alternate; }
+.js .hero .guirnalda::before { animation: luz 2.4s ease-in-out infinite alternate; }
+.js .hero .guirnalda::after { animation: luz 2.4s ease-in-out -2.4s infinite alternate; }
 @keyframes luz { 0%, 30% { opacity: 1; } 70%, 100% { opacity: .1; } }
-/* Debajo de la franja de triángulos */
-.catalog-head > .guirnalda, .contact > .guirnalda { top: 24px; }
 .site-footer { position: relative; }
 
-/* ---------- Nieve en la portada y en contacto (fondos oscuros) ---------- */
+/* ---------- Nieve en la portada ---------- */
 .nieve { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .nieve::before, .nieve::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -320px;
   background-image:
@@ -27,7 +25,7 @@
 .js .nieve::before { animation: nevar 14s linear infinite; }
 .js .nieve::after { animation: nevar 24s linear infinite; }
 @keyframes nevar { to { transform: translateY(320px); } }
-.hero > .container, .contact > .container { position: relative; z-index: 1; }
+.hero > .container { position: relative; z-index: 1; }
 
 /* Control discreto para detener nieve y luces */
 .pausa-adornos { position: absolute; right: 190px; bottom: 8px; z-index: 2; min-height: 44px; padding: 4px 8px; border: 0; border-radius: var(--radius-md); background: rgba(26, 22, 18, .7); color: var(--white); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
