@@ -105,7 +105,8 @@ ${espacio}${detalleHtml(s.detalle)}
               </div>
               <div class="card-actions">
                 ${accion}
-                <a target="_top" class="btn cta" href="mailto:${esc(correo)}?subject=${asunto}" aria-label="Consultar: ${esc(s.titulo)}">Consultar</a>
+                <a target="_top" class="btn cta" href="mailto:${esc(correo)}?subject=${asunto}" aria-label="Consultar: ${esc(s.titulo)}">Consultar</a>${s.calendly ? `
+                <button type="button" class="como" aria-haspopup="dialog" aria-label="Cómo funciona: ${esc(s.titulo)}">Cómo funciona</button>` : ''}
               </div>
             </div>
           </article>`;
