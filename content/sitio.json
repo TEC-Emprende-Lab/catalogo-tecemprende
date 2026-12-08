@@ -46,6 +46,10 @@
         "descripcion": "Charla con pizarra digital ante un grupo en el Lab"
       },
       {
+        "imagen": "/assets/img/g3.jpg",
+        "descripcion": "Vitrina con trofeos y reconocimientos en el espacio del Lab"
+      },
+      {
         "imagen": "/assets/img/galeria/feria-puesto.jpg",
         "descripcion": "Personas visitando un puesto durante una feria al aire libre"
       },
