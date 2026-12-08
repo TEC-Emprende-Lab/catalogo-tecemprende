@@ -24,12 +24,12 @@
 @media (max-width: 479px) { .mosaico { columns: 1; } }
 @media (prefers-reduced-motion: reduce) { .js .m-item { opacity: 1; filter: none; transform: none; } .m-foto, .m-foto::after { transition: none; } }
 
-#visor { width: calc(100% - 32px); max-width: 1000px; padding: 16px; border: 0; border-radius: var(--radius-xl); background: var(--cream); color: var(--black); }
+/* La ventana se ajusta a la foto: mismo margen a los lados, arriba y abajo */
+#visor { width: max-content; min-width: min(380px, calc(100% - 32px)); max-width: calc(100% - 32px); padding: 16px; border: 0; border-radius: var(--radius-xl); background: var(--cream); color: var(--black); }
 #visor[open] { margin: auto; }
 #visor::backdrop { background: rgba(26, 22, 18, .8); }
-#visor img { display: block; width: 100%; max-height: 70vh; max-height: 70dvh; object-fit: contain; border-radius: var(--radius-lg); }
-#visor p { margin: 12px 0; color: var(--black); font-size: 16px; text-align: center; }
-.visor-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+#visor img { display: block; width: auto; height: auto; max-width: min(968px, calc(100vw - 64px)); max-height: 70vh; max-height: 70dvh; margin: 0 auto; border-radius: var(--radius-lg); }
+.visor-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
 #visor-sig .icon { transform: rotate(180deg); }
 
 /* Contacto */
