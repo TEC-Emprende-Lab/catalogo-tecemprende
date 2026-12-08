@@ -13,6 +13,10 @@ html = (root / "dist" / "index.html").read_text(encoding="utf-8")
 def b64(path, mime):
     return f"data:{mime};base64," + base64.b64encode(path.read_bytes()).decode()
 
+# Fotos de la galería y del espacio (<img src> y enlaces del visor)
+html = re.sub(r'(src|href)="/(assets/img/[^"]+.jpg)"',
+              lambda m: f'{m.group(1)}="{b64(root/m.group(2), "image/jpeg")}"', html)
+
 # Fotos en estilos en línea (--img: url("/assets/img/...")), con comillas escapadas
 html = re.sub(r'url\(&quot;/(assets/img/[^&]+)&quot;\)',
               lambda m: f'url(&quot;{b64(root/m.group(1), "image/jpeg")}&quot;)', html)
