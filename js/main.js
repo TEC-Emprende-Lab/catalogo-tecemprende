@@ -6,11 +6,12 @@
 
 (function () {
   var root = document.documentElement;
-  /* Entrada con el logo: se salta con clic o tecla, y no se muestra al abrir un servicio directo (#id) */
+  /* Entrada con el logo: sale en cada carga. Se salta con clic o tecla, y no se muestra al abrir un servicio directo (#id) */
   var intro = document.querySelector('.entrada');
   function saltarIntro() { root.classList.add('sin-entrada'); }
   if (intro) {
-    if (location.hash.length > 1) saltarIntro();
+    var destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (destino && destino.classList.contains('card')) saltarIntro();
     intro.addEventListener('click', saltarIntro);
     document.addEventListener('keydown', function () { if (getComputedStyle(intro).visibility !== 'hidden') saltarIntro(); });
   }
