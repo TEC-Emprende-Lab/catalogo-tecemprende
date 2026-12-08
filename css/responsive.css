@@ -72,3 +72,11 @@
   .dlg-nav { position: sticky; bottom: 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .dlg-nav .btn { min-height: 46px; }
 }
+
+/* Pantallas muy angostas (320 px): el encabezado debe caber sin cortar «Contacto» */
+@media (max-width: 359px) {
+  .brand-logo { height: 24px; }
+  .top-nav { display: none; }
+  .social { width: 34px; height: 34px; }
+  .header-actions .btn-pill { padding: 6px 10px; font-size: 15px; }
+}

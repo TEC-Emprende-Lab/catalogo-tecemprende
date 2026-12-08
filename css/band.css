@@ -84,7 +84,7 @@
 #contacto-rapido .qc-item .icon { width: 26px; height: 26px; color: var(--orange-d); flex: none; }
 #contacto-rapido .qc-item strong { display: block; font-size: 17px; }
 #contacto-rapido .qc-item span { font-size: 15px; color: var(--gray); }
-#contacto-rapido .qc-item.wa { background: var(--orange); border-color: var(--orange); color: #fff; }
+#contacto-rapido .qc-item.wa { background: var(--orange-d); border-color: var(--orange-d); color: #fff; }
 #contacto-rapido .qc-item.wa .icon, #contacto-rapido .qc-item.wa span { color: #fff; }
 #contacto-rapido .qc-item.wa:hover { background: var(--orange-d); }
 @media (max-width: 599px) { #contacto-rapido { max-width: none; } }
