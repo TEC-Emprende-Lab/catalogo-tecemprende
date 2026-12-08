@@ -21,7 +21,11 @@
   var conFoto = Array.prototype.slice.call(document.querySelectorAll('.card, .contact-media'));
   if ('IntersectionObserver' in window) {
     var porVer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('ver'); porVer.unobserve(en.target); } });
+      entries.forEach(function (en) { if (!en.isIntersecting) return;
+        /* Con las tarjetas vecinas: en celular se deslizan de lado y deben llegar con su foto */
+        var grupo = en.target.classList.contains('card') ? en.target.parentNode.querySelectorAll('.card') : [en.target];
+        Array.prototype.forEach.call(grupo, function (el) { el.classList.add('ver'); porVer.unobserve(el); });
+      });
     }, { rootMargin: '500px 0px' });
     conFoto.forEach(function (el) { porVer.observe(el); });
   } else {
@@ -100,7 +104,7 @@
       c.hidden = !(okArea && okText);
       if (!c.hidden) shown++;
     });
-    groupEls.forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); });
+    groupEls.forEach(function (g) { g.hidden = !g.querySelector('.card:not([hidden])'); g.querySelector('.grid').scrollLeft = 0; });
     pills.forEach(function (p) {
       p.setAttribute('aria-pressed', String(p.getAttribute('data-filter') === state.area));
     });
@@ -149,7 +153,11 @@
   });
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        /* Toda la fila a la vez: en celular las vecinas están a un lado, fuera de la pantalla */
+        Array.prototype.forEach.call(en.target.parentNode.querySelectorAll('.card.reveal'), function (c) { c.classList.add('in'); io.unobserve(c); });
+      });
     }, { rootMargin: '0px 0px -20px 0px' });
     revealEls.forEach(function (c) { io.observe(c); });
   } else {
