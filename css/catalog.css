@@ -108,3 +108,10 @@ dialog::backdrop { background: rgba(26, 22, 18, .6); }
   dialog { width: 100%; max-width: none; margin: auto 0 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; max-height: 92vh; }
   .dlg-body, .dlg-actions, .dlg-nav { padding-left: 18px; padding-right: 18px; }
 }
+
+/* Fotos que aún no están por verse: js/main.js les pone .ver al acercarse. Se declara con
+   «scripting» para que el navegador no las pida antes de que cargue el JS. Sin JavaScript
+   y al imprimir se ven todas. */
+@media screen and (scripting: enabled) {
+  .card:not(.ver) .thumb, .contact-media:not(.ver) { background-image: none; }
+}

@@ -17,6 +17,17 @@
   }
   root.classList.add('js');
 
+  /* Las fotos de las tarjetas y de Contacto se descargan cuando están por verse */
+  var conFoto = Array.prototype.slice.call(document.querySelectorAll('.card, .contact-media'));
+  if ('IntersectionObserver' in window) {
+    var porVer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('ver'); porVer.unobserve(en.target); } });
+    }, { rootMargin: '500px 0px' });
+    conFoto.forEach(function (el) { porVer.observe(el); });
+  } else {
+    conFoto.forEach(function (el) { el.classList.add('ver'); });
+  }
+
   var input = document.getElementById('buscador');
   var counter = document.getElementById('contador');
   var emptyBox = document.getElementById('sin-resultados');

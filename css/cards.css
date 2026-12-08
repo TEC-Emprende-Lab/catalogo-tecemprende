@@ -56,16 +56,3 @@
 .e-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s; }
 .e-foto:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .e-foto img { transition: none; } }
-
-/* Ruta por pasos (campo «paso»): cada tarjeta lleva su número y una flecha une un paso con el siguiente */
-.band .svc:not(.svc-tec) .grid.pasos { gap: 68px; }
-.band .svc:not(.svc-tec) .pasos .card { position: relative; overflow: visible; }
-.pasos .paso { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 20px; background: var(--orange-d); color: var(--white); font-size: 15px; line-height: 1.4; border-radius: calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px) 0 0; }
-.pasos .paso strong { flex: none; padding: 4px 14px; border-radius: var(--radius-pill); background: var(--white); color: var(--orange-d); font-size: 17px; font-weight: 700; }
-.band .svc:not(.svc-tec) .pasos .card-media { overflow: hidden; }
-.band .svc:not(.svc-tec) .pasos .card + .card::before { content: ""; position: absolute; top: 130px; left: -57px; width: 44px; height: 44px; border-radius: 50%;
-  background: var(--orange-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z'/%3E%3C/svg%3E") center / 24px no-repeat; }
-.band .svc:not(.svc-tec) .pasos .card[hidden] + .card::before { content: none; }
-@media (max-width: 599px) {
-  .band .svc:not(.svc-tec) .pasos .card + .card::before { top: -57px; left: calc(50% - 22px); transform: rotate(90deg); }
-}

@@ -87,7 +87,7 @@ function detalleHtml(bloques = []) {
   return out.join('\n');
 }
 
-function tarjetaHtml(s, seccion, correo, numeroPaso) {
+function tarjetaHtml(s, seccion, correo) {
   const datos = s.datos || [];
   const conPrecio = datos.some(d => d.precio);
   const asunto = encodeURIComponent('Consulta sobre: ' + s.nombre_completo);
@@ -102,8 +102,7 @@ function tarjetaHtml(s, seccion, correo, numeroPaso) {
       `<li><a class="e-foto" data-visor="${esc(s.id)}" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></div>\n`
     : '';
   return `          <article class="card reveal" id="${esc(s.id)}" data-img="${esc(s.id)}" data-area="${esc(s.area)}" data-area-label="${esc(seccion.etiqueta)}" data-subject="${esc(s.nombre_completo)}" style="${esc(estilo)}">
-${numeroPaso ? `            <p class="paso"><strong>Paso ${numeroPaso}</strong> ${esc(s.paso)}</p>
-` : ''}            <figure class="card-media"><div class="thumb" aria-hidden="true"></div><figcaption>${esc(s.pie_foto)}</figcaption></figure>
+            <figure class="card-media"><div class="thumb" aria-hidden="true"></div><figcaption>${esc(s.pie_foto)}</figcaption></figure>
             <div class="card-body${conPrecio ? ' has-price' : ''}">
               <div class="badges"><span class="badge badge-type">${esc(s.etiqueta)}</span></div>
 ${s.cinta ? `              <p class="ribbon">${esc(s.cinta)}</p>\n` : ''}              <h3>${esc(s.titulo)}</h3>
@@ -129,7 +128,25 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
   const correo = sitio.contacto.correo;
   const usadas = (secciones.secciones || []).filter(sec => visibles.some(s => s.area === sec.id));
 
+  /* Datos del Lab para buscadores (schema.org): salen de content/sitio.json */
+  const SITIO = 'https://catalogo-tecemprende.vercel.app/';
+  const organizacion = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'TEC Emprende Lab',
+    url: SITIO,
+    logo: SITIO + 'assets/logo-tec-emprende-lab.svg',
+    email: correo,
+    telephone: '+506' + soloDigitos(sitio.contacto.telefono),
+    address: { '@type': 'PostalAddress', streetAddress: sitio.contacto.direccion, addressCountry: 'CR' },
+    parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Instituto Tecnológico de Costa Rica' },
+    sameAs: [sitio.pie.sitio_web, sitio.pie.instagram].filter(Boolean)
+  };
+  const portada = String(sitio.portada.imagen || '').trim();
+
   const bloques = {
+    datos_estructurados: `<script type="application/ld+json">${JSON.stringify(organizacion).replace(/</g, '\\u003c')}</script>`,
+    precarga_portada: cssUrl(portada) ? `<link rel="preload" href="${esc(portada)}" as="image">` : '',
     filtros: usadas.map(sec =>
       `        <button type="button" class="pill" data-filter="${esc(sec.id)}" aria-pressed="false">${esc(sec.filtro)}</button>`).join('\n'),
     secciones: usadas.map(sec => `        <section class="svc ${AREAS_CLASE[sec.id] || 'svc-' + esc(sec.id)}" id="g-${esc(sec.id)}" aria-labelledby="t-g-${esc(sec.id)}">
@@ -137,10 +154,9 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
             <h2 id="t-g-${esc(sec.id)}">${esc(sec.titulo)}</h2>
             <p>${esc(sec.texto)}</p>
           </div>
-          <div class="grid${visibles.some(s => s.area === sec.id && s.paso) ? ' pasos' : ''}">
+          <div class="grid">
 
-${visibles.filter(s => s.area === sec.id).map((s, i, lista) =>
-  tarjetaHtml(s, sec, correo, s.paso ? lista.slice(0, i + 1).filter(x => x.paso).length : 0)).join('\n\n')}
+${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo)).join('\n\n')}
 
           </div>
         </section>`).join('\n\n'),

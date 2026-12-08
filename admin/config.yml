@@ -60,7 +60,6 @@ collections:
       - { name: subtitulo, label: Subtítulo, widget: string }
       - { name: etiqueta, label: Etiqueta, widget: string, hint: 'Ejemplos: Curso asincrónico, Taller, Asesoría.' }
       - { name: cinta, label: Cinta destacada, widget: string, required: false, hint: 'Opcional. Ejemplo: Programa destacado.' }
-      - { name: paso, label: Paso de una ruta, widget: string, required: false, hint: 'Opcional. Si se llena, la tarjeta se numera como Paso 1, Paso 2… dentro de su sección, según el orden. Ejemplo: Prepará tu proyecto.' }
       - { name: descripcion, label: Descripción corta, widget: text }
       - { name: imagen, label: Foto, widget: image, choose_url: false,
           hint: 'Solo fotos con autorización de imagen de las personas que aparecen.' }
