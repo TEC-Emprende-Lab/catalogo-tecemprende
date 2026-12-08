@@ -9,12 +9,13 @@ body { font-size: 17px; line-height: 1.7; }
 .eyebrow { font-size: 14px; }
 .hero .container { padding-bottom: 72px; }
 .hero .lead { font-size: clamp(17px, 2.4vw, 21px); }
-.search label { position: static; width: auto; height: auto; clip: auto; overflow: visible; white-space: normal; display: block; font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.search { flex: 0 1 220px; }
 .search .field { position: relative; }
 .search input { font-size: 17px; min-height: 52px; }
-.filterbar .container { align-items: flex-end; }
-.pills { gap: 10px; }
-.pill { min-height: 48px; font-size: 16px; padding: 8px 18px; color: var(--black-2); border-width: 2px; }
+.filterbar .container { flex-wrap: nowrap; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+/* Una sola fila: si no caben, se deslizan hacia el lado */
+.pills { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 5px; scrollbar-width: thin; }
+.pill { flex: none; white-space: nowrap; min-height: 44px; font-size: 15px; padding: 6px 14px; color: var(--black-2); border-width: 2px; }
 .pill[aria-pressed="true"] { color: var(--cream); }
 .result-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 .catalog-head h2, .gallery h2, .contact h2 { font-size: 28px; }
@@ -56,8 +57,9 @@ body { font-size: 17px; line-height: 1.7; }
 .toast { font-size: 16px; }
 @media (max-width: 767px) {
   body { font-size: 17px; }
-  .pills { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; width: 100%; }
-  .pill { flex: 1 1 auto; justify-content: center; min-height: 48px; font-size: 16px; white-space: normal; }
+  .filterbar .container { flex-direction: column; align-items: stretch; }
+  .search { flex: none; max-width: none; }
+  .pills { flex: none; margin: 0 -16px; padding: 5px 16px; width: calc(100% + 32px); scrollbar-width: none; }
   .search input { font-size: 17px; min-height: 52px; }
   .card .desc { font-size: 17px; }
   .facts li { font-size: 15px; }
@@ -66,4 +68,9 @@ body { font-size: 17px; line-height: 1.7; }
   .detail, .dlg-body .detail { font-size: 16px; }
   .dlg-body .desc { font-size: 17px; }
   .thumb { height: 190px; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .filterbar .container { flex-direction: column; align-items: stretch; gap: 4px; }
+  .search { flex: none; }
+  .pills { flex: none; }
 }
