@@ -1,7 +1,6 @@
 /* Espaciado entre elementos y reducción de movimiento */
 
 /* Más aire entre elementos */
-.catalog-head { padding-bottom: 12px; }
 .filterbar { margin-bottom: 8px; }
 .band { padding: 64px 0 96px; }
 .band .grid { gap: 48px; }

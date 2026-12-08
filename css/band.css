@@ -1,10 +1,23 @@
 /* Distribución en franja: foto a la izquierda, texto a la derecha */
 
 /* Distribución en franja: foto a la izquierda, texto a la derecha */
-.catalog { padding: 56px 0 0; }
-.catalog-head { text-align: center; max-width: 760px; margin: 0 auto; padding: 0 24px 32px; }
-.catalog-head h2 { font-size: clamp(28px, 5vw, 46px); font-weight: 500; letter-spacing: -.5px; line-height: 1.15; }
-.catalog-head p { margin: 12px auto 0; font-size: 17px; max-width: 640px; }
+.catalog { padding: 0; }
+/* Encabezado del catálogo: franja de triángulos (como la fachada del Lab), título grande
+   a un lado y el texto al otro; el último párrafo queda como aviso aparte. */
+.catalog-head { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: 56px; align-content: center;
+  padding: 84px max(24px, calc((100% - 1000px) / 2)) 56px; background: var(--cream-2); }
+.catalog-head::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='28'%3E%3Cpath fill='%23E8521A' d='M0 0h42L0 28z'/%3E%3Cpath fill='%23A84020' d='M42 0v28H0z'/%3E%3Cpath fill='%23E4C99A' d='M42 0l42 28H42z'/%3E%3Cpath fill='%236E6553' d='M42 0h42v28z'/%3E%3Cpath fill='%23A84020' d='M84 0h42L84 28z'/%3E%3Cpath fill='%23E8521A' d='M126 0v28H84z'/%3E%3Cpath fill='%236E6553' d='M126 0l42 28h-42z'/%3E%3Cpath fill='%23E4C99A' d='M126 0h42v28z'/%3E%3C/svg%3E") repeat-x; }
+.catalog-head h2 { grid-column: 1; grid-row: 1 / span 2; align-self: center; margin: 0; font-size: clamp(36px, 6vw, 58px); font-weight: 700; letter-spacing: -.6px; line-height: 1.08; }
+.catalog-head h2::after { content: ""; display: block; width: 96px; height: 8px; margin-top: 20px; background: var(--orange); border-radius: var(--radius-pill); }
+.catalog-head p { grid-column: 2; margin: 0; font-size: 21px; line-height: 1.6; color: var(--black-2); }
+.catalog-head p + p { margin-top: 24px; padding: 16px 20px; font-size: 17px; background: var(--white); border-left: 6px solid var(--orange); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+@media (max-width: 767px) {
+  .catalog-head { grid-template-columns: minmax(0, 1fr); padding: 60px 16px 32px; }
+  .catalog-head h2 { grid-row: auto; margin-bottom: 20px; }
+  .catalog-head h2::after { margin-top: 14px; height: 6px; }
+  .catalog-head p { grid-column: 1; font-size: 17px; }
+}
 .gallery h2, .gallery p { text-align: center; }
 .gallery h2 { font-size: clamp(28px, 4.5vw, 36px); font-weight: 500; }
 .catalog > .filterbar { border-top: 1px solid var(--border); }
