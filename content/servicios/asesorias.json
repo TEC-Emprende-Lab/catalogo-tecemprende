@@ -4,10 +4,10 @@
   "area": "asesorias",
   "titulo": "Reunión de 30 minutos",
   "nombre_completo": "Reunión de 30 minutos con Incubación",
-  "subtitulo": "Conoce si tu proyecto encaja en Catalitec",
+  "subtitulo": "Conocé si tu proyecto encaja en Catalitec",
   "etiqueta": "Asesoría",
   "cinta": "",
-  "descripcion": "Conversa con el equipo de Incubación para presentar tu proyecto y descubrir si encaja en el Programa Catalitec.",
+  "descripcion": "Conversá con el equipo de Incubación para presentar tu proyecto y descubrir si encaja en el Programa Catalitec.",
   "imagen": "/assets/img/reto.jpg",
   "posicion_imagen": "center 40%",
   "pie_foto": "Reunión de 30 minutos",
@@ -34,8 +34,8 @@
       "type": "lista",
       "titulo": "Cómo funciona",
       "puntos": [
-        "Elige el día y la hora que mejor te convenga en el calendario en línea.",
-        "Cuentas tu proyecto al equipo de Incubación durante 30 minutos.",
+        "Elegí el día y la hora que mejor te convenga en el calendario en línea.",
+        "Contás tu proyecto al equipo de Incubación durante 30 minutos.",
         "Juntos revisan si tu proyecto encaja en el Programa Catalitec."
       ]
     }

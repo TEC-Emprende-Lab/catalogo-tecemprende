@@ -1,0 +1,79 @@
+/* Movimiento del sitio: un solo lenguaje para entradas y respuestas al mouse.
+   Entrada: aparece subiendo 12px. Mouse: sube 4px y la foto crece apenas.
+   Se carga al final y ajusta lo definido en los demás archivos. */
+:root { --ease: cubic-bezier(.22, .61, .36, 1); --dur-entrada: .5s; --dur-mouse: .25s; }
+
+/* ---------- Entrada del sitio: el logo con una onda suave ---------- */
+.entrada { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden; background: var(--cream); animation: entrada-salir .5s var(--ease) 2.2s forwards; }
+.entrada-logo { position: relative; z-index: 1; width: min(62vw, 420px); height: auto; animation: entrada-logo .9s var(--ease) .1s both; }
+.entrada-onda { position: absolute; left: 50%; top: 50%; width: min(90vw, 620px); aspect-ratio: 1; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(213, 75, 27, 0) 52%, rgba(213, 75, 27, .16) 64%, rgba(213, 75, 27, 0) 71%);
+  animation: entrada-onda 1.9s var(--ease) .35s both; }
+.entrada-onda:nth-of-type(2) { animation-delay: .6s; }
+.entrada-onda:nth-of-type(3) { animation-delay: .85s; }
+@keyframes entrada-logo { from { opacity: 0; transform: translateY(10px) scale(.965); } to { opacity: 1; transform: none; } }
+@keyframes entrada-onda {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.15); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); }
+}
+@keyframes entrada-salir { to { opacity: 0; visibility: hidden; } }
+/* La portada entra cuando el logo se retira */
+.hero .eyebrow { animation: rise var(--dur-entrada) var(--ease) 2.3s backwards; }
+.hero h1 { animation: rise var(--dur-entrada) var(--ease) 2.38s backwards; }
+.hero .lead { animation: rise var(--dur-entrada) var(--ease) 2.46s backwards; }
+.hero-actions { animation: rise var(--dur-entrada) var(--ease) 2.54s backwards; }
+.sin-entrada .entrada { display: none; }
+.sin-entrada .hero .eyebrow, .sin-entrada .hero h1, .sin-entrada .hero .lead, .sin-entrada .hero-actions { animation-delay: 0s; }
+
+/* ---------- Misma entrada para tarjetas y fotos ---------- */
+.js .reveal.in { animation: rise var(--dur-entrada) var(--ease) var(--d, 0ms) backwards; }
+.js .m-item { opacity: 0; filter: none; transform: translateY(12px); }
+.js .m-item.in { opacity: 1; transform: none; transition: opacity var(--dur-entrada) var(--ease), transform var(--dur-entrada) var(--ease); transition-delay: var(--d, 0ms); }
+
+/* ---------- Misma respuesta al mouse en tarjetas y fotos ---------- */
+.m-foto, .band .svc:not(.svc-tec) .card { transition: transform var(--dur-mouse) var(--ease), box-shadow var(--dur-mouse) var(--ease), border-color var(--dur-mouse); }
+.m-foto img, .e-foto img, .band .svc:not(.svc-tec) .thumb { transition: transform .35s var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .m-foto:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -12px rgba(26, 22, 18, .35); }
+  .m-foto::after { content: none; }
+  .band .svc:not(.svc-tec) .card:hover { transform: translateY(-4px); }
+  .m-foto:hover img, .e-foto:hover img, .band .svc:not(.svc-tec) .card:hover .thumb { transform: scale(1.04); }
+}
+
+/* ---------- Técnico destacado: fondo con textura quieta; lo que se mueve es el aura ---------- */
+.band .svc-tec .card { position: relative; isolation: isolate; background: var(--maroon); }
+.band .svc-tec .card::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.07) 25%, transparent 25%) -20px 0 / 40px 40px,
+    linear-gradient(225deg, rgba(255,255,255,.07) 25%, transparent 25%) -20px 0 / 40px 40px,
+    linear-gradient(315deg, rgba(255,255,255,.07) 25%, transparent 25%) 0 0 / 40px 40px,
+    linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25%) 0 0 / 40px 40px; }
+
+/* Aura del Técnico: un contorno separado de la tarjeta, con una luz que lo recorre, y un
+   resplandor suave alrededor. La máscara deja ver solo el aro.
+   Si el navegador no puede animar el ángulo, el contorno se ve quieto. */
+@property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.band .svc-tec .card, .band .svc-tec .card:hover { box-shadow: 0 0 46px 14px rgba(232, 82, 26, .26); }
+.band .svc-tec .card::after { content: ""; position: absolute; inset: -12px; z-index: 1; padding: 3px; border-radius: calc(var(--radius-xl) + 12px); pointer-events: none;
+  background: conic-gradient(from var(--giro), var(--orange) 0deg, var(--sand) 50deg, var(--white) 70deg, var(--sand) 90deg, var(--orange) 140deg, var(--orange) 180deg, var(--sand) 230deg, var(--white) 250deg, var(--sand) 270deg, var(--orange) 320deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.js .band .svc-tec .card::after { animation: marco 6s linear infinite; }
+.js .band .svc-tec .card:hover::after, .js .band .svc-tec .card:focus-within::after, .js .band .svc-tec .card.pausado::after { animation-play-state: paused; }
+/* Control discreto para detener la luz: un texto pequeño debajo de los botones */
+.pausa { order: 3; flex-basis: 100%; min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--sand-l); font-size: 13px; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pausa:hover { color: var(--white); }
+@media (max-width: 599px) { .pausa { flex-basis: auto; text-align: center; } }
+@keyframes marco { to { --giro: 360deg; } }
+@media (max-width: 599px) { .band .svc-tec .card::after { inset: -9px; border-radius: calc(var(--radius-xl) + 9px); } }
+
+/* ---------- Sin movimiento si la persona lo pidió ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .entrada { display: none; }
+  .js .m-item { opacity: 1; transform: none; }
+  .js .band .svc-tec .card::after { animation: none; }
+  .pausa { display: none; }
+}
+@media print { .entrada { display: none; } .js .band .svc-tec .card::after { animation: none; } }

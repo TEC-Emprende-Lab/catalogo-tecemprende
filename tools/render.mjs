@@ -52,7 +52,7 @@ export function validar({ sitio, secciones, servicios }) {
     const n = `Servicio "${s.titulo || s.id}"`;
     falta(/^[a-z0-9-]+$/.test(s.id), `${n}: el nombre del archivo solo puede tener minúsculas, números y guiones.`);
     falta(!ids.has(s.id), `${n}: identificador repetido.`); ids.add(s.id);
-    for (const k of ['titulo', 'nombre_completo', 'subtitulo', 'descripcion', 'incluye', 'etiqueta']) falta(s[k], `${n}: falta "${k}".`);
+    for (const k of ['titulo', 'nombre_completo', 'subtitulo', 'descripcion', 'etiqueta']) falta(s[k], `${n}: falta "${k}".`);
     falta(areas.has(s.area), `${n}: la sección "${s.area}" no existe.`);
     falta(cssUrl(s.imagen), `${n}: falta la foto o la ruta no es válida.`);
     if (s.calendly) falta(/^https:\/\//.test(s.calendly), `${n}: el enlace de agenda debe empezar con https://.`);
@@ -87,29 +87,36 @@ function detalleHtml(bloques = []) {
   return out.join('\n');
 }
 
-function tarjetaHtml(s, seccion, correo) {
+function tarjetaHtml(s, seccion, correo, numeroPaso) {
   const datos = s.datos || [];
   const conPrecio = datos.some(d => d.precio);
   const asunto = encodeURIComponent('Consulta sobre: ' + s.nombre_completo);
   const estilo = `--pos: ${cssPos(s.posicion_imagen)}; --img: ${cssUrl(s.imagen)}`;
   const accion = s.calendly
-    ? `<a target="_blank" rel="noopener" class="btn more cal" href="${esc(s.calendly)}">Agendar reunión</a>`
-    : '<button type="button" class="btn more" aria-haspopup="dialog">Ver detalles</button>';
+    ? `<a target="_blank" rel="noopener" class="btn more cal" href="${esc(s.calendly)}" aria-label="Agendar reunión: ${esc(s.titulo)}">Agendar reunión</a>`
+    : `<button type="button" class="btn more" aria-haspopup="dialog" aria-label="Ver detalles: ${esc(s.titulo)}">Ver detalles</button>`;
+  /* Fotos propias del servicio (por ejemplo, del espacio en alquiler): se ven en «Ver detalles» */
+  const fotos = (s.galeria || []).filter(f => cssUrl(f.imagen));
+  const espacio = fotos.length
+    ? `                <div class="espacio"><h4>Así es el espacio</h4><ul class="espacio-fotos">${fotos.map(f =>
+      `<li><a class="e-foto" data-visor="${esc(s.id)}" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></div>\n`
+    : '';
   return `          <article class="card reveal" id="${esc(s.id)}" data-img="${esc(s.id)}" data-area="${esc(s.area)}" data-area-label="${esc(seccion.etiqueta)}" data-subject="${esc(s.nombre_completo)}" style="${esc(estilo)}">
-            <figure class="card-media"><div class="thumb" aria-hidden="true"></div><figcaption>${esc(s.pie_foto)}</figcaption></figure>
+${numeroPaso ? `            <p class="paso"><strong>Paso ${numeroPaso}</strong> ${esc(s.paso)}</p>
+` : ''}            <figure class="card-media"><div class="thumb" aria-hidden="true"></div><figcaption>${esc(s.pie_foto)}</figcaption></figure>
             <div class="card-body${conPrecio ? ' has-price' : ''}">
               <div class="badges"><span class="badge badge-type">${esc(s.etiqueta)}</span></div>
 ${s.cinta ? `              <p class="ribbon">${esc(s.cinta)}</p>\n` : ''}              <h3>${esc(s.titulo)}</h3>
               <p class="sub">${esc(s.subtitulo)}</p>
               <p class="desc">${esc(s.descripcion)}</p>
               <ul class="facts">${datos.map(d => `<li${d.precio ? ' class="price"' : ''}>${esc(d.texto)}</li>`).join('')}</ul>
-              <p class="incluye"><strong>Incluye:</strong> ${esc(s.incluye)}</p>
+${s.incluye ? `              <p class="incluye"><strong>Incluye:</strong> ${esc(s.incluye)}</p>` : ''}
 ${s.beca_titulo || s.beca_texto ? `              <p class="beca"><strong>${esc(s.beca_titulo)}</strong> ${esc(s.beca_texto)}</p>\n` : ''}              <div class="detail">
-${detalleHtml(s.detalle)}
+${espacio}${detalleHtml(s.detalle)}
               </div>
               <div class="card-actions">
                 ${accion}
-                <a target="_top" class="btn cta" href="mailto:${esc(correo)}?subject=${asunto}">Consultar</a>
+                <a target="_top" class="btn cta" href="mailto:${esc(correo)}?subject=${asunto}" aria-label="Consultar: ${esc(s.titulo)}">Consultar</a>
               </div>
             </div>
           </article>`;
@@ -130,14 +137,15 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
             <h2 id="t-g-${esc(sec.id)}">${esc(sec.titulo)}</h2>
             <p>${esc(sec.texto)}</p>
           </div>
-          <div class="grid">
+          <div class="grid${visibles.some(s => s.area === sec.id && s.paso) ? ' pasos' : ''}">
 
-${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo)).join('\n\n')}
+${visibles.filter(s => s.area === sec.id).map((s, i, lista) =>
+  tarjetaHtml(s, sec, correo, s.paso ? lista.slice(0, i + 1).filter(x => x.paso).length : 0)).join('\n\n')}
 
           </div>
         </section>`).join('\n\n'),
-    fotos: (sitio.galeria.fotos || []).map(f =>
-      `            <li class="c-slide"><figure><div class="c-img" aria-hidden="true" style="${esc('--img: ' + cssUrl(f.imagen))}"></div><figcaption>${esc(f.descripcion)}</figcaption></figure></li>`
+    fotos: (sitio.galeria.fotos || []).filter(f => cssUrl(f.imagen)).map(f =>
+      `          <li class="m-item"><a class="m-foto" data-visor="galeria" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`
     ).join('\n'),
     indice: visibles.map(s => `            <li><a href="#${esc(s.id)}">${esc(s.nombre_completo)}</a></li>`).join('\n'),
     catalogo_texto: parrafos(sitio.catalogo.texto, '        '),

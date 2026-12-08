@@ -3,7 +3,7 @@
     {
       "id": "tecnico",
       "titulo": "Técnico",
-      "texto": "Nuestro programa más completo, para profesionalizar un negocio que ya está en marcha.",
+      "texto": "Tu negocio ya arrancó. Ahora hacelo crecer con nuestro programa más completo.",
       "filtro": "Técnico",
       "etiqueta": "Técnico"
     },
@@ -17,14 +17,14 @@
     {
       "id": "incubacion",
       "titulo": "Incubación y preincubación",
-      "texto": "Un camino en dos pasos: el Taller de Pre-incubación para validar tu idea y Catalitec para acceder a capital semilla.",
+      "texto": "Un camino en dos pasos: primero validás tu idea en el Taller de Pre-incubación y después postulás a Catalitec para acceder a capital semilla. El taller es recomendado, no obligatorio.",
       "filtro": "Incubación",
       "etiqueta": "Incubación y preincubación"
     },
     {
       "id": "asesorias",
       "titulo": "Asesorías",
-      "texto": "Conversa con el equipo del Lab sobre tu proyecto o tu emprendimiento.",
+      "texto": "Conversá con el equipo del Lab sobre tu proyecto o tu emprendimiento.",
       "filtro": "Asesorías",
       "etiqueta": "Asesorías"
     },

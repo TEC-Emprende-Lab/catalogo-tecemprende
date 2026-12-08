@@ -6,6 +6,15 @@
 
 (function () {
   var root = document.documentElement;
+  /* Entrada con el logo: sale en cada carga. Se salta con clic o tecla, y no se muestra al abrir un servicio directo (#id) */
+  var intro = document.querySelector('.entrada');
+  function saltarIntro() { root.classList.add('sin-entrada'); }
+  if (intro) {
+    var destino = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (destino && destino.classList.contains('card')) saltarIntro();
+    intro.addEventListener('click', saltarIntro);
+    document.addEventListener('keydown', function () { if (getComputedStyle(intro).visibility !== 'hidden') saltarIntro(); });
+  }
   root.classList.add('js');
 
   var input = document.getElementById('buscador');
@@ -26,7 +35,7 @@
       c.querySelector('h3').textContent,
       c.querySelector('.sub').textContent,
       c.querySelector('.desc').textContent,
-      c.querySelector('.incluye').textContent,
+      (c.querySelector('.incluye') || {}).textContent,
       c.querySelector('.facts').textContent,
       c.querySelector('.detail').textContent,
       c.getAttribute('data-area-label')
@@ -69,6 +78,19 @@
     state.area = 'todos'; state.q = ''; input.value = ''; applyFilters(); input.focus();
   });
 
+  /* Botón para pausar la luz del Técnico (lo pide la accesibilidad en animaciones que no terminan) */
+  Array.prototype.forEach.call(document.querySelectorAll('.svc-tec .card'), function (card) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pausa';
+    function pintar() {
+      var quieta = card.classList.contains('pausado');
+      b.textContent = quieta ? 'Reanudar luz' : 'Detener luz';
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); card.classList.toggle('pausado'); pintar(); });
+    pintar();
+    card.querySelector('.card-actions').appendChild(b);
+  });
+
   /* Aparición suave al desplazarse */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealEls = cards;
@@ -88,75 +110,72 @@
     revealEls.forEach(function (c) { c.classList.add('in'); });
   }
 
-  /* Carrusel de fotos de la galería: flechas, puntos, teclado y avance automático
-     (6 s) con botón de pausa. Se detiene al pasar el mouse o enfocar un control,
-     cuando la persona navega por su cuenta y si pidió reducir el movimiento. */
+  /* Mosaico de fotos: aparecen al desplazarse (igual que las tarjetas), y visor para
+     ver cada foto completa (flechas del teclado y Esc). */
   (function () {
-    var car = document.querySelector('.carousel');
-    if (!car) return;
-    var track = car.querySelector('.c-track');
-    var slides = Array.prototype.slice.call(track.children);
-    var controls = car.querySelector('.c-controls');
-    var pauseBtn = car.querySelector('.c-pause');
-    var status = car.querySelector('.c-status');
-    var n = slides.length;
-    if (n < 2) { controls.hidden = true; return; }
-    var cur = 0, timer = null, stopped = reduce, hold = false;
-    var dots = slides.map(function (s, i) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'c-dot';
-      b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' de ' + n);
-      b.addEventListener('click', function () { go(i, true); });
-      car.querySelector('.c-dots').appendChild(b);
-      return b;
-    });
-    function left(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
-    function mark(i) {
-      cur = i;
-      dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+    var fotos = Array.prototype.slice.call(document.querySelectorAll('.m-foto'));
+    var items = fotos.map(function (f) { return f.parentNode; });
+    items.forEach(function (it, i) { it.style.setProperty('--d', ((i % 3) * 90) + 'ms'); });
+    if ('IntersectionObserver' in window && !reduce) {
+      var mo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); mo.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (it) { mo.observe(it); });
+    } else {
+      items.forEach(function (it) { it.classList.add('in'); });
     }
-    function go(i, byUser) {
-      i = (i + n) % n;
-      track.scrollTo({ left: left(i), behavior: reduce ? 'auto' : 'smooth' });
-      mark(i);
-      if (byUser) {
-        status.textContent = 'Foto ' + (i + 1) + ' de ' + n + ': ' + slides[i].textContent.trim();
-        stop();
+    var visor = document.getElementById('visor');
+    if (!visor || !visor.showModal) return;
+    var img = document.getElementById('visor-img');
+    var texto = document.getElementById('visor-texto');
+    var cur = 0, serie = fotos;
+    /* dir: 1 siguiente, -1 anterior, 0 al abrir. La foto nueva aparece con un zoom
+       suave cuando ya cargó, para que no se vea un salto. */
+    function ver(i, dir) {
+      cur = (i + serie.length) % serie.length;
+      var url = serie[cur].getAttribute('href');
+      var desc = serie[cur].querySelector('img').alt;
+      texto.textContent = desc;
+      function pintar() {
+        img.src = url;
+        img.alt = desc;
+        if (dir && !reduce && img.animate) {
+          img.animate(
+            [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: 550, easing: 'cubic-bezier(.22, .61, .36, 1)' }
+          );
+        }
       }
+      if (!dir) { pintar(); return; }
+      var previa = new Image();
+      previa.onload = previa.onerror = function () { if (serie[cur].getAttribute('href') === url) pintar(); };
+      previa.src = url;
     }
-    function tick() { if (!hold && !document.hidden) go(cur + 1, false); }
-    function play() { if (!timer && !stopped) timer = setInterval(tick, 6000); }
-    function stop() {
-      clearInterval(timer); timer = null; stopped = true;
-      pauseBtn.textContent = 'Reproducir';
-    }
-    pauseBtn.addEventListener('click', function () {
-      if (stopped) { stopped = false; pauseBtn.textContent = 'Pausar'; play(); }
-      else stop();
+    /* Delegado en el documento: la ventana de detalle copia las fotos al abrirse.
+       La serie son las fotos de la misma lista (galería general o fotos del espacio). */
+    document.addEventListener('click', function (e) {
+      var f = e.target.closest && e.target.closest('a[data-visor]');
+      if (!f) return;
+      e.preventDefault();
+      serie = Array.prototype.slice.call(f.closest('ul').querySelectorAll('a[data-visor]'));
+      ver(serie.indexOf(f)); visor.showModal(); root.classList.add('lock');
     });
-    car.querySelector('.c-prev').addEventListener('click', function () { go(cur - 1, true); });
-    car.querySelector('.c-next').addEventListener('click', function () { go(cur + 1, true); });
-    track.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1, true); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1, true); }
-    });
-    var st;
-    track.addEventListener('scroll', function () {
-      clearTimeout(st);
-      st = setTimeout(function () {
-        var best = 0;
-        slides.forEach(function (s, i) { if (Math.abs(left(i) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft)) best = i; });
-        if (best !== cur) mark(best);
-      }, 80);
+    document.getElementById('visor-ant').addEventListener('click', function () { ver(cur - 1, -1); });
+    document.getElementById('visor-sig').addEventListener('click', function () { ver(cur + 1, 1); });
+    /* En celular: deslizar el dedo sobre la foto */
+    var tx = 0, ty = 0;
+    visor.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    visor.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 50 && Math.abs(dy) < 60) ver(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }, { passive: true });
-    track.addEventListener('touchstart', function () { if (!stopped) stop(); }, { passive: true });
-    car.addEventListener('mouseenter', function () { hold = true; });
-    car.addEventListener('mouseleave', function () { hold = false; });
-    car.addEventListener('focusin', function () { hold = true; });
-    car.addEventListener('focusout', function () { hold = false; });
-    if (reduce) pauseBtn.textContent = 'Reproducir';
-    mark(0);
-    play();
+    document.getElementById('visor-cerrar').addEventListener('click', function () { visor.close(); });
+    visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+    visor.addEventListener('close', function () { if (!dlg.open) root.classList.remove('lock'); });
+    visor.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ver(cur + 1, 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); ver(cur - 1, -1); }
+    });
   })();
 
   /* Encabezado con sombra al desplazarse */
@@ -203,9 +222,14 @@
     document.getElementById('dlg-titulo').textContent = card.querySelector('h3').textContent;
     document.getElementById('dlg-sub').textContent = card.querySelector('.sub').textContent;
     document.getElementById('dlg-desc').textContent = card.querySelector('.desc').textContent;
-    document.getElementById('dlg-incluye').innerHTML = card.querySelector('.incluye').innerHTML;
+    var inc = card.querySelector('.incluye');
+    document.getElementById('dlg-incluye').innerHTML = inc ? inc.innerHTML : '';
     document.getElementById('dlg-facts').innerHTML = card.querySelector('.facts').outerHTML;
     document.getElementById('dlg-detail').innerHTML = card.querySelector('.detail').outerHTML;
+    /* En la ventana el título es h2: los apartados pasan a h3 para no saltar niveles */
+    Array.prototype.forEach.call(document.querySelectorAll('#dlg-detail h4'), function (h) {
+      var n = document.createElement('h3'); n.innerHTML = h.innerHTML; h.parentNode.replaceChild(n, h);
+    });
     var cta = card.querySelector('.cta'), dcta = document.getElementById('dlg-cta'), dcal = document.getElementById('dlg-cal');
     dcta.setAttribute('href', cta.getAttribute('href'));
     var hasCal = !!card.querySelector('.cal');

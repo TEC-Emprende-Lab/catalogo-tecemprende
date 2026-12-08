@@ -1,13 +1,13 @@
 {
   "portada": {
     "antetitulo": "Centro de emprendimiento e incubación",
-    "titulo": "Servicios para llevar tu idea a empresa",
+    "titulo": "Te acompañamos a emprender",
     "texto": "Programa técnico, cursos, incubación con capital semilla, asesorías, charlas y alquiler de espacio para personas emprendedoras.",
     "imagen": "/assets/img/hero.jpg"
   },
   "catalogo": {
     "titulo": "Servicios disponibles",
-    "texto": "Conoce lo que ofrecemos para acompañarte en cada etapa de tu emprendimiento. Toca un servicio para ver qué incluye.\n\nTodos están abiertos al público en general; solo la incubación con Catalitec está dirigida a proyectos con énfasis en ciencia y tecnología."
+    "texto": "Conocé lo que ofrecemos para acompañarte en cada etapa de tu emprendimiento. Tocá un servicio para ver qué incluye.\n\nTodos están abiertos al público en general; solo la incubación con Catalitec está dirigida a proyectos con énfasis en ciencia y tecnología."
   },
   "galeria": {
     "titulo": "El Lab en acción",
@@ -18,30 +18,74 @@
         "descripcion": "Entrega de reconocimientos en la feria de emprendimientos"
       },
       {
-        "imagen": "/assets/img/g2.jpg",
-        "descripcion": "Equipo trabajando con computadoras durante un evento"
+        "imagen": "/assets/img/galeria/reto-grupal.jpg",
+        "descripcion": "Foto grupal de participantes del Reto iTEC"
       },
       {
-        "imagen": "/assets/img/g3.jpg",
-        "descripcion": "Vitrina con trofeos y reconocimientos en el espacio del Lab"
+        "imagen": "/assets/img/galeria/reunion-mesa.jpg",
+        "descripcion": "Reunión de trabajo alrededor de una mesa en el Lab"
       },
       {
-        "imagen": "/assets/img/g4.jpg",
-        "descripcion": "Participantes frente a un afiche en la feria de emprendimientos"
+        "imagen": "/assets/img/galeria/dinamica-aire-libre.jpg",
+        "descripcion": "Dinámica de equipo al aire libre"
       },
       {
         "imagen": "/assets/img/g5.jpg",
         "descripcion": "Demostración de un dron en el campus"
       },
       {
-        "imagen": "/assets/img/g6.jpg",
-        "descripcion": "Edificio de TEC Emprende Lab visto desde el parqueo"
+        "imagen": "/assets/img/galeria/capacitacion-grupo.jpg",
+        "descripcion": "Grupo de personas participantes en una sesión de capacitación"
+      },
+      {
+        "imagen": "/assets/img/galeria/reto-camiseta.jpg",
+        "descripcion": "Participante mostrando una camiseta del Reto iTEC"
+      },
+      {
+        "imagen": "/assets/img/galeria/charla-pizarra.jpg",
+        "descripcion": "Charla con pizarra digital ante un grupo en el Lab"
+      },
+      {
+        "imagen": "/assets/img/g3.jpg",
+        "descripcion": "Vitrina con trofeos y reconocimientos en el espacio del Lab"
+      },
+      {
+        "imagen": "/assets/img/galeria/feria-puesto.jpg",
+        "descripcion": "Personas visitando un puesto durante una feria al aire libre"
+      },
+      {
+        "imagen": "/assets/img/galeria/premiacion.jpg",
+        "descripcion": "Equipo premiado sosteniendo sus certificados"
+      },
+      {
+        "imagen": "/assets/img/galeria/exposicion-pantalla.jpg",
+        "descripcion": "Dos personas exponiendo junto a una pantalla"
+      },
+      {
+        "imagen": "/assets/img/galeria/reto-equipo.jpg",
+        "descripcion": "Equipo conversando y trabajando durante el Reto iTEC"
+      },
+      {
+        "imagen": "/assets/img/galeria/escenario-lab.jpg",
+        "descripcion": "Presentación en un escenario junto al rótulo de TEC Emprende Lab"
+      },
+      {
+        "imagen": "/assets/img/galeria/auditorio.jpg",
+        "descripcion": "Presentación en un auditorio ante el público"
+      },
+      {
+        "imagen": "/assets/img/galeria/presentacion-jurado.jpg",
+        "descripcion": "Presentación de un proyecto ante el jurado"
+      },
+      {
+        "imagen": "/assets/img/galeria/clase-pupitres.jpg",
+        "descripcion": "Clase presencial con personas sentadas en pupitres"
       }
     ]
   },
   "contacto": {
-    "titulo": "Habla con el equipo",
-    "texto": "Escríbenos para conocer fechas, costos y requisitos de cada servicio.",
+    "titulo": "Hablá con el equipo",
+    "texto": "Escribinos para conocer fechas, costos y requisitos de cada servicio.",
     "correo": "tecemprendelab@itcr.ac.cr",
     "telefono": "2550-9270",
     "whatsapp": "8748-6464",
@@ -55,6 +99,6 @@
     "linea": "TEC Emprende Lab · Instituto Tecnológico de Costa Rica",
     "sitio_web": "https://www.tec.ac.cr/tec-emprende-lab",
     "instagram": "https://www.instagram.com/tecemprendelab/",
-    "nota": "Costos y fechas pueden cambiar. Confirma con el equipo antes de planificar."
+    "nota": "Costos y fechas pueden cambiar. Confirmá con el equipo antes de planificar."
   }
 }

@@ -1,7 +1,6 @@
 /* Espaciado entre elementos y reducción de movimiento */
 
 /* Más aire entre elementos */
-.catalog-head { padding-bottom: 12px; }
 .filterbar { margin-bottom: 8px; }
 .band { padding: 64px 0 96px; }
 .band .grid { gap: 48px; }
@@ -23,7 +22,8 @@
 .band .card-media figcaption { margin-top: 16px; }
 .svc-tec .ribbon { margin-bottom: 30px; }
 .band .facts li.price { top: 0; }
-.band .svc-tec .facts li.price { top: -6px; }
+/* El precio del Técnico va igual que la etiqueta «Programa destacado»: mismo tamaño y altura */
+.band .svc-tec .facts li.price { top: 0; padding: 4px 14px; border: 0; font-size: 15px; font-weight: 600; line-height: 1.7; box-shadow: none; }
 @media (max-width: 599px) {
   .band { padding: 40px 0 64px; }
   .band .grid { gap: 36px; }

@@ -21,15 +21,17 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=5">
-  <link rel="stylesheet" href="css/base.css?v=5">
-  <link rel="stylesheet" href="css/header-hero.css?v=5">
-  <link rel="stylesheet" href="css/catalog.css?v=5">
-  <link rel="stylesheet" href="css/sections.css?v=5">
-  <link rel="stylesheet" href="css/responsive.css?v=5">
-  <link rel="stylesheet" href="css/accessible.css?v=5">
-  <link rel="stylesheet" href="css/band.css?v=5">
-  <link rel="stylesheet" href="css/spacing.css?v=5">
+  <link rel="stylesheet" href="css/fonts.css?v=35">
+  <link rel="stylesheet" href="css/base.css?v=35">
+  <link rel="stylesheet" href="css/header-hero.css?v=35">
+  <link rel="stylesheet" href="css/catalog.css?v=35">
+  <link rel="stylesheet" href="css/sections.css?v=35">
+  <link rel="stylesheet" href="css/responsive.css?v=35">
+  <link rel="stylesheet" href="css/accessible.css?v=35">
+  <link rel="stylesheet" href="css/band.css?v=35">
+  <link rel="stylesheet" href="css/spacing.css?v=35">
+  <link rel="stylesheet" href="css/cards.css?v=35">
+  <link rel="stylesheet" href="css/motion.css?v=35">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -51,7 +53,13 @@
 
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-  <div class="topbar">
+  <!-- Entrada: el logo aparece con una onda y se retira solo (2,7 s). Un clic o una tecla la saltan. -->
+  <div class="entrada" aria-hidden="true">
+    <span class="entrada-onda"></span><span class="entrada-onda"></span><span class="entrada-onda"></span>
+    <img class="entrada-logo" src="assets/logo-tec-emprende-lab.svg" alt="" width="422" height="97">
+  </div>
+
+  <div class="topbar" role="region" aria-label="Datos de contacto">
     <div class="container">
       <ul class="topbar-list" aria-label="Contacto rápido">
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a target="_top" href="mailto:{{ contacto.correo }}">{{ contacto.correo }}</a></li>
@@ -99,13 +107,13 @@
       </div>
   <div class="filterbar" id="filtros">
     <div class="container">
-      <form class="search" role="search" onsubmit="return false">
+      <div class="search" role="search">
         <label for="buscador">Buscar un servicio</label>
         <div class="field">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-          <input type="search" id="buscador" name="buscador" placeholder="Ejemplo: costos" autocomplete="off">
+          <input type="search" id="buscador" name="buscador" placeholder="Buscar un servicio" autocomplete="off">
         </div>
-      </form>
+      </div>
       <div class="pills" role="group" aria-label="Filtrar por tipo de servicio">
         <button type="button" class="pill" data-filter="todos" aria-pressed="true">Todos</button>
 {{{ filtros }}}
@@ -122,7 +130,7 @@
 
         <div class="empty" id="sin-resultados" role="status">
           <strong>No encontramos servicios con esa búsqueda</strong>
-          <p>Prueba con otra palabra o quita los filtros para ver todo el catálogo.</p>
+          <p>Probá con otra palabra o quitá los filtros para ver todo el catálogo.</p>
           <button type="button" class="btn" id="limpiar">Limpiar filtros</button>
         </div>
         </div>
@@ -133,20 +141,21 @@
       <div class="container">
         <h2 id="t-galeria">{{ galeria.titulo }}</h2>
         <p>{{ galeria.texto }}</p>
-        <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos de TEC Emprende Lab">
-          <ul class="c-track" tabindex="0" aria-label="Fotos; use las flechas del teclado o deslice para ver más">
+        <ul class="mosaico">
 {{{ fotos }}}
-          </ul>
-          <div class="c-controls">
-            <button type="button" class="c-btn c-prev" aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
-            <div class="c-dots" role="group" aria-label="Elegir foto"></div>
-            <button type="button" class="c-btn c-next" aria-label="Foto siguiente"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
-            <button type="button" class="c-btn c-pause">Pausar</button>
-          </div>
-          <p class="c-status sr-only" aria-live="polite"></p>
-        </div>
+        </ul>
       </div>
     </section>
+
+    <dialog id="visor" aria-label="Foto ampliada">
+      <img id="visor-img" alt="">
+      <p id="visor-texto" class="sr-only" aria-live="polite"></p>
+      <div class="visor-botones">
+        <button type="button" class="btn" id="visor-ant"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Anterior</button>
+        <button type="button" class="btn" id="visor-sig">Siguiente<svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <button type="button" class="btn btn-primary" id="visor-cerrar">Cerrar</button>
+      </div>
+    </dialog>
 
     <section class="contact" id="contacto" aria-labelledby="t-contacto">
       <div class="container contact-grid">
@@ -203,7 +212,7 @@
     <div class="dlg-img"><button type="button" class="dlg-close" id="dlg-cerrar" aria-label="Cerrar detalle"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="dlg-body">
       <div class="badges" id="dlg-badges"></div>
-      <h2 id="dlg-titulo"></h2>
+      <h2 id="dlg-titulo">Detalle del servicio</h2>
       <p class="sub" id="dlg-sub"></p>
       <p class="desc" id="dlg-desc"></p>
       <div id="dlg-facts"></div>
@@ -225,7 +234,7 @@
     <div class="qc-body">
       <button type="button" class="qc-close" id="qc-cerrar" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       <h2 id="qc-titulo">Consultar</h2>
-      <p class="qc-sub" id="qc-sub">Elige cómo quieres comunicarte con TEC Emprende Lab.</p>
+      <p class="qc-sub" id="qc-sub">Elegí cómo querés comunicarte con TEC Emprende Lab.</p>
       <div class="qc-list">
         <a target="_blank" rel="noopener" class="qc-item wa" id="qc-wa" href="{{ wa_enlace }}"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><strong>WhatsApp</strong><span>{{ contacto.whatsapp }}</span></div></a>
         <a target="_top" class="qc-item" id="qc-mail" href="mailto:{{ contacto.correo }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><div><strong>Correo electrónico</strong><span>{{ contacto.correo }}</span></div></a>
@@ -236,6 +245,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=35" defer></script>
 </body>
 </html>
