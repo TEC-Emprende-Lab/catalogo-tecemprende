@@ -64,9 +64,6 @@
 .incluye { margin: 0 0 18px; font-size: 17px; }
 .band .detail { color: var(--white); margin: 14px 0 18px; }
 .band .detail h4 { color: var(--sand); }
-.band .detail details { border-color: rgba(255,255,255,.35); }
-.band .detail summary span, .band .detail .course { color: var(--white); }
-.band .detail summary::after { color: var(--sand); }
 .band .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .band .card-actions .btn { width: auto; }
 .band .more, .js .band .more { background: var(--cream); border-color: var(--cream); color: var(--black); }

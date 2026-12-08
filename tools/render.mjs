@@ -72,16 +72,6 @@ function detalleHtml(bloques = []) {
       out.push('                <ul>');
       for (const p of b.puntos || []) out.push(`                  <li>${esc(p)}</li>`);
       out.push('                </ul>');
-    } else if (b.type === 'modulos') {
-      out.push('                ' + (b.modulos || []).map(m =>
-        `<details><summary>${esc(m.numero)} <span>${esc(m.nombre)}</span></summary>` +
-        `<p class="mmeta">${esc(m.meta)}</p><p class="mgoal">${esc(m.objetivo)}</p>` +
-        (m.cursos || []).map(c =>
-          `<div class="cblock"><p class="course"><strong>${esc(c.nombre)}</strong></p>` +
-          `<p class="cmeta">${esc(c.meta)}</p><p class="cdesc">${esc(c.descripcion)}</p>` +
-          `<ul>${(c.temas || []).map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('') +
-        (m.resultado ? `<p class="mout"><strong>Al terminar el módulo:</strong> ${esc(m.resultado)}</p>` : '') +
-        '</details>').join(''));
     }
   }
   return out.join('\n');

@@ -28,15 +28,6 @@ dialog .dlg-img { background-position: var(--pos, center); }
 .detail ul { margin: 0 0 16px; padding-left: 18px; font-size: 13px; }
 .detail li { margin-bottom: 4px; }
 .detail p { margin: 0 0 14px; font-size: 13px; }
-.detail details { border-top: 1px solid var(--border); }
-.detail details:last-of-type { border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-.detail summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
-.detail summary::-webkit-details-marker { display: none; }
-.detail summary::after { content: "+"; margin-left: auto; font-size: 21px; font-weight: 400; color: var(--orange-d); }
-.detail details[open] summary::after { content: "–"; }
-.detail summary span { font-weight: 400; font-size: 13px; color: var(--gray); }
-.detail details ul { margin-bottom: 12px; }
-.detail .course { margin: 4px 0 4px; font-size: 13px; color: var(--black-2); }
 .js .card .detail { display: none; }
 .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
 .more { display: none; }
@@ -87,7 +78,6 @@ dialog[open]::backdrop { animation: fadeIn .2s ease; }
 dialog.closing[open] { animation: dlgOut .2s ease forwards; }
 dialog.closing[open]::backdrop { animation: fadeOut .2s ease forwards; }
 .swap { animation: swapIn .2s cubic-bezier(.2, .7, .2, 1); }
-.detail details[open] > :not(summary) { animation: openDown .2s ease; }
 .copy.done { background: var(--green-l); border-color: var(--green-d); color: var(--green-d); }
 
 /* Ventana de detalle */

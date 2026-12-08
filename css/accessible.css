@@ -34,17 +34,7 @@ body { font-size: 17px; line-height: 1.7; }
 .js .more { background: var(--black); border-color: var(--black); color: var(--cream); font-weight: 600; }
 .js .more:hover { background: var(--orange-d); border-color: var(--orange-d); }
 .detail h4, .dlg-body .detail h3 { font-size: 15px; }
-.detail ul, .detail p, .detail .course { font-size: 17px; }
-.detail summary { font-size: 17px; min-height: 52px; }
-.detail summary span { font-size: 15px; }
-.detail .mmeta { margin: 4px 0 4px; font-size: 15px; font-weight: 600; color: var(--orange-d); }
-.detail .mgoal { margin: 0 0 12px; }
-.detail .cblock { margin: 0 0 14px; padding: 10px 12px; background: var(--cream); border-radius: var(--radius-md); }
-.detail .cblock .course { margin: 0; }
-.detail .cblock .cmeta { margin: 2px 0 6px; font-size: 15px; color: var(--gray); }
-.detail .cblock .cdesc { margin: 0 0 6px; }
-.detail .cblock ul { margin-bottom: 4px; }
-.detail .mout { margin: 0 0 14px; padding: 10px 12px; border-left: 4px solid var(--orange); background: var(--tint); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.detail ul, .detail p { font-size: 17px; }
 .dlg-body h2 { font-size: 28px; }
 .dlg-body .desc { font-size: 17px; }
 .dlg-nav .btn { min-height: 48px; }
