@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- El logo de entrada se muestra una vez por visita; al recargar ya no -->
+  <script>try { if (sessionStorage.getItem("entrada")) document.documentElement.classList.add("sin-entrada"); else sessionStorage.setItem("entrada", "1"); } catch (e) {}</script>
   <meta name="theme-color" content="#FAF5EC">
   <title>Catálogo de servicios | TEC Emprende Lab</title>
   <meta name="description" content="Catálogo de servicios de TEC Emprende Lab, centro de emprendimiento e incubación de empresas del Instituto Tecnológico de Costa Rica.">
@@ -53,7 +55,7 @@
 
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
-  <!-- Entrada: el logo aparece con una onda y se retira solo (2,7 s). Un clic o una tecla la saltan. -->
+  <!-- Entrada: el logo aparece con una onda y se retira solo (2,7 s), una vez por visita. Un clic o una tecla la saltan. -->
   <div class="entrada" aria-hidden="true">
     <span class="entrada-onda"></span><span class="entrada-onda"></span><span class="entrada-onda"></span>
     <img class="entrada-logo" src="assets/logo-tec-emprende-lab.svg" alt="" width="422" height="97">
