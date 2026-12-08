@@ -2,8 +2,8 @@
 
 /* Galería */
 .gallery { padding: 24px 0 8px; }
-.gallery h2 { margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -.3px; }
-.gallery p { margin: 0 0 22px; color: var(--gray); font-size: 14px; }
+.gallery h2 { margin: 0 0 6px; font-size: 28px; font-weight: 600; letter-spacing: -.3px; }
+.gallery p { margin: 0 0 22px; color: var(--gray); font-size: 15px; }
 
 /* Mosaico de fotos (adaptado de un «masonry gallery»): columnas de alturas variadas,
    entrada de desenfoque a nítido y respuesta al pasar el mouse. Sin JavaScript se ven
@@ -35,13 +35,13 @@
 /* Contacto */
 .contact { background: var(--cream-2); border-top: 1px solid var(--border); padding: 64px 0; margin-top: 40px; }
 .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: stretch; }
-.contact h2 { margin: 0 0 8px; font-size: 26px; font-weight: 600; letter-spacing: -.3px; }
+.contact h2 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -.3px; }
 .contact .intro { margin: 0 0 24px; color: var(--gray); max-width: 520px; }
 .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .contact-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .contact-item .ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--cream-2); color: var(--orange-d); flex: none; }
 .contact-item .txt { flex: 1; min-width: 0; }
-.contact-item .lbl { display: block; font-size: 11px; font-weight: 600; color: var(--gray); }
+.contact-item .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--gray); }
 .contact-item .val { display: block; font-size: 15px; overflow-wrap: anywhere; }
 .copy { display: none; min-height: 40px; padding: 6px 12px; }
 .js .copy { display: inline-flex; }
@@ -53,14 +53,14 @@
 /* Pie */
 .site-footer { background: var(--black); color: var(--cream); padding: 44px 0 32px; font-size: 13px; }
 .footer-grid { display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 32px; }
-.site-footer h2 { margin: 0 0 10px; font-size: 11px; font-weight: 600; color: var(--cream-3); }
-.site-footer .tagline { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
+.site-footer h2 { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--cream-3); }
+.site-footer .tagline { margin: 0 0 6px; font-size: 17px; font-weight: 500; }
 .site-footer p { margin: 0 0 6px; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 24px; }
 .site-footer li { margin-bottom: 6px; break-inside: avoid; }
 .site-footer a { color: var(--cream); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; color: var(--sand); }
-.site-footer .note { margin-top: 28px; padding-top: 18px; border-top: 1px solid #3A3220; color: var(--cream-3); font-size: 12px; }
+.site-footer .note { margin-top: 28px; padding-top: 18px; border-top: 1px solid #3A3220; color: var(--cream-3); font-size: 13px; }
 @media (max-width: 719px) { .footer-grid { grid-template-columns: 1fr; } }
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 200; padding: 10px 18px; border-radius: var(--radius-md); background: var(--black); color: var(--cream); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }

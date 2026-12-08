@@ -17,15 +17,15 @@
 .band .svc:not(.svc-tec) .card-media { position: relative; flex: none; width: 100%; text-align: left; }
 .band .svc:not(.svc-tec) .thumb { width: 100%; height: 200px; border-radius: 0; }
 /* El texto de la foto va como etiqueta sobre la imagen, no como franja aparte */
-.band .svc:not(.svc-tec) .card-media figcaption { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); margin: 0; padding: 5px 14px; border-radius: 999px; background: rgba(26, 22, 18, .82); color: #fff; font-size: 13px; line-height: 1.4; }
+.band .svc:not(.svc-tec) .card-media figcaption { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); margin: 0; padding: 5px 14px; border-radius: var(--radius-pill); background: rgba(26, 22, 18, .82); color: #fff; font-size: 13px; line-height: 1.4; }
 
 .band .svc:not(.svc-tec) .card-body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 20px; color: var(--black); }
 .band .svc:not(.svc-tec) .card h3 { margin: 0; padding: 0; color: var(--black); font-size: 21px; }
 .band .svc:not(.svc-tec) .sub { margin: 4px 0 12px; padding: 0 0 12px; color: var(--orange-d); border-bottom: 1px solid var(--border); }
-.band .svc:not(.svc-tec) .desc { margin: 0 0 14px; color: var(--black); font-size: 16px; }
+.band .svc:not(.svc-tec) .desc { margin: 0 0 14px; color: var(--black); font-size: 17px; }
 .band .svc:not(.svc-tec) .facts { gap: 8px; margin: 0 0 14px; }
-.band .svc:not(.svc-tec) .facts li { padding: 4px 12px; background: var(--cream-2); color: var(--black-2); font-size: 14px; }
-.band .svc:not(.svc-tec) .facts li.price { position: static; order: -1; flex-basis: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: var(--orange-d); font-size: 20px; }
+.band .svc:not(.svc-tec) .facts li { padding: 4px 12px; background: var(--cream-2); color: var(--black-2); font-size: 15px; }
+.band .svc:not(.svc-tec) .facts li.price { position: static; order: -1; flex-basis: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: var(--orange-d); font-size: 21px; }
 .band .svc:not(.svc-tec) .incluye { margin: 0 0 16px; color: var(--black-2); font-size: 15px; }
 .band .svc:not(.svc-tec) .detail { color: var(--black); }
 .band .svc:not(.svc-tec) .detail h4 { color: var(--gray); }
