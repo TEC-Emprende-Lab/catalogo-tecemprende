@@ -19,10 +19,16 @@ const servicios = readdirSync(join(raiz, 'content/servicios'))
   .map(f => ({ id: f.replace(/\.json$/, ''), ...leerJson(join('content/servicios', f)) }));
 
 const errores = validar({ sitio, secciones, servicios });
+const revisarFoto = (ruta, donde) => {
+  if (ruta && ruta.startsWith('/') && !existsSync(join(raiz, ruta))) errores.push(`${donde}: no existe la foto ${ruta}.`);
+};
+revisarFoto(sitio.portada?.imagen, 'Portada');
+revisarFoto(sitio.contacto?.imagen, 'Contacto');
+for (const f of sitio.galeria?.fotos || []) revisarFoto(f.imagen, 'Galería');
 for (const s of servicios) {
-  if (s.imagen && s.imagen.startsWith('/') && !existsSync(join(raiz, s.imagen))) {
-    errores.push(`Servicio "${s.titulo || s.id}": no existe la foto ${s.imagen}.`);
-  }
+  const nombre = `Servicio "${s.titulo || s.id}"`;
+  revisarFoto(s.imagen, nombre);
+  for (const f of s.galeria || []) revisarFoto(f.imagen, nombre);
 }
 if (errores.length) {
   console.error('\nNo se publicó: hay que corregir estos datos en el administrador:\n');
