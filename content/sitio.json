@@ -3,7 +3,7 @@
     "antetitulo": "Centro de emprendimiento e incubación",
     "titulo": "Te acompañamos a emprender",
     "texto": "Programa técnico, cursos, incubación con capital semilla, asesorías, charlas y alquiler de espacio para personas emprendedoras.",
-    "imagen": "/assets/img/hero.jpg"
+    "imagen": "/assets/img/hero.webp"
   },
   "catalogo": {
     "titulo": "Servicios disponibles",
@@ -91,7 +91,7 @@
     "whatsapp": "8748-6464",
     "direccion": "Campus Tecnológico Central, Cartago",
     "mapa": "https://maps.app.goo.gl/id8T5inS1TdjKSms6",
-    "imagen": "/assets/img/contacto.jpg",
+    "imagen": "/assets/img/contacto.webp",
     "imagen_descripcion": "Fachada del espacio de coworking de TEC Emprende Lab, con rótulo de coworking"
   },
   "pie": {

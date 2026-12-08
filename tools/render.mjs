@@ -128,7 +128,25 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
   const correo = sitio.contacto.correo;
   const usadas = (secciones.secciones || []).filter(sec => visibles.some(s => s.area === sec.id));
 
+  /* Datos del Lab para buscadores (schema.org): salen de content/sitio.json */
+  const SITIO = 'https://catalogo-tecemprende.vercel.app/';
+  const organizacion = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'TEC Emprende Lab',
+    url: SITIO,
+    logo: SITIO + 'assets/logo-tec-emprende-lab.svg',
+    email: correo,
+    telephone: '+506' + soloDigitos(sitio.contacto.telefono),
+    address: { '@type': 'PostalAddress', streetAddress: sitio.contacto.direccion, addressCountry: 'CR' },
+    parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Instituto Tecnológico de Costa Rica' },
+    sameAs: [sitio.pie.sitio_web, sitio.pie.instagram].filter(Boolean)
+  };
+  const portada = String(sitio.portada.imagen || '').trim();
+
   const bloques = {
+    datos_estructurados: `<script type="application/ld+json">${JSON.stringify(organizacion).replace(/</g, '\\u003c')}</script>`,
+    precarga_portada: cssUrl(portada) ? `<link rel="preload" href="${esc(portada)}" as="image">` : '',
     filtros: usadas.map(sec =>
       `        <button type="button" class="pill" data-filter="${esc(sec.id)}" aria-pressed="false">${esc(sec.filtro)}</button>`).join('\n'),
     secciones: usadas.map(sec => `        <section class="svc ${AREAS_CLASE[sec.id] || 'svc-' + esc(sec.id)}" id="g-${esc(sec.id)}" aria-labelledby="t-g-${esc(sec.id)}">

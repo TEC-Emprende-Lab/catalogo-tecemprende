@@ -11,8 +11,8 @@
   --field-border: #867959; /* borde de campos: contraste 3:1 sobre crema y blanco */
   --font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --header-h: 64px;
-  --img-hero: url("../assets/img/hero.jpg");
-  --img-contacto: url("../assets/img/contacto.jpg");
+  --img-hero: url("../assets/img/hero.webp");
+  --img-contacto: url("../assets/img/contacto.webp");
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 80px); }
