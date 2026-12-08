@@ -149,6 +149,7 @@
 .flotante-sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
 .site-footer { padding-bottom: 96px; }
 @media (max-width: 599px) {
+  .flotante.espera:not([open]) { visibility: hidden; }
   .flotante summary { padding: 0; width: 56px; }
   .flotante-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
