@@ -160,7 +160,7 @@ collections:
                 label_singular: Foto
                 widget: list
                 summary: '{{fields.descripcion}}'
-                hint: 'Se muestran en un carrusel, en el orden de esta lista. Use fotos horizontales.'
+                hint: 'Se muestran en un mosaico, en el orden de esta lista. Las fotos se recortan; al tocarlas se ven completas.'
                 fields:
                   - { name: imagen, label: Foto, widget: image, choose_url: false,
                       hint: 'Solo fotos con autorización de imagen de las personas que aparecen.' }

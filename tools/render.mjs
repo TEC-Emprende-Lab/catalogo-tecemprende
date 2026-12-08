@@ -136,8 +136,8 @@ ${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo)).
 
           </div>
         </section>`).join('\n\n'),
-    fotos: (sitio.galeria.fotos || []).map(f =>
-      `            <li class="c-slide"><figure><div class="c-img" aria-hidden="true" style="${esc('--img: ' + cssUrl(f.imagen))}"></div><figcaption>${esc(f.descripcion)}</figcaption></figure></li>`
+    fotos: (sitio.galeria.fotos || []).filter(f => cssUrl(f.imagen)).map(f =>
+      `          <li class="m-item"><a class="m-foto" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="" loading="lazy" decoding="async"><span class="m-texto">${esc(f.descripcion)}</span></a></li>`
     ).join('\n'),
     indice: visibles.map(s => `            <li><a href="#${esc(s.id)}">${esc(s.nombre_completo)}</a></li>`).join('\n'),
     catalogo_texto: parrafos(sitio.catalogo.texto, '        '),

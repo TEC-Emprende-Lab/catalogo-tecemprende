@@ -21,16 +21,16 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=8">
-  <link rel="stylesheet" href="css/base.css?v=8">
-  <link rel="stylesheet" href="css/header-hero.css?v=8">
-  <link rel="stylesheet" href="css/catalog.css?v=8">
-  <link rel="stylesheet" href="css/sections.css?v=8">
-  <link rel="stylesheet" href="css/responsive.css?v=8">
-  <link rel="stylesheet" href="css/accessible.css?v=8">
-  <link rel="stylesheet" href="css/band.css?v=8">
-  <link rel="stylesheet" href="css/spacing.css?v=8">
-  <link rel="stylesheet" href="css/cards.css?v=8">
+  <link rel="stylesheet" href="css/fonts.css?v=9">
+  <link rel="stylesheet" href="css/base.css?v=9">
+  <link rel="stylesheet" href="css/header-hero.css?v=9">
+  <link rel="stylesheet" href="css/catalog.css?v=9">
+  <link rel="stylesheet" href="css/sections.css?v=9">
+  <link rel="stylesheet" href="css/responsive.css?v=9">
+  <link rel="stylesheet" href="css/accessible.css?v=9">
+  <link rel="stylesheet" href="css/band.css?v=9">
+  <link rel="stylesheet" href="css/spacing.css?v=9">
+  <link rel="stylesheet" href="css/cards.css?v=9">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -134,20 +134,21 @@
       <div class="container">
         <h2 id="t-galeria">{{ galeria.titulo }}</h2>
         <p>{{ galeria.texto }}</p>
-        <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos de TEC Emprende Lab">
-          <ul class="c-track" tabindex="0" aria-label="Fotos; usá las flechas del teclado o deslizá para ver más">
+        <ul class="mosaico">
 {{{ fotos }}}
-          </ul>
-          <div class="c-controls">
-            <button type="button" class="c-btn c-prev" aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
-            <div class="c-dots" role="group" aria-label="Elegir foto"></div>
-            <button type="button" class="c-btn c-next" aria-label="Foto siguiente"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
-            <button type="button" class="c-btn c-pause">Pausar</button>
-          </div>
-          <p class="c-status sr-only" aria-live="polite"></p>
-        </div>
+        </ul>
       </div>
     </section>
+
+    <dialog id="visor" aria-label="Foto ampliada">
+      <img id="visor-img" alt="">
+      <p id="visor-texto" aria-live="polite"></p>
+      <div class="visor-botones">
+        <button type="button" class="btn" id="visor-ant"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Anterior</button>
+        <button type="button" class="btn" id="visor-sig">Siguiente<svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <button type="button" class="btn btn-primary" id="visor-cerrar">Cerrar</button>
+      </div>
+    </dialog>
 
     <section class="contact" id="contacto" aria-labelledby="t-contacto">
       <div class="container contact-grid">
@@ -237,6 +238,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=8" defer></script>
+  <script src="js/main.js?v=9" defer></script>
 </body>
 </html>
