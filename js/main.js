@@ -115,12 +115,27 @@
     var img = document.getElementById('visor-img');
     var texto = document.getElementById('visor-texto');
     var cur = 0, serie = fotos;
-    function ver(i) {
+    /* dir: 1 siguiente, -1 anterior, 0 al abrir. La foto nueva entra desde ese lado
+       cuando ya cargó, para que no se vea un salto. */
+    function ver(i, dir) {
       cur = (i + serie.length) % serie.length;
+      var url = serie[cur].getAttribute('href');
       var desc = serie[cur].querySelector('img').alt;
-      img.src = serie[cur].getAttribute('href');
-      img.alt = desc;
       texto.textContent = desc;
+      function pintar() {
+        img.src = url;
+        img.alt = desc;
+        if (dir && !reduce && img.animate) {
+          img.animate(
+            [{ opacity: 0, transform: 'translateX(' + (dir * 40) + 'px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 450, easing: 'cubic-bezier(.22, .61, .36, 1)' }
+          );
+        }
+      }
+      if (!dir) { pintar(); return; }
+      var previa = new Image();
+      previa.onload = previa.onerror = function () { if (serie[cur].getAttribute('href') === url) pintar(); };
+      previa.src = url;
     }
     /* Delegado en el documento: la ventana de detalle copia las fotos al abrirse.
        La serie son las fotos de la misma lista (galería general o fotos del espacio). */
@@ -131,14 +146,21 @@
       serie = Array.prototype.slice.call(f.closest('ul').querySelectorAll('a[data-visor]'));
       ver(serie.indexOf(f)); visor.showModal(); root.classList.add('lock');
     });
-    document.getElementById('visor-ant').addEventListener('click', function () { ver(cur - 1); });
-    document.getElementById('visor-sig').addEventListener('click', function () { ver(cur + 1); });
+    document.getElementById('visor-ant').addEventListener('click', function () { ver(cur - 1, -1); });
+    document.getElementById('visor-sig').addEventListener('click', function () { ver(cur + 1, 1); });
+    /* En celular: deslizar el dedo sobre la foto */
+    var tx = 0, ty = 0;
+    visor.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    visor.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 50 && Math.abs(dy) < 60) ver(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    }, { passive: true });
     document.getElementById('visor-cerrar').addEventListener('click', function () { visor.close(); });
     visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
     visor.addEventListener('close', function () { if (!dlg.open) root.classList.remove('lock'); });
     visor.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); ver(cur + 1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); ver(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); ver(cur + 1, 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); ver(cur - 1, -1); }
     });
   })();
 

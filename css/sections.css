@@ -26,7 +26,7 @@
 
 /* La ventana se ajusta a la foto: mismo margen a los lados, arriba y abajo */
 #visor { width: max-content; min-width: min(380px, calc(100% - 32px)); max-width: calc(100% - 32px); padding: 16px; border: 0; border-radius: var(--radius-xl); background: var(--cream); color: var(--black); }
-#visor[open] { margin: auto; }
+#visor[open] { margin: auto; overflow-x: clip; }
 #visor::backdrop { background: rgba(26, 22, 18, .8); }
 #visor img { display: block; width: auto; height: auto; max-width: min(968px, calc(100vw - 64px)); max-height: 70vh; max-height: 70dvh; margin: 0 auto; border-radius: var(--radius-lg); }
 .visor-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
