@@ -33,7 +33,7 @@ body { font-size: 17px; line-height: 1.7; }
 .card-actions .btn { width: 100%; }
 .js .more { background: var(--black); border-color: var(--black); color: var(--cream); font-weight: 600; }
 .js .more:hover { background: var(--orange-d); border-color: var(--orange-d); }
-.detail h4 { font-size: 15px; }
+.detail h4, .dlg-body .detail h3 { font-size: 15px; }
 .detail ul, .detail p, .detail .course { font-size: 17px; }
 .detail summary { font-size: 17px; min-height: 52px; }
 .detail summary span { font-size: 15px; }

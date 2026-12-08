@@ -50,7 +50,6 @@
 
 /* Fotos del espacio dentro de la tarjeta (campo «galeria» del servicio) */
 .espacio { margin: 0 0 18px; }
-.espacio p { margin: 0 0 8px; font-size: 15px; }
 .espacio-fotos, .detail ul.espacio-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .detail ul.espacio-fotos li { margin: 0; }
 .e-foto { display: block; overflow: hidden; border-radius: var(--radius-md); background: var(--cream-3); }

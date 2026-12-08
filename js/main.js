@@ -213,6 +213,10 @@
     document.getElementById('dlg-incluye').innerHTML = inc ? inc.innerHTML : '';
     document.getElementById('dlg-facts').innerHTML = card.querySelector('.facts').outerHTML;
     document.getElementById('dlg-detail').innerHTML = card.querySelector('.detail').outerHTML;
+    /* En la ventana el título es h2: los apartados pasan a h3 para no saltar niveles */
+    Array.prototype.forEach.call(document.querySelectorAll('#dlg-detail h4'), function (h) {
+      var n = document.createElement('h3'); n.innerHTML = h.innerHTML; h.parentNode.replaceChild(n, h);
+    });
     var cta = card.querySelector('.cta'), dcta = document.getElementById('dlg-cta'), dcal = document.getElementById('dlg-cal');
     dcta.setAttribute('href', cta.getAttribute('href'));
     var hasCal = !!card.querySelector('.cal');

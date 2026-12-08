@@ -98,7 +98,7 @@ function tarjetaHtml(s, seccion, correo) {
   /* Fotos propias del servicio (por ejemplo, del espacio en alquiler): se ven en «Ver detalles» */
   const fotos = (s.galeria || []).filter(f => cssUrl(f.imagen));
   const espacio = fotos.length
-    ? `                <div class="espacio"><p><strong>Así es el espacio</strong></p><ul class="espacio-fotos">${fotos.map(f =>
+    ? `                <div class="espacio"><h4>Así es el espacio</h4><ul class="espacio-fotos">${fotos.map(f =>
       `<li><a class="e-foto" data-visor="${esc(s.id)}" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></div>\n`
     : '';
   return `          <article class="card reveal" id="${esc(s.id)}" data-img="${esc(s.id)}" data-area="${esc(s.area)}" data-area-label="${esc(seccion.etiqueta)}" data-subject="${esc(s.nombre_completo)}" style="${esc(estilo)}">

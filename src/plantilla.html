@@ -21,17 +21,17 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=30">
-  <link rel="stylesheet" href="css/base.css?v=30">
-  <link rel="stylesheet" href="css/header-hero.css?v=30">
-  <link rel="stylesheet" href="css/catalog.css?v=30">
-  <link rel="stylesheet" href="css/sections.css?v=30">
-  <link rel="stylesheet" href="css/responsive.css?v=30">
-  <link rel="stylesheet" href="css/accessible.css?v=30">
-  <link rel="stylesheet" href="css/band.css?v=30">
-  <link rel="stylesheet" href="css/spacing.css?v=30">
-  <link rel="stylesheet" href="css/cards.css?v=30">
-  <link rel="stylesheet" href="css/motion.css?v=30">
+  <link rel="stylesheet" href="css/fonts.css?v=31">
+  <link rel="stylesheet" href="css/base.css?v=31">
+  <link rel="stylesheet" href="css/header-hero.css?v=31">
+  <link rel="stylesheet" href="css/catalog.css?v=31">
+  <link rel="stylesheet" href="css/sections.css?v=31">
+  <link rel="stylesheet" href="css/responsive.css?v=31">
+  <link rel="stylesheet" href="css/accessible.css?v=31">
+  <link rel="stylesheet" href="css/band.css?v=31">
+  <link rel="stylesheet" href="css/spacing.css?v=31">
+  <link rel="stylesheet" href="css/cards.css?v=31">
+  <link rel="stylesheet" href="css/motion.css?v=31">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -59,7 +59,7 @@
     <img class="entrada-logo" src="assets/logo-tec-emprende-lab.svg" alt="" width="422" height="97">
   </div>
 
-  <div class="topbar">
+  <div class="topbar" role="region" aria-label="Datos de contacto">
     <div class="container">
       <ul class="topbar-list" aria-label="Contacto rápido">
         <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a target="_top" href="mailto:{{ contacto.correo }}">{{ contacto.correo }}</a></li>
@@ -107,13 +107,13 @@
       </div>
   <div class="filterbar" id="filtros">
     <div class="container">
-      <form class="search" role="search" onsubmit="return false">
+      <div class="search" role="search">
         <label for="buscador">Buscar un servicio</label>
         <div class="field">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           <input type="search" id="buscador" name="buscador" placeholder="Buscar un servicio" autocomplete="off">
         </div>
-      </form>
+      </div>
       <div class="pills" role="group" aria-label="Filtrar por tipo de servicio">
         <button type="button" class="pill" data-filter="todos" aria-pressed="true">Todos</button>
 {{{ filtros }}}
@@ -212,7 +212,7 @@
     <div class="dlg-img"><button type="button" class="dlg-close" id="dlg-cerrar" aria-label="Cerrar detalle"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <div class="dlg-body">
       <div class="badges" id="dlg-badges"></div>
-      <h2 id="dlg-titulo"></h2>
+      <h2 id="dlg-titulo">Detalle del servicio</h2>
       <p class="sub" id="dlg-sub"></p>
       <p class="desc" id="dlg-desc"></p>
       <div id="dlg-facts"></div>
@@ -245,6 +245,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=30" defer></script>
+  <script src="js/main.js?v=31" defer></script>
 </body>
 </html>
