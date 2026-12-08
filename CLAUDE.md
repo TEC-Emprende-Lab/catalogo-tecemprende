@@ -13,6 +13,7 @@ Página estática (HTML, CSS y JS puros) que presenta los servicios del Lab. Se 
 - Los CSS se cargan en el orden de `src/plantilla.html`; ese orden importa.
 - El contenido vive en `content/` (JSON) y se edita desde `/admin` (Decap CMS, flujo editorial: borrador → revisión → publicar). No escribir contenido directo en la plantilla; si se agrega un campo, actualizar `tools/render.mjs` y `admin/config.yml` juntos.
 - Vercel arma la página con `node tools/build.mjs` (sin dependencias). `tools/render.mjs` valida los datos y detiene la publicación si algo falta.
+- El tema navideño se controla con `navidad` en `content/sitio.json` (estilos en `css/navidad.css`). El botón flotante «Secciones» lleva a cada sección y no repite el contacto.
 - Cada cambio de contenido: probar búsqueda (sin tildes), filtros, ventana de detalle y ventana de contacto rápido.
 
 ## Flujo de trabajo

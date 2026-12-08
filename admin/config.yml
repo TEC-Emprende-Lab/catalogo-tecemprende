@@ -23,7 +23,7 @@ site_url: https://catalogo-tecemprende.vercel.app
 display_url: https://catalogo-tecemprende.vercel.app
 logo_url: /assets/logo-tec-emprende-lab.svg
 
-# Fotos nuevas: JPG de menos de 150 KB y unos 1600 px de ancho como máximo.
+# Fotos nuevas: JPG o WebP de menos de 200 KB y unos 1600 px de ancho como máximo.
 media_folder: assets/img/subidas
 public_folder: /assets/img/subidas
 

@@ -17,7 +17,10 @@ administrador en `/admin`; al publicar, Vercel arma la página completa (tambié
 Si un dato obligatorio falta o es inválido (por ejemplo, un correo mal escrito), la vista previa falla con un
 mensaje que dice qué corregir, y el sitio publicado no se toca.
 
-Recomendaciones: fotos JPG de menos de 150 KB y unos 1600 px de ancho, solo con autorización de imagen de las
+**Tema navideño:** se prende y apaga en **Textos del sitio → Tema navideño** (`navidad` en `content/sitio.json`).
+Apáguelo cuando termine la temporada.
+
+Recomendaciones: fotos JPG o WebP de menos de 200 KB y unos 1600 px de ancho, solo con autorización de imagen de las
 personas que aparecen; si un dato no está confirmado, escriba «por anunciarse» o «por consulta».
 
 ## Estructura
@@ -46,8 +49,10 @@ css/
   spacing.css         Espaciado y reducción de movimiento
   cards.css           Técnico destacado y las demás tarjetas en cuadrícula
   motion.css          Entrada con el logo y animaciones unificadas
-js/main.js            Búsqueda, filtros, ventana de detalle y contacto rápido
-assets/img/           Fotografías (JPG optimizadas); assets/img/subidas/ guarda las que se suben desde /admin
+  navidad.css         Tema navideño: guirnaldas, luces, nieve y gorrito del logo
+js/main.js            Búsqueda, filtros, ventana de detalle, contacto rápido y botón flotante «Secciones»
+robots.txt, sitemap.xml  Datos para buscadores
+assets/img/           Fotografías optimizadas (WebP y JPG); assets/img/subidas/ guarda las que se suben desde /admin
 assets/fonts/         Poppins en WOFF2
 assets/favicon.svg    Ícono de la pestaña
 assets/logo-tec-emprende-lab.svg  Logo del encabezado
