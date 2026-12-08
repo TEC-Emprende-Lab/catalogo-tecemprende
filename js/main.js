@@ -6,6 +6,14 @@
 
 (function () {
   var root = document.documentElement;
+  /* Entrada con el logo: se salta con clic o tecla, y no se muestra al abrir un servicio directo (#id) */
+  var intro = document.querySelector('.entrada');
+  function saltarIntro() { root.classList.add('sin-entrada'); }
+  if (intro) {
+    if (location.hash.length > 1) saltarIntro();
+    intro.addEventListener('click', saltarIntro);
+    document.addEventListener('keydown', function () { if (getComputedStyle(intro).visibility !== 'hidden') saltarIntro(); });
+  }
   root.classList.add('js');
 
   var input = document.getElementById('buscador');
@@ -88,7 +96,7 @@
     revealEls.forEach(function (c) { c.classList.add('in'); });
   }
 
-  /* Mosaico de fotos: entrada de desenfoque a nítido al desplazarse, y visor para
+  /* Mosaico de fotos: aparecen al desplazarse (igual que las tarjetas), y visor para
      ver cada foto completa (flechas del teclado y Esc). */
   (function () {
     var fotos = Array.prototype.slice.call(document.querySelectorAll('.m-foto'));

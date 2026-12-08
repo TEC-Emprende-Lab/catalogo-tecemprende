@@ -21,16 +21,17 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=11">
-  <link rel="stylesheet" href="css/base.css?v=11">
-  <link rel="stylesheet" href="css/header-hero.css?v=11">
-  <link rel="stylesheet" href="css/catalog.css?v=11">
-  <link rel="stylesheet" href="css/sections.css?v=11">
-  <link rel="stylesheet" href="css/responsive.css?v=11">
-  <link rel="stylesheet" href="css/accessible.css?v=11">
-  <link rel="stylesheet" href="css/band.css?v=11">
-  <link rel="stylesheet" href="css/spacing.css?v=11">
-  <link rel="stylesheet" href="css/cards.css?v=12">
+  <link rel="stylesheet" href="css/fonts.css?v=14">
+  <link rel="stylesheet" href="css/base.css?v=14">
+  <link rel="stylesheet" href="css/header-hero.css?v=14">
+  <link rel="stylesheet" href="css/catalog.css?v=14">
+  <link rel="stylesheet" href="css/sections.css?v=14">
+  <link rel="stylesheet" href="css/responsive.css?v=14">
+  <link rel="stylesheet" href="css/accessible.css?v=14">
+  <link rel="stylesheet" href="css/band.css?v=14">
+  <link rel="stylesheet" href="css/spacing.css?v=14">
+  <link rel="stylesheet" href="css/cards.css?v=14">
+  <link rel="stylesheet" href="css/motion.css?v=14">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -51,6 +52,12 @@
   </svg>
 
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+  <!-- Entrada: el logo aparece con una onda y se retira solo (2,7 s). Un clic o una tecla la saltan. -->
+  <div class="entrada" aria-hidden="true">
+    <span class="entrada-onda"></span><span class="entrada-onda"></span><span class="entrada-onda"></span>
+    <img class="entrada-logo" src="assets/logo-tec-emprende-lab.svg" alt="" width="422" height="97">
+  </div>
 
   <div class="topbar">
     <div class="container">
@@ -238,6 +245,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=11" defer></script>
+  <script src="js/main.js?v=14" defer></script>
 </body>
 </html>
