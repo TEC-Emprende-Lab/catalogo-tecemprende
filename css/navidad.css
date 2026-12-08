@@ -30,7 +30,7 @@
 .hero > .container, .contact > .container { position: relative; z-index: 1; }
 
 /* Control discreto para detener nieve y luces */
-.pausa-adornos { position: absolute; right: 190px; bottom: 8px; z-index: 2; min-height: 32px; padding: 4px 8px; border: 0; border-radius: var(--radius-md); background: rgba(26, 22, 18, .7); color: var(--white); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pausa-adornos { position: absolute; right: 190px; bottom: 8px; z-index: 2; min-height: 44px; padding: 4px 8px; border: 0; border-radius: var(--radius-md); background: rgba(26, 22, 18, .7); color: var(--white); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .js.quieto .guirnalda::before, .js.quieto .guirnalda::after, .js.quieto .nieve::before, .js.quieto .nieve::after { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) { .pausa-adornos { display: none; } }

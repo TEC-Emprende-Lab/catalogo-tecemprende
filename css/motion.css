@@ -66,7 +66,7 @@
 /* «Cómo funciona»: abre el detalle con teclado en las tarjetas que tienen agenda */
 .como { display: none; }
 .js .como { display: block; order: 3; width: 100%; min-height: 44px; padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-size: 15px; text-align: center; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.pausa { order: 3; flex-basis: 100%; min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--sand-l); font-size: 13px; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pausa { order: 3; flex-basis: 100%; min-height: 44px; padding: 4px 0; border: 0; background: none; color: var(--sand-l); font-size: 13px; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .pausa:hover { color: var(--white); }
 @media (max-width: 599px) { .pausa { flex-basis: auto; text-align: center; } }
 @keyframes marco { to { --giro: 360deg; } }
