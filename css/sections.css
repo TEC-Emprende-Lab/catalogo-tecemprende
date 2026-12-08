@@ -11,20 +11,17 @@
 .mosaico { columns: 3; column-gap: 20px; margin: 0; padding: 0; list-style: none; }
 .m-item { break-inside: avoid; margin: 0 0 20px; }
 .m-foto { position: relative; display: block; overflow: hidden; border-radius: var(--radius-xl); background: var(--cream-3); box-shadow: 0 10px 30px -12px rgba(26, 22, 18, .25); transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s; }
-.m-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.m-item:nth-child(6n+2) img, .m-item:nth-child(6n+4) img, .m-item:nth-child(6n) img { aspect-ratio: 1 / 1; }
-.m-item:nth-child(6n+3) img { aspect-ratio: 3 / 4; }
-.m-texto { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 16px 12px; background: linear-gradient(transparent, rgba(26, 22, 18, .85) 55%); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.4; }
+/* Cada foto conserva su forma: sin recortes */
+.m-foto img { display: block; width: 100%; height: auto; aspect-ratio: auto 3 / 2; }
 @media (hover: hover) and (pointer: fine) {
   .m-foto:hover { transform: scale(.97); box-shadow: 0 18px 40px -14px rgba(26, 22, 18, .45); }
   .m-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(168, 64, 32, .35), rgba(232, 82, 26, .15)); opacity: 0; transition: opacity .4s; pointer-events: none; }
   .m-foto:hover::after { opacity: 1; }
-  .m-texto { z-index: 1; }
 }
 .js .m-item { opacity: 0; filter: blur(14px); transform: translateY(40px); }
 .js .m-item.in { opacity: 1; filter: none; transform: none; transition: opacity .8s ease, filter .8s ease, transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
-@media (max-width: 899px) { .mosaico { columns: 2; column-gap: 14px; } .m-item { margin-bottom: 14px; } .m-texto { font-size: 13px; padding: 28px 10px 10px; } }
-@media (max-width: 479px) { .mosaico { columns: 1; } .m-item:nth-child(n) img { aspect-ratio: 4 / 3; } }
+@media (max-width: 899px) { .mosaico { columns: 2; column-gap: 14px; } .m-item { margin-bottom: 14px; } }
+@media (max-width: 479px) { .mosaico { columns: 1; } }
 @media (prefers-reduced-motion: reduce) { .js .m-item { opacity: 1; filter: none; transform: none; } .m-foto, .m-foto::after { transition: none; } }
 
 #visor { width: calc(100% - 32px); max-width: 1000px; padding: 16px; border: 0; border-radius: var(--radius-xl); background: var(--cream); color: var(--black); }

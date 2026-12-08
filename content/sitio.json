@@ -18,24 +18,64 @@
         "descripcion": "Entrega de reconocimientos en la feria de emprendimientos"
       },
       {
-        "imagen": "/assets/img/g2.jpg",
-        "descripcion": "Equipo trabajando con computadoras durante un evento"
+        "imagen": "/assets/img/galeria/reto-grupal.jpg",
+        "descripcion": "Foto grupal de participantes del Reto iTEC"
       },
       {
-        "imagen": "/assets/img/g3.jpg",
-        "descripcion": "Vitrina con trofeos y reconocimientos en el espacio del Lab"
+        "imagen": "/assets/img/galeria/reunion-mesa.jpg",
+        "descripcion": "Reunión de trabajo alrededor de una mesa en el Lab"
       },
       {
-        "imagen": "/assets/img/g4.jpg",
-        "descripcion": "Participantes frente a un afiche en la feria de emprendimientos"
+        "imagen": "/assets/img/galeria/dinamica-aire-libre.jpg",
+        "descripcion": "Dinámica de equipo al aire libre"
       },
       {
         "imagen": "/assets/img/g5.jpg",
         "descripcion": "Demostración de un dron en el campus"
       },
       {
-        "imagen": "/assets/img/g6.jpg",
-        "descripcion": "Edificio de TEC Emprende Lab visto desde el parqueo"
+        "imagen": "/assets/img/galeria/capacitacion-grupo.jpg",
+        "descripcion": "Grupo de personas participantes en una sesión de capacitación"
+      },
+      {
+        "imagen": "/assets/img/galeria/reto-camiseta.jpg",
+        "descripcion": "Participante mostrando una camiseta del Reto iTEC"
+      },
+      {
+        "imagen": "/assets/img/galeria/charla-pizarra.jpg",
+        "descripcion": "Charla con pizarra digital ante un grupo en el Lab"
+      },
+      {
+        "imagen": "/assets/img/galeria/feria-puesto.jpg",
+        "descripcion": "Personas visitando un puesto durante una feria al aire libre"
+      },
+      {
+        "imagen": "/assets/img/galeria/premiacion.jpg",
+        "descripcion": "Equipo premiado sosteniendo sus certificados"
+      },
+      {
+        "imagen": "/assets/img/galeria/exposicion-pantalla.jpg",
+        "descripcion": "Dos personas exponiendo junto a una pantalla"
+      },
+      {
+        "imagen": "/assets/img/galeria/reto-equipo.jpg",
+        "descripcion": "Equipo conversando y trabajando durante el Reto iTEC"
+      },
+      {
+        "imagen": "/assets/img/galeria/reunion-de-pie.jpg",
+        "descripcion": "Personas conversando de pie durante una reunión en el Lab"
+      },
+      {
+        "imagen": "/assets/img/galeria/auditorio.jpg",
+        "descripcion": "Presentación en un auditorio ante el público"
+      },
+      {
+        "imagen": "/assets/img/galeria/presentacion-jurado.jpg",
+        "descripcion": "Presentación de un proyecto ante el jurado"
+      },
+      {
+        "imagen": "/assets/img/galeria/clase-pupitres.jpg",
+        "descripcion": "Clase presencial con personas sentadas en pupitres"
       }
     ]
   },

@@ -21,16 +21,16 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=9">
-  <link rel="stylesheet" href="css/base.css?v=9">
-  <link rel="stylesheet" href="css/header-hero.css?v=9">
-  <link rel="stylesheet" href="css/catalog.css?v=9">
-  <link rel="stylesheet" href="css/sections.css?v=9">
-  <link rel="stylesheet" href="css/responsive.css?v=9">
-  <link rel="stylesheet" href="css/accessible.css?v=9">
-  <link rel="stylesheet" href="css/band.css?v=9">
-  <link rel="stylesheet" href="css/spacing.css?v=9">
-  <link rel="stylesheet" href="css/cards.css?v=9">
+  <link rel="stylesheet" href="css/fonts.css?v=11">
+  <link rel="stylesheet" href="css/base.css?v=11">
+  <link rel="stylesheet" href="css/header-hero.css?v=11">
+  <link rel="stylesheet" href="css/catalog.css?v=11">
+  <link rel="stylesheet" href="css/sections.css?v=11">
+  <link rel="stylesheet" href="css/responsive.css?v=11">
+  <link rel="stylesheet" href="css/accessible.css?v=11">
+  <link rel="stylesheet" href="css/band.css?v=11">
+  <link rel="stylesheet" href="css/spacing.css?v=11">
+  <link rel="stylesheet" href="css/cards.css?v=11">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -142,7 +142,7 @@
 
     <dialog id="visor" aria-label="Foto ampliada">
       <img id="visor-img" alt="">
-      <p id="visor-texto" aria-live="polite"></p>
+      <p id="visor-texto" class="sr-only" aria-live="polite"></p>
       <div class="visor-botones">
         <button type="button" class="btn" id="visor-ant"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Anterior</button>
         <button type="button" class="btn" id="visor-sig">Siguiente<svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
@@ -238,6 +238,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=9" defer></script>
+  <script src="js/main.js?v=11" defer></script>
 </body>
 </html>

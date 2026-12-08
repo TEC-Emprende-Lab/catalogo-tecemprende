@@ -38,5 +38,19 @@
         "El equipo confirma la disponibilidad, la tarifa y las condiciones de uso."
       ]
     }
+  ],
+  "galeria": [
+    {
+      "imagen": "/assets/img/galeria/espacio-lab.jpg",
+      "descripcion": "Salón de TEC Emprende Lab con mesas, sillas y ventanales"
+    },
+    {
+      "imagen": "/assets/img/g3.jpg",
+      "descripcion": "Rincón del Lab con la vitrina de trofeos y reconocimientos"
+    },
+    {
+      "imagen": "/assets/img/hero.jpg",
+      "descripcion": "Edificio de TEC Emprende Lab visto desde afuera"
+    }
   ]
 }

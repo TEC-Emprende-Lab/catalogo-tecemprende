@@ -92,7 +92,8 @@
      ver cada foto completa (flechas del teclado y Esc). */
   (function () {
     var fotos = Array.prototype.slice.call(document.querySelectorAll('.m-foto'));
-    if (!fotos.length) return;
+    var todas = Array.prototype.slice.call(document.querySelectorAll('[data-visor]'));
+    if (!todas.length) return;
     var items = fotos.map(function (f) { return f.parentNode; });
     items.forEach(function (it, i) { it.style.setProperty('--d', ((i % 3) * 90) + 'ms'); });
     if ('IntersectionObserver' in window && !reduce) {
@@ -107,18 +108,20 @@
     if (!visor || !visor.showModal) return;
     var img = document.getElementById('visor-img');
     var texto = document.getElementById('visor-texto');
-    var cur = 0;
+    var cur = 0, serie = fotos;
     function ver(i) {
-      cur = (i + fotos.length) % fotos.length;
-      var desc = fotos[cur].querySelector('.m-texto').textContent;
-      img.src = fotos[cur].getAttribute('href');
+      cur = (i + serie.length) % serie.length;
+      var desc = serie[cur].querySelector('img').alt;
+      img.src = serie[cur].getAttribute('href');
       img.alt = desc;
       texto.textContent = desc;
     }
-    fotos.forEach(function (f, i) {
+    todas.forEach(function (f) {
       f.addEventListener('click', function (e) {
         e.preventDefault();
-        ver(i); visor.showModal(); root.classList.add('lock');
+        var grupo = f.getAttribute('data-visor');
+        serie = todas.filter(function (x) { return x.getAttribute('data-visor') === grupo; });
+        ver(serie.indexOf(f)); visor.showModal(); root.classList.add('lock');
       });
     });
     document.getElementById('visor-ant').addEventListener('click', function () { ver(cur - 1); });
