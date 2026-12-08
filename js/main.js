@@ -78,6 +78,23 @@
     state.area = 'todos'; state.q = ''; input.value = ''; applyFilters(); input.focus();
   });
 
+  /* Botón para pausar la luz del Técnico (lo pide la accesibilidad en animaciones que no terminan) */
+  var PAUSA = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  var SEGUIR = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  Array.prototype.forEach.call(document.querySelectorAll('.svc-tec .card'), function (card) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pausa';
+    function pintar() {
+      var quieta = card.classList.contains('pausado');
+      b.innerHTML = quieta ? SEGUIR : PAUSA;
+      b.setAttribute('aria-label', quieta ? 'Reanudar la animación del marco' : 'Pausar la animación del marco');
+      b.title = b.getAttribute('aria-label');
+    }
+    b.addEventListener('click', function (e) { e.stopPropagation(); card.classList.toggle('pausado'); pintar(); });
+    pintar();
+    card.querySelector('.card-media').appendChild(b);
+  });
+
   /* Aparición suave al desplazarse */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealEls = cards;
