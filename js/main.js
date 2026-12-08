@@ -115,8 +115,8 @@
     var img = document.getElementById('visor-img');
     var texto = document.getElementById('visor-texto');
     var cur = 0, serie = fotos;
-    /* dir: 1 siguiente, -1 anterior, 0 al abrir. La foto nueva entra desde ese lado
-       cuando ya cargó, para que no se vea un salto. */
+    /* dir: 1 siguiente, -1 anterior, 0 al abrir. La foto nueva aparece con un zoom
+       suave cuando ya cargó, para que no se vea un salto. */
     function ver(i, dir) {
       cur = (i + serie.length) % serie.length;
       var url = serie[cur].getAttribute('href');
@@ -127,8 +127,8 @@
         img.alt = desc;
         if (dir && !reduce && img.animate) {
           img.animate(
-            [{ opacity: 0, transform: 'translateX(' + (dir * 40) + 'px)' }, { opacity: 1, transform: 'none' }],
-            { duration: 450, easing: 'cubic-bezier(.22, .61, .36, 1)' }
+            [{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'scale(1)' }],
+            { duration: 550, easing: 'cubic-bezier(.22, .61, .36, 1)' }
           );
         }
       }
