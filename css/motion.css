@@ -41,19 +41,14 @@
   .m-foto:hover img, .e-foto:hover img, .band .svc:not(.svc-tec) .card:hover .thumb { transform: scale(1.04); }
 }
 
-/* ---------- Técnico destacado: el patrón del fondo avanza en bucle ----------
-   Se mueve solo la textura (40px = una repetición, así el bucle no salta).
-   Se detiene al pasar el mouse o al usar sus botones. */
+/* ---------- Técnico destacado: fondo con textura quieta; lo que se mueve es el aura ---------- */
 .band .svc-tec .card { position: relative; isolation: isolate; background: var(--maroon); }
 .band .svc-tec .card::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
   background:
     linear-gradient(135deg, rgba(255,255,255,.07) 25%, transparent 25%) -20px 0 / 40px 40px,
     linear-gradient(225deg, rgba(255,255,255,.07) 25%, transparent 25%) -20px 0 / 40px 40px,
     linear-gradient(315deg, rgba(255,255,255,.07) 25%, transparent 25%) 0 0 / 40px 40px,
-    linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25%) 0 0 / 40px 40px;
-  animation: patron 4s linear infinite; }
-.band .svc-tec .card:hover::before, .band .svc-tec .card:focus-within::before { animation-play-state: paused; }
-@keyframes patron { to { background-position: 20px 0, 20px 0, 40px 0, 40px 0; } }
+    linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25%) 0 0 / 40px 40px; }
 
 /* Aura del Técnico: un contorno separado de la tarjeta, con una luz que lo recorre, y un
    resplandor suave alrededor. La máscara deja ver solo el aro.
@@ -73,6 +68,6 @@
 @media (prefers-reduced-motion: reduce) {
   .entrada { display: none; }
   .js .m-item { opacity: 1; transform: none; }
-  .band .svc-tec .card::before, .band .svc-tec .card::after { animation: none; }
+  .band .svc-tec .card::after { animation: none; }
 }
-@media print { .entrada { display: none; } .band .svc-tec .card::before, .band .svc-tec .card::after { animation: none; } }
+@media print { .entrada { display: none; } .band .svc-tec .card::after { animation: none; } }
