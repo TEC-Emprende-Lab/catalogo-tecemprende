@@ -62,9 +62,10 @@
 }
 .js .band .svc-tec .card::after { animation: marco 6s linear infinite; }
 .js .band .svc-tec .card:hover::after, .js .band .svc-tec .card:focus-within::after, .js .band .svc-tec .card.pausado::after { animation-play-state: paused; }
-.band .svc-tec .card-media { position: relative; }
-.pausa { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--white); border-radius: 50%; background: rgba(26, 22, 18, .78); color: var(--white); cursor: pointer; }
-.pausa:hover { background: var(--black); }
+/* Control discreto para detener la luz: un texto pequeño debajo de los botones */
+.pausa { order: 3; flex-basis: 100%; min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--sand-l); font-size: 13px; text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pausa:hover { color: var(--white); }
+@media (max-width: 599px) { .pausa { flex-basis: auto; text-align: center; } }
 @keyframes marco { to { --giro: 360deg; } }
 @media (max-width: 599px) { .band .svc-tec .card::after { inset: -9px; border-radius: calc(var(--radius-xl) + 9px); } }
 
