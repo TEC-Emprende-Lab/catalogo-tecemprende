@@ -35,3 +35,11 @@
 
 @media (prefers-reduced-motion: reduce) { .pausa-adornos { display: none; } }
 @media print { .guirnalda, .nieve, .pausa-adornos { display: none; } }
+
+/* ---------- Gorrito sobre el logo (en el encabezado y en la entrada) ----------
+   Va encima, en el espacio libre junto a «TEC»; el logo no se modifica. */
+body:has(.guirnalda) { --gorro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 26'%3E%3Cpath fill='%23C8102E' d='M7 21C8 9 14 2 21 3c5 1 7 9 7 18z'/%3E%3Cpath fill='%23A00D24' d='M21 3C12 1 6 5 3.5 13c4-3 8-4 12-2.5z'/%3E%3Ccircle cx='4' cy='13.5' r='3.6' fill='%23fff' stroke='%238A7F70' stroke-width='.8'/%3E%3Crect x='5' y='18.5' width='24.5' height='6.5' rx='3.25' fill='%23fff' stroke='%238A7F70' stroke-width='.8'/%3E%3C/svg%3E"); }
+body:has(.guirnalda) .brand { position: relative; }
+body:has(.guirnalda) .brand::after { content: ""; position: absolute; left: -5%; top: -10%; width: 17%; aspect-ratio: 30 / 26; background: var(--gorro) center / contain no-repeat; transform: rotate(-8deg); pointer-events: none; }
+body:has(.guirnalda) .entrada::after { --w: min(62vw, 420px); content: ""; position: absolute; z-index: 2; width: calc(var(--w) * .17); aspect-ratio: 30 / 26;
+  left: calc(50% - var(--w) * .55); top: calc(50% - var(--w) * .138); background: var(--gorro) center / contain no-repeat; rotate: -8deg; animation: entrada-logo .9s var(--ease) .1s both; }
