@@ -8,6 +8,8 @@ backend:
   branch: main
   base_url: https://catalogo-tecemprende.vercel.app
   auth_endpoint: api/auth
+  # El repositorio es público: se pide solo ese permiso. Si pasa a privado, cambiar a repo.
+  auth_scope: public_repo
   commit_messages:
     create: 'Agregar {{collection}} «{{slug}}» desde el administrador'
     update: 'Actualizar {{collection}} «{{slug}}» desde el administrador'
