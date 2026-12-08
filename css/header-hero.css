@@ -31,9 +31,9 @@
 .btn-pill:hover { border-color: var(--black); background: var(--black); }
 
 /* Hero */
-.hero { position: relative; color: #fff; background: linear-gradient(rgba(26, 22, 18, .58), rgba(26, 22, 18, .58)), var(--img-hero) center 55% / cover, var(--terracota); }
+.hero { position: relative; color: #fff; background: linear-gradient(rgba(26, 22, 18, .66), rgba(26, 22, 18, .66)), var(--img-hero) center 55% / cover, var(--terracota); }
 .hero .container { padding-top: 88px; padding-bottom: 80px; }
-.eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--sand); }
+.eyebrow { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: #FFE3B8; }
 .hero h1 { margin: 0; max-width: 760px; font-size: clamp(34px, 6vw, 58px); font-weight: 700; line-height: 1.08; letter-spacing: -.6px; }
 .hero .lead { margin: 18px 0 0; max-width: 620px; font-size: clamp(16px, 2.2vw, 20px); font-weight: 300; }
 .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -51,9 +51,9 @@
 .search { position: relative; flex: 1 1 300px; max-width: 420px; }
 .search label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .search .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray); pointer-events: none; }
-.search input { width: 100%; min-height: 44px; padding: 10px 40px 10px 40px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--white); color: var(--black); font: inherit; font-size: 14px; }
+.search input { width: 100%; min-height: 44px; padding: 10px 40px 10px 40px; border: 1px solid var(--field-border); border-radius: var(--radius-md); background: var(--white); color: var(--black); font: inherit; font-size: 14px; }
 .search input::placeholder { color: var(--gray); opacity: .85; }
-.search input:focus { border-color: var(--orange); outline: none; box-shadow: 0 0 0 2px rgba(232, 82, 26, .25); }
+.search input:focus { border-color: var(--orange-d); outline: 3px solid var(--orange-d); outline-offset: 1px; }
 .search kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); padding: 0 6px; border: 1px solid var(--border); border-radius: 6px; font: inherit; font-size: 11px; color: var(--gray); background: var(--cream); pointer-events: none; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: transparent; color: var(--gray); font-size: 13px; cursor: pointer; transition: background .15s, border-color .15s; }

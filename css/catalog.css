@@ -17,7 +17,7 @@ dialog .dlg-img { background-position: var(--pos, center); }
 .card-body { display: flex; flex-direction: column; flex: 1; padding: 20px; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .badge { display: inline-block; padding: 2px 10px; border: 1px solid var(--border); border-radius: var(--radius-pill); font-size: 11px; font-weight: 500; line-height: 1.6; }
-.badge-type { background: #FEF0E7; color: #C04E0E; border-color: #E8651A; }
+.badge-type { background: #FEF0E7; color: var(--orange-d); border-color: var(--orange-d); }
 .badge-status { background: var(--cream-3); color: var(--black-2); }
 .badge-warn { background: var(--amber-l); color: var(--amber-d); border-color: #A06800; }
 .card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.35; }
