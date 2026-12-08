@@ -28,6 +28,34 @@
     conFoto.forEach(function (el) { el.classList.add('ver'); });
   }
 
+  /* Tema navideño: control para detener la nieve y las luces */
+  var portadaNevada = document.querySelector('.hero > .nieve');
+  if (portadaNevada) {
+    var adornos = document.createElement('button');
+    adornos.type = 'button';
+    adornos.className = 'pausa-adornos';
+    adornos.textContent = 'Detener nieve y luces';
+    adornos.addEventListener('click', function () {
+      adornos.textContent = root.classList.toggle('quieto') ? 'Reanudar nieve y luces' : 'Detener nieve y luces';
+    });
+    portadaNevada.parentNode.appendChild(adornos);
+  }
+
+  /* Botón flotante: se cierra al elegir una opción, al tocar afuera o con Esc */
+  var flotante = document.querySelector('.flotante');
+  if (flotante) {
+    document.addEventListener('click', function (e) {
+      var enlace = flotante.contains(e.target) && e.target.closest('a');
+      if (flotante.open && (!flotante.contains(e.target) || enlace)) flotante.open = false;
+      /* Si un filtro o la búsqueda tienen oculta esa sección, se muestra todo antes de ir */
+      var destino = enlace && document.querySelector(enlace.getAttribute('href'));
+      if (destino && destino.hidden) { state.area = 'todos'; state.q = ''; input.value = ''; applyFilters(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && flotante.open) { flotante.open = false; flotante.querySelector('summary').focus(); }
+    });
+  }
+
   var input = document.getElementById('buscador');
   var counter = document.getElementById('contador');
   var emptyBox = document.getElementById('sin-resultados');

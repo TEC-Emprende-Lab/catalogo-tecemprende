@@ -144,9 +144,15 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
   };
   const portada = String(sitio.portada.imagen || '').trim();
 
+  const navidad = sitio.navidad === true;
+
   const bloques = {
+    guirnalda: navidad ? '<div class="guirnalda" aria-hidden="true"></div>' : '',
+    nieve: navidad ? '<div class="nieve" aria-hidden="true"></div>' : '',
     datos_estructurados: `<script type="application/ld+json">${JSON.stringify(organizacion).replace(/</g, '\\u003c')}</script>`,
     precarga_portada: cssUrl(portada) ? `<link rel="preload" href="${esc(portada)}" as="image">` : '',
+    flotante_secciones: usadas.map(sec =>
+      `      <li><a href="#g-${esc(sec.id)}">${esc(sec.filtro)}</a></li>`).join('\n'),
     filtros: usadas.map(sec =>
       `        <button type="button" class="pill" data-filter="${esc(sec.id)}" aria-pressed="false">${esc(sec.filtro)}</button>`).join('\n'),
     secciones: usadas.map(sec => `        <section class="svc ${AREAS_CLASE[sec.id] || 'svc-' + esc(sec.id)}" id="g-${esc(sec.id)}" aria-labelledby="t-g-${esc(sec.id)}">
