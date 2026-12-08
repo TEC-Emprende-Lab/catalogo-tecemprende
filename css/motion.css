@@ -44,8 +44,8 @@
 /* ---------- Técnico destacado: el patrón del fondo avanza en bucle ----------
    Se mueve solo la textura (40px = una repetición, así el bucle no salta).
    Se detiene al pasar el mouse o al usar sus botones. */
-.band .svc-tec .card { position: relative; isolation: isolate; overflow: clip; background: var(--maroon); }
-.band .svc-tec .card::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -40px; right: 0; pointer-events: none;
+.band .svc-tec .card { position: relative; isolation: isolate; background: var(--maroon); }
+.band .svc-tec .card::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
   background:
     linear-gradient(135deg, rgba(255,255,255,.07) 25%, transparent 25%) -20px 0 / 40px 40px,
     linear-gradient(225deg, rgba(255,255,255,.07) 25%, transparent 25%) -20px 0 / 40px 40px,
@@ -53,18 +53,21 @@
     linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25%) 0 0 / 40px 40px;
   animation: patron 4s linear infinite; }
 .band .svc-tec .card:hover::before, .band .svc-tec .card:focus-within::before { animation-play-state: paused; }
-@keyframes patron { to { transform: translateX(40px); } }
+@keyframes patron { to { background-position: 20px 0, 20px 0, 40px 0, 40px 0; } }
 
-/* Marco del Técnico: una luz que recorre el borde. La máscara deja ver solo el aro.
-   Si el navegador no puede animar el ángulo, el marco se ve quieto. */
+/* Aura del Técnico: un contorno separado de la tarjeta, con una luz que lo recorre, y un
+   resplandor suave alrededor. La máscara deja ver solo el aro.
+   Si el navegador no puede animar el ángulo, el contorno se ve quieto. */
 @property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.band .svc-tec .card::after { content: ""; position: absolute; inset: 0; z-index: 1; padding: 5px; border-radius: inherit; pointer-events: none;
+.band .svc-tec .card, .band .svc-tec .card:hover { box-shadow: 0 0 46px 14px rgba(232, 82, 26, .26); }
+.band .svc-tec .card::after { content: ""; position: absolute; inset: -12px; z-index: 1; padding: 3px; border-radius: calc(var(--radius-xl) + 12px); pointer-events: none;
   background: conic-gradient(from var(--giro), var(--orange) 0deg, var(--sand) 50deg, var(--white) 70deg, var(--sand) 90deg, var(--orange) 140deg, var(--orange) 180deg, var(--sand) 230deg, var(--white) 250deg, var(--sand) 270deg, var(--orange) 320deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
   animation: marco 6s linear infinite; }
 .band .svc-tec .card:hover::after, .band .svc-tec .card:focus-within::after { animation-play-state: paused; }
 @keyframes marco { to { --giro: 360deg; } }
+@media (max-width: 599px) { .band .svc-tec .card::after { inset: -9px; border-radius: calc(var(--radius-xl) + 9px); } }
 
 /* ---------- Sin movimiento si la persona lo pidió ---------- */
 @media (prefers-reduced-motion: reduce) {
