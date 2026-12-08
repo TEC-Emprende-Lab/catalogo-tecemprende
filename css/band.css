@@ -9,6 +9,12 @@
   .catalog { scroll-margin-top: -145px; }
 }
 @media (max-width: 767px) { .catalog { scroll-margin-top: -12px; } }
+/* Con poca altura (zoom al 200 % o celular acostado) los filtros no se quedan fijos */
+@media (max-height: 560px) {
+  .filterbar { position: static; }
+  html { scroll-padding-top: calc(var(--header-h) + 12px); }
+  .catalog { scroll-margin-top: -12px; }
+}
 /* Encabezado del catálogo: franja de triángulos (como la fachada del Lab), título grande
    a un lado y el texto al otro; el último párrafo queda como aviso aparte. */
 .catalog-head { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: 56px; align-content: center;
