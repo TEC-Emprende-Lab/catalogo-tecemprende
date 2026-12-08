@@ -44,6 +44,7 @@ css/
   accessible.css      Texto grande, contraste alto, cuadrícula simple
   band.css            Franjas con foto a la izquierda y texto a la derecha
   spacing.css         Espaciado y reducción de movimiento
+  cards.css           Técnico destacado y las demás tarjetas en cuadrícula
 js/main.js            Búsqueda, filtros, ventana de detalle y contacto rápido
 assets/img/           Fotografías (JPG optimizadas); assets/img/subidas/ guarda las que se suben desde /admin
 assets/fonts/         Poppins en WOFF2

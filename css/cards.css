@@ -1,0 +1,49 @@
+/* Destacado y cuadrícula: el Técnico (.svc-tec) conserva su bloque grande y oscuro;
+   las demás tarjetas son claras, con la foto arriba, en columnas.
+   Se carga al final: ajusta lo definido en band.css y spacing.css. */
+
+.band .svc:not(.svc-tec) .grid { grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 600px) { .band .svc:not(.svc-tec) .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .band .svc:not(.svc-tec) .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .band .svc:not(.svc-tec) .grid:has(> .card:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.band .svc:not(.svc-tec) .card { flex-direction: column; align-items: stretch; gap: 0; padding: 0; overflow: hidden; background: var(--white); color: var(--black); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.band .svc:not(.svc-tec) .card[hidden] { display: none; }
+.band .svc:not(.svc-tec) .card:hover { border-color: var(--orange-d); box-shadow: 0 8px 22px rgba(26, 22, 18, .1); }
+.band .svc:not(.svc-tec) .card :focus-visible { outline-color: var(--orange-d); }
+
+.band .svc:not(.svc-tec) .card-media { flex: none; width: 100%; text-align: left; }
+.band .svc:not(.svc-tec) .thumb { width: 100%; height: 190px; border-radius: 0; }
+.band .svc:not(.svc-tec) .card-media figcaption { margin: 0; padding: 12px 20px 0; color: var(--gray); font-size: 14px; }
+
+.band .svc:not(.svc-tec) .card-body { display: flex; flex-direction: column; flex: 1; padding: 8px 20px 20px; color: var(--black); }
+.band .svc:not(.svc-tec) .card h3 { margin: 0; padding: 0; color: var(--black); font-size: 21px; }
+.band .svc:not(.svc-tec) .sub { margin: 4px 0 12px; padding: 0 0 12px; color: var(--orange-d); border-bottom: 1px solid var(--border); }
+.band .svc:not(.svc-tec) .desc { margin: 0 0 14px; color: var(--black); font-size: 16px; }
+.band .svc:not(.svc-tec) .facts { gap: 8px; margin: 0 0 14px; }
+.band .svc:not(.svc-tec) .facts li { padding: 4px 12px; background: var(--cream-2); color: var(--black-2); font-size: 14px; }
+.band .svc:not(.svc-tec) .facts li.price { position: static; order: -1; flex-basis: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: var(--orange-d); font-size: 20px; }
+.band .svc:not(.svc-tec) .incluye { margin: 0 0 16px; color: var(--black-2); font-size: 15px; }
+.band .svc:not(.svc-tec) .detail { color: var(--black); }
+.band .svc:not(.svc-tec) .detail h4 { color: var(--gray); }
+
+.band .svc:not(.svc-tec) .card-actions { flex-direction: column; gap: 8px; margin-top: auto; }
+.band .svc:not(.svc-tec) .card-actions .btn { width: 100%; }
+.band .svc:not(.svc-tec) .card-actions .more { background: var(--orange-d); border-color: var(--orange-d); color: #fff; }
+.band .svc:not(.svc-tec) .card-actions .more:hover { background: var(--black); border-color: var(--black); }
+.band .svc:not(.svc-tec) .card-actions .cta { background: transparent; border-color: var(--border); color: var(--black); }
+.band .svc:not(.svc-tec) .card-actions .cta:hover { background: var(--cream-2); border-color: var(--orange-d); }
+
+/* Una sección con un solo servicio: foto a la izquierda para no dejar media fila vacía */
+@media (min-width: 700px) {
+  .band .svc:not(.svc-tec) .grid:has(> .card:only-child) { grid-template-columns: 1fr; }
+  .band .svc:not(.svc-tec) .card:only-child { flex-direction: row; }
+  .band .svc:not(.svc-tec) .card:only-child .card-media { display: flex; flex-direction: column; width: 40%; }
+  .band .svc:not(.svc-tec) .card:only-child .thumb { flex: 1; height: auto; min-height: 240px; }
+  .band .svc:not(.svc-tec) .card:only-child .card-media figcaption { padding-bottom: 12px; }
+  .band .svc:not(.svc-tec) .card:only-child .card-body { padding: 24px; }
+  .band .svc:not(.svc-tec) .card:only-child .card-actions { flex-direction: row; }
+  .band .svc:not(.svc-tec) .card:only-child .card-actions .btn { width: auto; }
+}
