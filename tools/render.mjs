@@ -144,7 +144,11 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
   };
   const portada = String(sitio.portada.imagen || '').trim();
 
+  const navidad = sitio.navidad === true;
+
   const bloques = {
+    guirnalda: navidad ? '<div class="guirnalda" aria-hidden="true"></div>' : '',
+    nieve: navidad ? '<div class="nieve" aria-hidden="true"></div>' : '',
     datos_estructurados: `<script type="application/ld+json">${JSON.stringify(organizacion).replace(/</g, '\\u003c')}</script>`,
     precarga_portada: cssUrl(portada) ? `<link rel="preload" href="${esc(portada)}" as="image">` : '',
     filtros: usadas.map(sec =>

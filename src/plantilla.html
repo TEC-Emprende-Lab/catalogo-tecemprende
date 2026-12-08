@@ -26,17 +26,18 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=38">
-  <link rel="stylesheet" href="css/base.css?v=38">
-  <link rel="stylesheet" href="css/header-hero.css?v=38">
-  <link rel="stylesheet" href="css/catalog.css?v=38">
-  <link rel="stylesheet" href="css/sections.css?v=38">
-  <link rel="stylesheet" href="css/responsive.css?v=38">
-  <link rel="stylesheet" href="css/accessible.css?v=38">
-  <link rel="stylesheet" href="css/band.css?v=38">
-  <link rel="stylesheet" href="css/spacing.css?v=38">
-  <link rel="stylesheet" href="css/cards.css?v=38">
-  <link rel="stylesheet" href="css/motion.css?v=38">
+  <link rel="stylesheet" href="css/fonts.css?v=39">
+  <link rel="stylesheet" href="css/base.css?v=39">
+  <link rel="stylesheet" href="css/header-hero.css?v=39">
+  <link rel="stylesheet" href="css/catalog.css?v=39">
+  <link rel="stylesheet" href="css/sections.css?v=39">
+  <link rel="stylesheet" href="css/responsive.css?v=39">
+  <link rel="stylesheet" href="css/accessible.css?v=39">
+  <link rel="stylesheet" href="css/band.css?v=39">
+  <link rel="stylesheet" href="css/spacing.css?v=39">
+  <link rel="stylesheet" href="css/cards.css?v=39">
+  <link rel="stylesheet" href="css/motion.css?v=39">
+  <link rel="stylesheet" href="css/navidad.css?v=39">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -93,6 +94,7 @@
   </header>
 
   <section class="hero" id="inicio" aria-labelledby="t-hero" style="{{{ portada_estilo }}}">
+    {{{ guirnalda }}}{{{ nieve }}}
     <div class="container">
       <p class="eyebrow">{{ portada.antetitulo }}</p>
       <h1 id="t-hero">{{ portada.titulo }}</h1>
@@ -107,6 +109,7 @@
   <main id="main-content">
     <section class="catalog" id="servicios" aria-labelledby="t-servicios">
       <div class="catalog-head">
+        {{{ guirnalda }}}
         <h2 id="t-servicios">{{ catalogo.titulo }}</h2>
 {{{ catalogo_texto }}}
       </div>
@@ -163,6 +166,7 @@
     </dialog>
 
     <section class="contact" id="contacto" aria-labelledby="t-contacto">
+      {{{ guirnalda }}}{{{ nieve }}}
       <div class="container contact-grid">
         <div>
           <h2 id="t-contacto">{{ contacto.titulo }}</h2>
@@ -195,6 +199,7 @@
   </main>
 
   <footer class="site-footer">
+    {{{ guirnalda }}}
     <div class="container">
       <div class="footer-grid">
         <div>
@@ -250,6 +255,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=38" defer></script>
+  <script src="js/main.js?v=39" defer></script>
 </body>
 </html>

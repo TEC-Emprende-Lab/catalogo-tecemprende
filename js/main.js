@@ -28,6 +28,19 @@
     conFoto.forEach(function (el) { el.classList.add('ver'); });
   }
 
+  /* Tema navideño: control para detener la nieve y las luces */
+  var portadaNevada = document.querySelector('.hero > .nieve');
+  if (portadaNevada) {
+    var adornos = document.createElement('button');
+    adornos.type = 'button';
+    adornos.className = 'pausa-adornos';
+    adornos.textContent = 'Detener nieve y luces';
+    adornos.addEventListener('click', function () {
+      adornos.textContent = root.classList.toggle('quieto') ? 'Reanudar nieve y luces' : 'Detener nieve y luces';
+    });
+    portadaNevada.parentNode.appendChild(adornos);
+  }
+
   var input = document.getElementById('buscador');
   var counter = document.getElementById('contador');
   var emptyBox = document.getElementById('sin-resultados');

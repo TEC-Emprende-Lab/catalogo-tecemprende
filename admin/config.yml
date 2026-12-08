@@ -145,6 +145,8 @@ collections:
         file: content/sitio.json
         format: json
         fields:
+          - { name: navidad, label: 'Tema navideño (nieve, guirnaldas y luces)', widget: boolean, default: false, required: false,
+              hint: 'Apáguelo cuando termine la temporada.' }
           - name: portada
             label: Portada
             widget: object
