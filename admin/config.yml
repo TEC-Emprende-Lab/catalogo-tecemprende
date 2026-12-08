@@ -8,6 +8,8 @@ backend:
   branch: main
   base_url: https://catalogo-tecemprende.vercel.app
   auth_endpoint: api/auth
+  # El repositorio es público: se pide solo ese permiso. Si pasa a privado, cambiar a repo.
+  auth_scope: public_repo
   commit_messages:
     create: 'Agregar {{collection}} «{{slug}}» desde el administrador'
     update: 'Actualizar {{collection}} «{{slug}}» desde el administrador'
@@ -21,7 +23,7 @@ site_url: https://catalogo-tecemprende.vercel.app
 display_url: https://catalogo-tecemprende.vercel.app
 logo_url: /assets/logo-tec-emprende-lab.svg
 
-# Fotos nuevas: JPG de menos de 150 KB y unos 1600 px de ancho como máximo.
+# Fotos nuevas: JPG o WebP de menos de 200 KB y unos 1600 px de ancho como máximo.
 media_folder: assets/img/subidas
 public_folder: /assets/img/subidas
 
@@ -50,7 +52,7 @@ collections:
         options:
           - { label: Técnico, value: tecnico }
           - { label: Cursos, value: cursos }
-          - { label: Incubación y Pre-incubación, value: incubacion }
+          - { label: Incubación y Preincubación, value: incubacion }
           - { label: Asesorías, value: asesorias }
           - { label: Charlas y talleres, value: charlas }
           - { label: Alquiler de espacio, value: alquiler }
@@ -109,32 +111,6 @@ collections:
             fields:
               - { name: titulo, label: Título, widget: string }
               - { name: puntos, label: Puntos, label_singular: Punto, widget: list, field: { name: punto, label: Punto, widget: string } }
-          - name: modulos
-            label: Módulos del programa
-            summary: '{{fields.titulo}}'
-            fields:
-              - { name: titulo, label: Título, widget: string }
-              - name: modulos
-                label: Módulos
-                label_singular: Módulo
-                widget: list
-                summary: '{{fields.numero}} · {{fields.nombre}}'
-                fields:
-                  - { name: numero, label: Número, widget: string, hint: 'Ejemplo: Módulo 1' }
-                  - { name: nombre, label: Nombre, widget: string }
-                  - { name: meta, label: Duración y requisitos, widget: string }
-                  - { name: objetivo, label: Objetivo, widget: text }
-                  - name: cursos
-                    label: Cursos
-                    label_singular: Curso
-                    widget: list
-                    summary: '{{fields.nombre}}'
-                    fields:
-                      - { name: nombre, label: Código y nombre, widget: string }
-                      - { name: meta, label: Horas y requisito, widget: string }
-                      - { name: descripcion, label: Descripción, widget: text }
-                      - { name: temas, label: Temas, label_singular: Tema, widget: list, field: { name: tema, label: Tema, widget: string } }
-                  - { name: resultado, label: Al terminar el módulo, widget: text, required: false }
 
   - name: configuracion
     label: Textos del sitio

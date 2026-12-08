@@ -54,6 +54,13 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && flotante.open) { flotante.open = false; flotante.querySelector('summary').focus(); }
     });
+    /* En celular no aparece mientras se ven los botones de la portada, para no taparlos */
+    var botonesPortada = document.querySelector('.hero-actions');
+    if (botonesPortada && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        flotante.classList.toggle('espera', entries[0].isIntersecting);
+      }).observe(botonesPortada);
+    }
   }
 
   var input = document.getElementById('buscador');

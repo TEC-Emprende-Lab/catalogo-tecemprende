@@ -13,6 +13,7 @@ Página estática (HTML, CSS y JS puros) que presenta los servicios del Lab. Se 
 - Los CSS se cargan en el orden de `src/plantilla.html`; ese orden importa.
 - El contenido vive en `content/` (JSON) y se edita desde `/admin` (Decap CMS, flujo editorial: borrador → revisión → publicar). No escribir contenido directo en la plantilla; si se agrega un campo, actualizar `tools/render.mjs` y `admin/config.yml` juntos.
 - Vercel arma la página con `node tools/build.mjs` (sin dependencias). `tools/render.mjs` valida los datos y detiene la publicación si algo falta.
+- El tema navideño se controla con `navidad` en `content/sitio.json` (estilos en `css/navidad.css`). El botón flotante «Secciones» lleva a cada sección y no repite el contacto.
 - Cada cambio de contenido: probar búsqueda (sin tildes), filtros, ventana de detalle y ventana de contacto rápido.
 
 ## Flujo de trabajo
@@ -27,7 +28,7 @@ Página estática (HTML, CSS y JS puros) que presenta los servicios del Lab. Se 
 Ver README.md. Cada servicio es un archivo `content/servicios/<id>.json` (el nombre es el ancla `#id`); `tools/render.mjs` lo convierte en `<article class="card">` dentro de su `<section class="svc">`. La foto va en el campo `imagen` (ruta absoluta `/assets/img/...`) y se aplica en línea con `--img`.
 
 ## Servicios actuales (secciones)
-Técnico (destacado, precio por anunciarse) · Cursos (Costos, Diseño Exprés, Marketing Digital) · Incubación (Catalitec, Pre-incubación) · Asesorías (reunión de 30 min por Calendly; asesoría personalizada con costo según necesidades) · Charlas y Talleres (Catalíticos) · Alquiler de espacio (tarifa por consulta).
+Técnico (destacado, precio por anunciarse) · Cursos (Costos, Diseño Exprés, Marketing Digital) · Incubación (Catalitec, Preincubación) · Asesorías (reunión de 30 min por Calendly; asesoría personalizada con costo según necesidades) · Charlas y Talleres (Catalíticos) · Alquiler de espacio (tarifa por consulta).
 
 ## Contacto oficial usado en la página
 WhatsApp 8748-6464 · teléfono 2550-9270 · correo tecemprendelab@itcr.ac.cr (por confirmar contra @tec.ac.cr) · Calendly https://calendly.com/incubaciontec-r8c/30min
