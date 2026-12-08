@@ -18,7 +18,7 @@
 .ribbon { display: none; }
 .svc-tec .card { --maroon: #8F3418; padding: 44px; gap: 40px; box-shadow: 0 14px 36px rgba(168,64,32,.35); }
 .band .svc-tec .card-media { flex-basis: 300px; }
-.band .svc-tec .thumb { width: 300px; height: 360px; }
+.band .svc-tec .thumb { width: 300px; height: 270px; }
 .svc-tec .card h3 { font-size: clamp(26px, 3.4vw, 34px); }
 .svc-tec .ribbon { display: block; width: fit-content; margin: 0 0 26px; padding: 4px 14px; border-radius: 999px; background: var(--sand); color: #3A1A10; font-size: 14px; font-weight: 600; }
 .svc-tec .desc { font-size: 18px; }
