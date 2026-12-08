@@ -42,11 +42,27 @@
   "galeria": [
     {
       "imagen": "/assets/img/galeria/espacio-lab.jpg",
-      "descripcion": "Salón de TEC Emprende Lab con mesas, sillas y ventanales"
+      "descripcion": "Salón principal de TEC Emprende Lab con mesas, sillas y ventanales"
     },
     {
-      "imagen": "/assets/img/hero.jpg",
-      "descripcion": "Edificio de TEC Emprende Lab visto desde afuera"
+      "imagen": "/assets/img/galeria/espacio-mesas.jpg",
+      "descripcion": "Área de trabajo con mesas largas de madera"
+    },
+    {
+      "imagen": "/assets/img/galeria/espacio-estar.jpg",
+      "descripcion": "Zona de estar con sillones junto a los ventanales"
+    },
+    {
+      "imagen": "/assets/img/galeria/espacio-pizarra.jpg",
+      "descripcion": "Área de reunión con mesa redonda y pizarra"
+    },
+    {
+      "imagen": "/assets/img/galeria/espacio-amplio.jpg",
+      "descripcion": "Pasillo amplio con mesas de trabajo y ventanales"
+    },
+    {
+      "imagen": "/assets/img/galeria/espacio-terraza.jpg",
+      "descripcion": "Espacio abierto con piso de madera y mesas al fondo"
     }
   ]
 }
