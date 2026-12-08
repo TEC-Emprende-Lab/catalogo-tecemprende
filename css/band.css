@@ -1,7 +1,14 @@
 /* Distribución en franja: foto a la izquierda, texto a la derecha */
 
 /* Distribución en franja: foto a la izquierda, texto a la derecha */
-.catalog { padding: 0; }
+/* El margen negativo compensa el espacio reservado para los filtros: al tocar «Servicios»
+   el encabezado queda pegado al menú, sin que asome la portada */
+.catalog { padding: 0; scroll-margin-top: -80px; }
+@media (min-width: 768px) and (max-width: 1099px) {
+  html { scroll-padding-top: calc(var(--header-h) + 145px); }
+  .catalog { scroll-margin-top: -145px; }
+}
+@media (max-width: 767px) { .catalog { scroll-margin-top: -12px; } }
 /* Encabezado del catálogo: franja de triángulos (como la fachada del Lab), título grande
    a un lado y el texto al otro; el último párrafo queda como aviso aparte. */
 .catalog-head { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); column-gap: 56px; align-content: center;
