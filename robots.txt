@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://catalogo-tecemprende.vercel.app/sitemap.xml

@@ -37,6 +37,6 @@ const html = renderizar({ plantilla, sitio, secciones, servicios });
 const dist = join(raiz, 'dist');
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist);
-for (const p of ['css', 'js', 'assets', 'admin', '404.html']) cpSync(join(raiz, p), join(dist, p), { recursive: true });
+for (const p of ['css', 'js', 'assets', 'admin', '404.html', 'robots.txt', 'sitemap.xml']) cpSync(join(raiz, p), join(dist, p), { recursive: true });
 writeFileSync(join(dist, 'index.html'), html);
 console.log(`Listo: dist/index.html con ${servicios.filter(s => s.visible !== false).length} servicios visibles.`);
