@@ -52,7 +52,7 @@ collections:
         options:
           - { label: Técnico, value: tecnico }
           - { label: Cursos, value: cursos }
-          - { label: Incubación y Pre-incubación, value: incubacion }
+          - { label: Incubación y Preincubación, value: incubacion }
           - { label: Asesorías, value: asesorias }
           - { label: Charlas y talleres, value: charlas }
           - { label: Alquiler de espacio, value: alquiler }

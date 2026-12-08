@@ -27,7 +27,7 @@ Página estática (HTML, CSS y JS puros) que presenta los servicios del Lab. Se 
 Ver README.md. Cada servicio es un archivo `content/servicios/<id>.json` (el nombre es el ancla `#id`); `tools/render.mjs` lo convierte en `<article class="card">` dentro de su `<section class="svc">`. La foto va en el campo `imagen` (ruta absoluta `/assets/img/...`) y se aplica en línea con `--img`.
 
 ## Servicios actuales (secciones)
-Técnico (destacado, precio por anunciarse) · Cursos (Costos, Diseño Exprés, Marketing Digital) · Incubación (Catalitec, Pre-incubación) · Asesorías (reunión de 30 min por Calendly; asesoría personalizada con costo según necesidades) · Charlas y Talleres (Catalíticos) · Alquiler de espacio (tarifa por consulta).
+Técnico (destacado, precio por anunciarse) · Cursos (Costos, Diseño Exprés, Marketing Digital) · Incubación (Catalitec, Preincubación) · Asesorías (reunión de 30 min por Calendly; asesoría personalizada con costo según necesidades) · Charlas y Talleres (Catalíticos) · Alquiler de espacio (tarifa por consulta).
 
 ## Contacto oficial usado en la página
 WhatsApp 8748-6464 · teléfono 2550-9270 · correo tecemprendelab@itcr.ac.cr (por confirmar contra @tec.ac.cr) · Calendly https://calendly.com/incubaciontec-r8c/30min
