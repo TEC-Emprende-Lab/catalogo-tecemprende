@@ -45,7 +45,11 @@
   var flotante = document.querySelector('.flotante');
   if (flotante) {
     document.addEventListener('click', function (e) {
-      if (flotante.open && (!flotante.contains(e.target) || e.target.closest('a'))) flotante.open = false;
+      var enlace = flotante.contains(e.target) && e.target.closest('a');
+      if (flotante.open && (!flotante.contains(e.target) || enlace)) flotante.open = false;
+      /* Si un filtro o la búsqueda tienen oculta esa sección, se muestra todo antes de ir */
+      var destino = enlace && document.querySelector(enlace.getAttribute('href'));
+      if (destino && destino.hidden) { state.area = 'todos'; state.q = ''; input.value = ''; applyFilters(); }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && flotante.open) { flotante.open = false; flotante.querySelector('summary').focus(); }

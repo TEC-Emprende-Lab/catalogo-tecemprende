@@ -143,9 +143,9 @@
 .flotante summary::-webkit-details-marker { display: none; }
 .flotante summary .icon { width: 24px; height: 24px; }
 .flotante[open] summary { background: var(--black); }
-.flotante ul { position: absolute; right: 0; bottom: calc(100% + 12px); width: 220px; margin: 0; padding: 8px; list-style: none; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 14px 36px rgba(26, 22, 18, .3); }
+.flotante ul { position: absolute; right: 0; bottom: calc(100% + 12px); width: 230px; max-height: calc(100vh - 160px); overflow: auto; margin: 0; padding: 8px; list-style: none; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 14px 36px rgba(26, 22, 18, .3); }
 .flotante[open] ul { animation: rise .25s ease both; }
-.flotante a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: var(--radius-md); color: var(--black); font-size: 17px; text-decoration: none; }
+.flotante a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-md); color: var(--black); font-size: 17px; text-decoration: none; }
 .flotante a:hover { background: var(--tint); }
 .flotante a .icon { width: 22px; height: 22px; color: var(--orange-d); flex: none; }
 .flotante .arriba { transform: rotate(90deg); }
@@ -155,5 +155,4 @@
   .flotante summary { padding: 0; width: 56px; }
   .flotante-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
-@media (max-height: 420px) { .flotante ul { max-height: calc(100vh - 96px); overflow: auto; } }
 @media print { .flotante { display: none; } }
