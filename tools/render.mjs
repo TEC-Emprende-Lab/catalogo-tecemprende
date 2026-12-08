@@ -87,7 +87,7 @@ function detalleHtml(bloques = []) {
   return out.join('\n');
 }
 
-function tarjetaHtml(s, seccion, correo) {
+function tarjetaHtml(s, seccion, correo, numeroPaso) {
   const datos = s.datos || [];
   const conPrecio = datos.some(d => d.precio);
   const asunto = encodeURIComponent('Consulta sobre: ' + s.nombre_completo);
@@ -102,7 +102,8 @@ function tarjetaHtml(s, seccion, correo) {
       `<li><a class="e-foto" data-visor="${esc(s.id)}" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></div>\n`
     : '';
   return `          <article class="card reveal" id="${esc(s.id)}" data-img="${esc(s.id)}" data-area="${esc(s.area)}" data-area-label="${esc(seccion.etiqueta)}" data-subject="${esc(s.nombre_completo)}" style="${esc(estilo)}">
-            <figure class="card-media"><div class="thumb" aria-hidden="true"></div><figcaption>${esc(s.pie_foto)}</figcaption></figure>
+${numeroPaso ? `            <p class="paso"><strong>Paso ${numeroPaso}</strong> ${esc(s.paso)}</p>
+` : ''}            <figure class="card-media"><div class="thumb" aria-hidden="true"></div><figcaption>${esc(s.pie_foto)}</figcaption></figure>
             <div class="card-body${conPrecio ? ' has-price' : ''}">
               <div class="badges"><span class="badge badge-type">${esc(s.etiqueta)}</span></div>
 ${s.cinta ? `              <p class="ribbon">${esc(s.cinta)}</p>\n` : ''}              <h3>${esc(s.titulo)}</h3>
@@ -136,9 +137,10 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
             <h2 id="t-g-${esc(sec.id)}">${esc(sec.titulo)}</h2>
             <p>${esc(sec.texto)}</p>
           </div>
-          <div class="grid">
+          <div class="grid${visibles.some(s => s.area === sec.id && s.paso) ? ' pasos' : ''}">
 
-${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo)).join('\n\n')}
+${visibles.filter(s => s.area === sec.id).map((s, i, lista) =>
+  tarjetaHtml(s, sec, correo, s.paso ? lista.slice(0, i + 1).filter(x => x.paso).length : 0)).join('\n\n')}
 
           </div>
         </section>`).join('\n\n'),
