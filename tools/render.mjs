@@ -95,10 +95,10 @@ function tarjetaHtml(s, seccion, correo) {
   const accion = s.calendly
     ? `<a target="_blank" rel="noopener" class="btn more cal" href="${esc(s.calendly)}">Agendar reunión</a>`
     : '<button type="button" class="btn more" aria-haspopup="dialog">Ver detalles</button>';
-  /* Fotos propias del servicio (por ejemplo, del espacio en alquiler): se ven en la tarjeta */
+  /* Fotos propias del servicio (por ejemplo, del espacio en alquiler): se ven en «Ver detalles» */
   const fotos = (s.galeria || []).filter(f => cssUrl(f.imagen));
   const espacio = fotos.length
-    ? `              <div class="espacio"><p><strong>Así es el espacio</strong></p><ul class="espacio-fotos">${fotos.map(f =>
+    ? `                <div class="espacio"><p><strong>Así es el espacio</strong></p><ul class="espacio-fotos">${fotos.map(f =>
       `<li><a class="e-foto" data-visor="${esc(s.id)}" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></div>\n`
     : '';
   return `          <article class="card reveal" id="${esc(s.id)}" data-img="${esc(s.id)}" data-area="${esc(s.area)}" data-area-label="${esc(seccion.etiqueta)}" data-subject="${esc(s.nombre_completo)}" style="${esc(estilo)}">
@@ -110,8 +110,8 @@ ${s.cinta ? `              <p class="ribbon">${esc(s.cinta)}</p>\n` : ''}       
               <p class="desc">${esc(s.descripcion)}</p>
               <ul class="facts">${datos.map(d => `<li${d.precio ? ' class="price"' : ''}>${esc(d.texto)}</li>`).join('')}</ul>
               <p class="incluye"><strong>Incluye:</strong> ${esc(s.incluye)}</p>
-${s.beca_titulo || s.beca_texto ? `              <p class="beca"><strong>${esc(s.beca_titulo)}</strong> ${esc(s.beca_texto)}</p>\n` : ''}${espacio}              <div class="detail">
-${detalleHtml(s.detalle)}
+${s.beca_titulo || s.beca_texto ? `              <p class="beca"><strong>${esc(s.beca_titulo)}</strong> ${esc(s.beca_texto)}</p>\n` : ''}              <div class="detail">
+${espacio}${detalleHtml(s.detalle)}
               </div>
               <div class="card-actions">
                 ${accion}

@@ -100,8 +100,6 @@
      ver cada foto completa (flechas del teclado y Esc). */
   (function () {
     var fotos = Array.prototype.slice.call(document.querySelectorAll('.m-foto'));
-    var todas = Array.prototype.slice.call(document.querySelectorAll('[data-visor]'));
-    if (!todas.length) return;
     var items = fotos.map(function (f) { return f.parentNode; });
     items.forEach(function (it, i) { it.style.setProperty('--d', ((i % 3) * 90) + 'ms'); });
     if ('IntersectionObserver' in window && !reduce) {
@@ -124,19 +122,20 @@
       img.alt = desc;
       texto.textContent = desc;
     }
-    todas.forEach(function (f) {
-      f.addEventListener('click', function (e) {
-        e.preventDefault();
-        var grupo = f.getAttribute('data-visor');
-        serie = todas.filter(function (x) { return x.getAttribute('data-visor') === grupo; });
-        ver(serie.indexOf(f)); visor.showModal(); root.classList.add('lock');
-      });
+    /* Delegado en el documento: la ventana de detalle copia las fotos al abrirse.
+       La serie son las fotos de la misma lista (galería general o fotos del espacio). */
+    document.addEventListener('click', function (e) {
+      var f = e.target.closest && e.target.closest('a[data-visor]');
+      if (!f) return;
+      e.preventDefault();
+      serie = Array.prototype.slice.call(f.closest('ul').querySelectorAll('a[data-visor]'));
+      ver(serie.indexOf(f)); visor.showModal(); root.classList.add('lock');
     });
     document.getElementById('visor-ant').addEventListener('click', function () { ver(cur - 1); });
     document.getElementById('visor-sig').addEventListener('click', function () { ver(cur + 1); });
     document.getElementById('visor-cerrar').addEventListener('click', function () { visor.close(); });
     visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
-    visor.addEventListener('close', function () { root.classList.remove('lock'); });
+    visor.addEventListener('close', function () { if (!dlg.open) root.classList.remove('lock'); });
     visor.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowRight') { e.preventDefault(); ver(cur + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); ver(cur - 1); }
