@@ -93,8 +93,8 @@ function tarjetaHtml(s, seccion, correo) {
   const asunto = encodeURIComponent('Consulta sobre: ' + s.nombre_completo);
   const estilo = `--pos: ${cssPos(s.posicion_imagen)}; --img: ${cssUrl(s.imagen)}`;
   const accion = s.calendly
-    ? `<a target="_blank" rel="noopener" class="btn more cal" href="${esc(s.calendly)}">Agendar reunión</a>`
-    : '<button type="button" class="btn more" aria-haspopup="dialog">Ver detalles</button>';
+    ? `<a target="_blank" rel="noopener" class="btn more cal" href="${esc(s.calendly)}" aria-label="Agendar reunión: ${esc(s.titulo)}">Agendar reunión</a>`
+    : `<button type="button" class="btn more" aria-haspopup="dialog" aria-label="Ver detalles: ${esc(s.titulo)}">Ver detalles</button>`;
   /* Fotos propias del servicio (por ejemplo, del espacio en alquiler): se ven en «Ver detalles» */
   const fotos = (s.galeria || []).filter(f => cssUrl(f.imagen));
   const espacio = fotos.length
@@ -115,7 +115,7 @@ ${espacio}${detalleHtml(s.detalle)}
               </div>
               <div class="card-actions">
                 ${accion}
-                <a target="_top" class="btn cta" href="mailto:${esc(correo)}?subject=${asunto}">Consultar</a>
+                <a target="_top" class="btn cta" href="mailto:${esc(correo)}?subject=${asunto}" aria-label="Consultar: ${esc(s.titulo)}">Consultar</a>
               </div>
             </div>
           </article>`;

@@ -6,7 +6,7 @@
 .topbar-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
 .topbar-list li { display: flex; align-items: center; gap: 8px; }
 .topbar .icon { width: 16px; height: 16px; color: var(--orange); }
-.topbar a { color: var(--cream); text-decoration: none; font-weight: 500; }
+.topbar a { display: inline-block; min-height: 24px; padding: 3px 0; color: var(--cream); text-decoration: none; font-weight: 500; }
 .topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .topbar a:focus-visible { outline-color: var(--cream); }
 .topbar-inst { margin: 0; font-weight: 500; white-space: nowrap; }
