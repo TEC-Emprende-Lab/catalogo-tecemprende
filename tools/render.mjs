@@ -52,7 +52,7 @@ export function validar({ sitio, secciones, servicios }) {
     const n = `Servicio "${s.titulo || s.id}"`;
     falta(/^[a-z0-9-]+$/.test(s.id), `${n}: el nombre del archivo solo puede tener minúsculas, números y guiones.`);
     falta(!ids.has(s.id), `${n}: identificador repetido.`); ids.add(s.id);
-    for (const k of ['titulo', 'nombre_completo', 'subtitulo', 'descripcion', 'incluye', 'etiqueta']) falta(s[k], `${n}: falta "${k}".`);
+    for (const k of ['titulo', 'nombre_completo', 'subtitulo', 'descripcion', 'etiqueta']) falta(s[k], `${n}: falta "${k}".`);
     falta(areas.has(s.area), `${n}: la sección "${s.area}" no existe.`);
     falta(cssUrl(s.imagen), `${n}: falta la foto o la ruta no es válida.`);
     if (s.calendly) falta(/^https:\/\//.test(s.calendly), `${n}: el enlace de agenda debe empezar con https://.`);
@@ -109,7 +109,7 @@ ${s.cinta ? `              <p class="ribbon">${esc(s.cinta)}</p>\n` : ''}       
               <p class="sub">${esc(s.subtitulo)}</p>
               <p class="desc">${esc(s.descripcion)}</p>
               <ul class="facts">${datos.map(d => `<li${d.precio ? ' class="price"' : ''}>${esc(d.texto)}</li>`).join('')}</ul>
-              <p class="incluye"><strong>Incluye:</strong> ${esc(s.incluye)}</p>
+${s.incluye ? `              <p class="incluye"><strong>Incluye:</strong> ${esc(s.incluye)}</p>` : ''}
 ${s.beca_titulo || s.beca_texto ? `              <p class="beca"><strong>${esc(s.beca_titulo)}</strong> ${esc(s.beca_texto)}</p>\n` : ''}              <div class="detail">
 ${espacio}${detalleHtml(s.detalle)}
               </div>

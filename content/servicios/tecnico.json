@@ -7,7 +7,7 @@
   "subtitulo": "Para quienes ya están en el mercado",
   "etiqueta": "Programa técnico",
   "cinta": "Programa destacado",
-  "descripcion": "Un programa técnico diseñado para personas que ya cuentan con un negocio en marcha y desean fortalecer su gestión. A lo largo de seis módulos, conocerás herramientas prácticas para administrar, comercializar y hacer crecer tu emprendimiento, de la mano de profesionales con experiencia en cada área.",
+  "descripcion": "Para quienes tienen un negocio en marcha y quieren ordenar su gestión y hacerlo crecer. En seis módulos trabajás herramientas prácticas para administrar y comercializar, con profesionales de cada área.",
   "imagen": "/assets/img/tecnico.jpg",
   "posicion_imagen": "center 34%",
   "pie_foto": "Modalidad: virtual",
@@ -29,7 +29,7 @@
       "precio": false
     }
   ],
-  "incluye": "Herramientas útiles de la mano de profesionales con experiencia en cada área.",
+  "incluye": "",
   "beca_titulo": "¿Sos persona beneficiaria del IMAS y necesitás apoyo económico?",
   "beca_texto": "Contactanos y te ayudamos con la documentación para solicitar una beca en nuestros programas.",
   "calendly": "",

@@ -34,7 +34,7 @@
       c.querySelector('h3').textContent,
       c.querySelector('.sub').textContent,
       c.querySelector('.desc').textContent,
-      c.querySelector('.incluye').textContent,
+      (c.querySelector('.incluye') || {}).textContent,
       c.querySelector('.facts').textContent,
       c.querySelector('.detail').textContent,
       c.getAttribute('data-area-label')
@@ -208,7 +208,8 @@
     document.getElementById('dlg-titulo').textContent = card.querySelector('h3').textContent;
     document.getElementById('dlg-sub').textContent = card.querySelector('.sub').textContent;
     document.getElementById('dlg-desc').textContent = card.querySelector('.desc').textContent;
-    document.getElementById('dlg-incluye').innerHTML = card.querySelector('.incluye').innerHTML;
+    var inc = card.querySelector('.incluye');
+    document.getElementById('dlg-incluye').innerHTML = inc ? inc.innerHTML : '';
     document.getElementById('dlg-facts').innerHTML = card.querySelector('.facts').outerHTML;
     document.getElementById('dlg-detail').innerHTML = card.querySelector('.detail').outerHTML;
     var cta = card.querySelector('.cta'), dcta = document.getElementById('dlg-cta'), dcal = document.getElementById('dlg-cal');

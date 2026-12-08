@@ -86,7 +86,7 @@ collections:
         fields:
           - { name: texto, label: Texto, widget: string }
           - { name: precio, label: Es el precio, widget: boolean, default: false }
-      - { name: incluye, label: Incluye, widget: string, hint: 'Se muestra después de «Incluye:».' }
+      - { name: incluye, label: Incluye, widget: string, required: false, hint: 'Opcional. Se muestra después de «Incluye:».' }
       - { name: beca_titulo, label: Aviso de beca (pregunta), widget: string, required: false }
       - { name: beca_texto, label: Aviso de beca (texto), widget: string, required: false }
       - { name: calendly, label: Enlace para agendar, widget: string, required: false,
