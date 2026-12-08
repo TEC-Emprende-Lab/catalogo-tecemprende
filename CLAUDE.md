@@ -5,6 +5,7 @@ Página estática (HTML, CSS y JS puros) que presenta los servicios del Lab. Se 
 ## Reglas del proyecto
 - Idioma: español de Costa Rica con voseo (Conocé, Elegí, podés, tenés), tono respetuoso y cercano. Sin emojis.
 - Solo servicios reales; no inventar precios, fechas ni condiciones. Si falta un dato, decir "por anunciarse" o "por consulta".
+- Del Técnico se publica solo lo esencial (a quién va dirigido, cómo se aprende, nombres de los módulos y datos de ingreso). Nunca el plan de estudios: cursos, códigos, temas, objetivos ni estándar de cualificación, porque se puede copiar.
 - Sin año de creación, sin "áreas de trabajo", sin conteo de servicios, sin estados con fecha (ediciones, "próximamente").
 - El énfasis en ciencia y tecnología aplica solo a la incubación con Catalitec; el resto es abierto al público.
 - Accesible (WCAG AA), fácil para personas mayores y menores de edad, buen uso en celular. Sin JavaScript la página debe verse completa.

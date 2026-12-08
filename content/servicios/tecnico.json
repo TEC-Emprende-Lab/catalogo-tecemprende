@@ -21,7 +21,7 @@
       "precio": false
     },
     {
-      "texto": "10 cursos · 3 a 6 h de clase por semana",
+      "texto": "Un año de duración",
       "precio": false
     },
     {
@@ -40,209 +40,35 @@
       "texto": "Este técnico no es un curso introductorio. Está pensado para personas que ya están en el mercado, con un emprendimiento en marcha, una micro o pequeña empresa, un negocio familiar o una actividad independiente, y que quieren ordenar su gestión y hacerlo crecer.\n\nTambién le sirve a quien está por arrancar y quiere hacerlo con bases sólidas."
     },
     {
-      "type": "parrafo",
-      "titulo": "Perfil de la persona graduada",
-      "texto": "Aplica estrategias de gestión para crear, desarrollar y fortalecer emprendimientos: habilidades emprendedoras, modelos de negocio, comercialización y promoción, contabilidad y finanzas básicas, y control de compras, inventarios y distribución.\n\nPuede desempeñarse en emprendimientos propios, micro y pequeñas empresas, organizaciones privadas, ONG y organizaciones de economía social."
-    },
-    {
       "type": "lista",
       "titulo": "Cómo se aprende",
       "puntos": [
-        "En cada módulo se presentan herramientas útiles de la mano de profesionales con experiencia en el área de cada curso.",
-        "Clases virtuales sincrónicas o telepresenciales, prácticas y participativas, con apoyo de la plataforma TEC Digital.",
-        "Se trabaja sobre tu propia idea, emprendimiento, empresa familiar o un caso real, con aplicación inmediata.",
-        "Evaluación continua basada en evidencias, con asistencia obligatoria.",
-        "En el último módulo se arma un portafolio y se presenta el emprendimiento ante públicos estratégicos."
+        "Clases virtuales, prácticas y participativas, de la mano de profesionales de cada área.",
+        "Trabajás sobre tu propia idea, emprendimiento o negocio."
       ]
     },
     {
-      "type": "modulos",
+      "type": "lista",
       "titulo": "Los 6 módulos",
-      "modulos": [
-        {
-          "numero": "Módulo 1",
-          "nombre": "Liderazgo e innovación",
-          "meta": "84 horas · 7 semanas · 2 cursos · Sin requisitos previos",
-          "objetivo": "Partís de vos y de tu entorno: revisás tu perfil como persona emprendedora, conocés quién te puede apoyar y aprendés a detectar oportunidades reales.",
-          "cursos": [
-            {
-              "nombre": "TGE-001 · Liderazgo emprendedor y ecosistema empresarial",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: ninguno",
-              "descripcion": "Fortalece tus habilidades personales y de dirección, y te ubica dentro del ecosistema emprendedor del país.",
-              "temas": [
-                "Perfil de la persona emprendedora, capacidades y áreas de mejora.",
-                "Liderazgo, comunicación asertiva, resolución de conflictos y gestión del tiempo.",
-                "Ecosistema emprendedor costarricense: instituciones, programas, redes, financiamiento y acompañamiento.",
-                "Plan personal de fortalecimiento emprendedor."
-              ]
-            },
-            {
-              "nombre": "TGE-002 · Innovación aplicada y generación de oportunidades",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: ninguno",
-              "descripcion": "Herramientas prácticas de creatividad e innovación para mejorar lo que ya hacés o abrir nuevas líneas.",
-              "temas": [
-                "Creatividad, ideación e innovación en productos, servicios y procesos.",
-                "Herramientas de innovación como design thinking y lean startup.",
-                "Identificación de necesidades, problemas y oportunidades.",
-                "Evaluación inicial del potencial innovador y la viabilidad."
-              ]
-            }
-          ],
-          "resultado": "tu plan personal de fortalecimiento y una lista de oportunidades de mejora o innovación para tu negocio."
-        },
-        {
-          "numero": "Módulo 2",
-          "nombre": "Modelo de negocio y clientes",
-          "meta": "84 horas · 7 semanas · 2 cursos · Requisito: módulo 1",
-          "objetivo": "Ordenás tu negocio en papel y lo contrastás con el mercado: qué ofrecés, a quién y por qué te elegirían.",
-          "cursos": [
-            {
-              "nombre": "TGE-003 · Diseño y validación de modelos de negocio",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-001 y TGE-002",
-              "descripcion": "Estructurá tu negocio con el modelo Canvas y validá tus supuestos antes de invertir más.",
-              "temas": [
-                "Fundamentos de administración y direccionamiento estratégico: propósito, visión y valores.",
-                "Propuesta de valor y segmentos de clientes.",
-                "Canales, relaciones, ingresos, recursos, actividades, aliados y costos.",
-                "Validación con entrevistas, observación, pruebas de concepto y experimentos de bajo costo."
-              ]
-            },
-            {
-              "nombre": "TGE-004 · Gestión comercial y experiencia del cliente",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-001 y TGE-002",
-              "descripcion": "Entendé mejor a tus clientes y mejorá cómo les vendés, los atendés y los fidelizás.",
-              "temas": [
-                "Segmentación, necesidades y expectativas del cliente.",
-                "Proceso de venta, puntos de contacto y satisfacción.",
-                "Atención, seguimiento y fidelización.",
-                "Plan de acciones comerciales."
-              ]
-            }
-          ],
-          "resultado": "tu propuesta de valor y tu modelo de negocio validado, con un plan de acciones comerciales."
-        },
-        {
-          "numero": "Módulo 3",
-          "nombre": "Marketing y operación",
-          "meta": "84 horas · 7 semanas · 2 cursos · Requisito: módulo 2",
-          "objetivo": "Llevás el negocio a la práctica: cómo te das a conocer, cómo vendés en digital y cómo funciona tu operación día a día.",
-          "cursos": [
-            {
-              "nombre": "TGE-005 · Marketing digital y herramientas tecnológicas",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-003 y TGE-004",
-              "descripcion": "Elegí las herramientas digitales y tradicionales que mejor funcionan para tu mercado y usalas con criterio.",
-              "temas": [
-                "Presencia digital, estrategia y calendario de contenidos.",
-                "Marketing de contenidos y redes sociales para negocios.",
-                "Herramientas de atención y venta.",
-                "Ciberseguridad y manejo responsable de la información.",
-                "Indicadores básicos de desempeño digital."
-              ]
-            },
-            {
-              "nombre": "TGE-006 · Gestión operativa y cadena de suministro",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-003 y TGE-004",
-              "descripcion": "Organizá la producción o el servicio, las compras, los inventarios y la entrega al cliente.",
-              "temas": [
-                "Procesos operativos y planificación de la producción o del servicio.",
-                "Planificación de compras, clasificación de proveedores y órdenes de compra.",
-                "Control de inventarios.",
-                "Canales de distribución, logística y entrega al cliente."
-              ]
-            }
-          ],
-          "resultado": "tu estrategia comercial digital y un registro de inventarios para controlar tu operación."
-        },
-        {
-          "numero": "Módulo 4",
-          "nombre": "Finanzas y legal",
-          "meta": "84 horas · 7 semanas · 2 cursos · Requisito: módulo 3",
-          "objetivo": "Ponés en orden los números y los papeles del negocio para tomar decisiones con información y cumplir con la normativa.",
-          "cursos": [
-            {
-              "nombre": "TGE-007 · Finanzas para la toma de decisiones",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-005 y TGE-006",
-              "descripcion": "Aprendé a registrar, calcular y leer los números de tu negocio.",
-              "temas": [
-                "Fundamentos contables, registro de ingresos, costos y gastos con herramientas digitales.",
-                "Costeo y fijación de precios, y punto de equilibrio.",
-                "Flujo de caja, presupuesto e indicadores financieros básicos.",
-                "Medios de pago y cobro."
-              ]
-            },
-            {
-              "nombre": "TGE-008 · Gestión legal y formalización",
-              "meta": "3 h de clase y 3 h extraclase por semana · Requisito: TGE-005 y TGE-006",
-              "descripcion": "Conocé qué requisitos aplican a tu emprendimiento y cómo formalizarlo.",
-              "temas": [
-                "Formas de operación: persona física y persona jurídica.",
-                "Permisos, patentes, uso de suelo y Ley 7600.",
-                "Obligaciones tributarias: facturación electrónica, IVA y renta.",
-                "Cargas sociales, salud ocupacional y propiedad intelectual.",
-                "Documentación y ruta de formalización del negocio."
-              ]
-            }
-          ],
-          "resultado": "tu flujo de caja básico, tus precios calculados y tu ruta de formalización."
-        },
-        {
-          "numero": "Módulo 5",
-          "nombre": "Crecimiento",
-          "meta": "63 horas · 7 semanas · 1 curso (6 horas de clase por semana) · Requisito: módulo 4",
-          "objetivo": "Integrás lo aprendido para decidir hacia dónde crece tu negocio y cómo financiarlo.",
-          "cursos": [
-            {
-              "nombre": "TGE-009 · Gestión del crecimiento y escalabilidad",
-              "meta": "6 h de clase y 3 h extraclase por semana · Requisito: TGE-007 y TGE-008",
-              "descripcion": "Un curso intensivo para planificar el crecimiento con los pies en la tierra.",
-              "temas": [
-                "Diagnóstico de madurez del negocio.",
-                "Oportunidades de crecimiento: nuevos clientes, canales, productos y territorios.",
-                "Fuentes de financiamiento y preparación de la información para acceder a ellas.",
-                "Escalabilidad operativa, tecnología y ciberseguridad.",
-                "Mejora continua, adaptabilidad y continuidad empresarial."
-              ]
-            }
-          ],
-          "resultado": "tu ruta de crecimiento y la información financiera lista para buscar financiamiento."
-        },
-        {
-          "numero": "Módulo 6",
-          "nombre": "Laboratorio integrador",
-          "meta": "63 horas · 7 semanas · 1 curso (6 horas de clase por semana) · Requisito: módulo 5",
-          "objetivo": "Cerrás el técnico presentando tu emprendimiento con criterios técnicos, comerciales, operativos, financieros y legales.",
-          "cursos": [
-            {
-              "nombre": "TGE-010 · Laboratorio de emprendimientos y negociación",
-              "meta": "6 h de clase y 3 h extraclase por semana · Requisito: TGE-009",
-              "descripcion": "Un laboratorio para integrar todo y practicar cómo comunicar y negociar tu propuesta.",
-              "temas": [
-                "Portafolio integrador del emprendimiento.",
-                "Comunicación efectiva, argumentación y negociación con clientes, proveedores y financiadores.",
-                "Pitch empresarial y pitch de ventas.",
-                "Presentaciones para búsqueda de fondos y capital semilla.",
-                "Socialización final o demo empresarial."
-              ]
-            }
-          ],
-          "resultado": "tu portafolio completo y un pitch listo para atraer clientes, aliados o recursos."
-        }
+      "puntos": [
+        "Liderazgo e innovación",
+        "Modelo de negocio y clientes",
+        "Marketing y operación",
+        "Finanzas y legal",
+        "Crecimiento",
+        "Laboratorio integrador"
       ]
     },
     {
       "type": "lista",
       "titulo": "Datos del programa",
       "puntos": [
-        "462 horas en total, repartidas en 6 módulos de 7 semanas y 10 cursos obligatorios. Duración de un año.",
-        "Módulos 1 a 4: dos cursos por módulo, de 42 horas cada uno (3 horas de clase y 3 extraclase por semana).",
-        "Módulos 5 y 6: un curso por módulo, de 63 horas (6 horas de clase y 3 extraclase por semana).",
+        "Un año de duración: 6 módulos de 7 semanas.",
+        "Requisito de ingreso: II Ciclo de Educación General Básica aprobado.",
+        "Al completar el programa se otorga el diploma de Técnico en Gestión y Desarrollo de Emprendimientos.",
         "Precio: por anunciarse.",
         "Si sos persona beneficiaria del IMAS y necesitás apoyo económico, contactanos: te ayudamos con la documentación para solicitar una beca en nuestros programas.",
-        "Se avanza por módulos: cada uno tiene como requisito el anterior.",
-        "Requisito de ingreso: II Ciclo de Educación General Básica aprobado.",
-        "Para aprobar cada curso se requiere una nota mínima de 70. Al completar el plan se otorga el diploma de Técnico en Gestión y Desarrollo de Emprendimientos (nivel Técnico 1).",
-        "Estándar de cualificación 0413-29-04-1-01, Gestión y Desarrollo de Emprendimientos, del Marco Nacional de Cualificaciones de la Educación y Formación Técnica Profesional.",
-        "Persona responsable: Johnny Poveda Mora, Escuela de Administración de Empresas del ITCR."
+        "Para conocer el detalle del plan de estudios, consultá con el equipo."
       ]
     }
   ]
