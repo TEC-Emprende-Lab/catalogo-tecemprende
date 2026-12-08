@@ -25,7 +25,7 @@
 .band .svc:not(.svc-tec) .desc { margin: 0 0 14px; color: var(--black); font-size: 17px; }
 .band .svc:not(.svc-tec) .facts { gap: 8px; margin: 0 0 14px; }
 .band .svc:not(.svc-tec) .facts li { padding: 4px 12px; background: var(--cream-2); color: var(--black-2); font-size: 15px; }
-.band .svc:not(.svc-tec) .facts li.price { position: static; order: -1; flex-basis: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: var(--orange-d); font-size: 21px; }
+.band .svc:not(.svc-tec) .facts li.price { position: static; order: -1; flex-basis: 100%; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; color: var(--orange-d); font-size: 19px; }
 .band .svc:not(.svc-tec) .incluye { margin: 0 0 16px; color: var(--black-2); font-size: 15px; }
 .band .svc:not(.svc-tec) .detail { color: var(--black); }
 .band .svc:not(.svc-tec) .detail h4 { color: var(--gray); }
