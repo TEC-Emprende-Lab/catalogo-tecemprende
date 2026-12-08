@@ -26,18 +26,18 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=41">
-  <link rel="stylesheet" href="css/base.css?v=41">
-  <link rel="stylesheet" href="css/header-hero.css?v=41">
-  <link rel="stylesheet" href="css/catalog.css?v=41">
-  <link rel="stylesheet" href="css/sections.css?v=41">
-  <link rel="stylesheet" href="css/responsive.css?v=41">
-  <link rel="stylesheet" href="css/accessible.css?v=41">
-  <link rel="stylesheet" href="css/band.css?v=41">
-  <link rel="stylesheet" href="css/spacing.css?v=41">
-  <link rel="stylesheet" href="css/cards.css?v=41">
-  <link rel="stylesheet" href="css/motion.css?v=41">
-  <link rel="stylesheet" href="css/navidad.css?v=41">
+  <link rel="stylesheet" href="css/fonts.css?v=42">
+  <link rel="stylesheet" href="css/base.css?v=42">
+  <link rel="stylesheet" href="css/header-hero.css?v=42">
+  <link rel="stylesheet" href="css/catalog.css?v=42">
+  <link rel="stylesheet" href="css/sections.css?v=42">
+  <link rel="stylesheet" href="css/responsive.css?v=42">
+  <link rel="stylesheet" href="css/accessible.css?v=42">
+  <link rel="stylesheet" href="css/band.css?v=42">
+  <link rel="stylesheet" href="css/spacing.css?v=42">
+  <link rel="stylesheet" href="css/cards.css?v=42">
+  <link rel="stylesheet" href="css/motion.css?v=42">
+  <link rel="stylesheet" href="css/navidad.css?v=42">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -253,8 +253,20 @@
     </div>
   </dialog>
 
+  <!-- Botón flotante: <details> funciona aunque no haya JavaScript -->
+  <details class="flotante">
+    <summary><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="flotante-txt">Contactanos</span></summary>
+    <ul>
+      <li><a target="_blank" rel="noopener" href="{{ wa_enlace }}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li>
+      <li><a target="_top" href="mailto:{{ contacto.correo }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>Correo</a></li>
+      <li><a target="_top" href="tel:{{ tel_enlace }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llamar</a></li>
+      <li class="flotante-sep"><a href="#servicios"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Ver servicios</a></li>
+      <li><a href="#inicio"><svg class="icon arriba" aria-hidden="true"><use href="#i-back"/></svg>Volver arriba</a></li>
+    </ul>
+  </details>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=41" defer></script>
+  <script src="js/main.js?v=42" defer></script>
 </body>
 </html>

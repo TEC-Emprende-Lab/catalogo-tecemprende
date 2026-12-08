@@ -41,6 +41,17 @@
     portadaNevada.parentNode.appendChild(adornos);
   }
 
+  /* Botón flotante: se cierra al elegir una opción, al tocar afuera o con Esc */
+  var flotante = document.querySelector('.flotante');
+  if (flotante) {
+    document.addEventListener('click', function (e) {
+      if (flotante.open && (!flotante.contains(e.target) || e.target.closest('a'))) flotante.open = false;
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && flotante.open) { flotante.open = false; flotante.querySelector('summary').focus(); }
+    });
+  }
+
   var input = document.getElementById('buscador');
   var counter = document.getElementById('contador');
   var emptyBox = document.getElementById('sin-resultados');
