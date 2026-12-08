@@ -17,7 +17,7 @@
       "precio": true
     },
     {
-      "texto": "6 módulos de 7 semanas",
+      "texto": "6 módulos de 7 semanas cada uno",
       "precio": false
     },
     {
@@ -63,7 +63,7 @@
       "type": "lista",
       "titulo": "Datos del programa",
       "puntos": [
-        "Un año de duración: 6 módulos de 7 semanas.",
+        "Un año de duración: 6 módulos, cada uno de 7 semanas.",
         "Requisito de ingreso: II Ciclo de Educación General Básica aprobado.",
         "Al completar el programa se otorga el diploma de Técnico en Gestión y Desarrollo de Emprendimientos.",
         "Precio: por anunciarse.",
