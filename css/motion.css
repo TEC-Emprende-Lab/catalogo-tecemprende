@@ -55,10 +55,21 @@
 .band .svc-tec .card:hover::before, .band .svc-tec .card:focus-within::before { animation-play-state: paused; }
 @keyframes patron { to { transform: translateX(40px); } }
 
+/* Marco del Técnico: una luz que recorre el borde. La máscara deja ver solo el aro.
+   Si el navegador no puede animar el ángulo, el marco se ve quieto. */
+@property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.band .svc-tec .card::after { content: ""; position: absolute; inset: 0; z-index: 1; padding: 5px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--giro), var(--orange) 0deg, var(--sand) 50deg, var(--white) 70deg, var(--sand) 90deg, var(--orange) 140deg, var(--orange) 180deg, var(--sand) 230deg, var(--white) 250deg, var(--sand) 270deg, var(--orange) 320deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  animation: marco 6s linear infinite; }
+.band .svc-tec .card:hover::after, .band .svc-tec .card:focus-within::after { animation-play-state: paused; }
+@keyframes marco { to { --giro: 360deg; } }
+
 /* ---------- Sin movimiento si la persona lo pidió ---------- */
 @media (prefers-reduced-motion: reduce) {
   .entrada { display: none; }
   .js .m-item { opacity: 1; transform: none; }
-  .band .svc-tec .card::before { animation: none; }
+  .band .svc-tec .card::before, .band .svc-tec .card::after { animation: none; }
 }
-@media print { .entrada { display: none; } .band .svc-tec .card::before { animation: none; } }
+@media print { .entrada { display: none; } .band .svc-tec .card::before, .band .svc-tec .card::after { animation: none; } }
