@@ -33,7 +33,7 @@ body { font-size: 17px; line-height: 1.7; }
 .card-actions .btn { width: 100%; }
 .js .more { background: var(--black); border-color: var(--black); color: var(--cream); font-weight: 600; }
 .js .more:hover { background: var(--orange-d); border-color: var(--orange-d); }
-.detail h4 { font-size: 14px; letter-spacing: .3px; }
+.detail h4 { font-size: 14px; }
 .detail ul, .detail p, .detail .course { font-size: 16px; }
 .detail summary { font-size: 17px; min-height: 52px; }
 .detail summary span { font-size: 14px; }
@@ -48,7 +48,7 @@ body { font-size: 17px; line-height: 1.7; }
 .dlg-body h2 { font-size: 26px; }
 .dlg-body .desc { font-size: 17px; }
 .dlg-nav .btn { min-height: 48px; }
-.contact-item .lbl { font-size: 14px; letter-spacing: .3px; }
+.contact-item .lbl { font-size: 14px; }
 .contact-item .val { font-size: 18px; }
 .copy { font-size: 15px; min-height: 48px; }
 .site-footer { font-size: 16px; }
