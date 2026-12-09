@@ -56,3 +56,20 @@
 .e-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s; }
 .e-foto:hover img { transform: scale(1.04); }
 @media (prefers-reduced-motion: reduce) { .e-foto img { transition: none; } }
+
+/* ---------- Celular: las tarjetas de cada categoría pasan de lado, como cartas ----------
+   Solo si la categoría tiene dos o más a la vista. Sin JavaScript también se desliza. */
+@media screen and (max-width: 599px) {
+  .band .svc:not(.svc-tec) .grid:has(> .card:not([hidden]) ~ .card:not([hidden])) { display: flex; gap: 10px; margin: 0 -16px; padding: 4px 36px 16px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .band .svc:not(.svc-tec) .grid::-webkit-scrollbar { display: none; }
+  .band .svc:not(.svc-tec) .grid:has(> .card:not([hidden]) ~ .card:not([hidden])) > .card { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+  .svc:not(.svc-tec):has(.card:not([hidden]) ~ .card:not([hidden])) .svc-head p::after { content: " Deslizá para ver más."; font-weight: 600; color: var(--orange-d); }
+}
+/* La carta del centro se ve de frente y las de los lados, un poco más pequeñas */
+@supports (animation-timeline: view()) {
+  @media screen and (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+    .js .band .svc:not(.svc-tec) .grid > .card:not(.reveal):not(.pop) { animation: carta linear both; animation-timeline: view(inline); }
+  }
+}
+@keyframes carta { 0%, 100% { transform: scale(.94); } 50% { transform: none; } }
