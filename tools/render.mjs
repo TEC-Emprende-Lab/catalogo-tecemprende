@@ -77,7 +77,7 @@ function detalleHtml(bloques = []) {
   return out.join('\n');
 }
 
-function tarjetaHtml(s, seccion, correo) {
+function tarjetaHtml(s, seccion, correo, ligera) {
   const datos = s.datos || [];
   const conPrecio = datos.some(d => d.precio);
   const asunto = encodeURIComponent('Consulta sobre: ' + s.nombre_completo);
@@ -89,7 +89,7 @@ function tarjetaHtml(s, seccion, correo) {
   const fotos = (s.galeria || []).filter(f => cssUrl(f.imagen));
   const espacio = fotos.length
     ? `                <div class="espacio"><h4>Así es el espacio</h4><ul class="espacio-fotos">${fotos.map(f =>
-      `<li><a class="e-foto" data-visor="${esc(s.id)}" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></div>\n`
+      `<li><a class="e-foto" data-visor="${esc(s.id)}" href="${esc(f.imagen)}"><img src="${esc(ligera(f.imagen))}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`).join('')}</ul></div>\n`
     : '';
   return `          <article class="card reveal" id="${esc(s.id)}" data-img="${esc(s.id)}" data-area="${esc(s.area)}" data-area-label="${esc(seccion.etiqueta)}" data-subject="${esc(s.nombre_completo)}" style="${esc(estilo)}">
             <figure class="card-media"><div class="thumb" aria-hidden="true"></div><figcaption>${esc(s.pie_foto)}</figcaption></figure>
@@ -113,7 +113,10 @@ ${espacio}${detalleHtml(s.detalle)}
 }
 
 /* ---------- Página completa ---------- */
-export function renderizar({ plantilla, sitio, secciones, servicios }) {
+export function renderizar({ plantilla, sitio, secciones, servicios, ligeras = {} }) {
+  /* Versión liviana de una foto, si existe (content/ligeras.json); si no, la original */
+  const ligera = ruta => cssUrl(ligeras[ruta]) ? ligeras[ruta] : ruta;
+  const portadaMovil = ligeras[String(sitio.portada.imagen || '').trim()];
   const visibles = servicios.filter(s => s.visible !== false)
     .sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || a.id.localeCompare(b.id));
   const correo = sitio.contacto.correo;
@@ -141,7 +144,8 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
     guirnalda: navidad ? '<div class="guirnalda" aria-hidden="true"></div>' : '',
     nieve: navidad ? '<div class="nieve" aria-hidden="true"></div>' : '',
     datos_estructurados: `<script type="application/ld+json">${JSON.stringify(organizacion).replace(/</g, '\\u003c')}</script>`,
-    precarga_portada: cssUrl(portada) ? `<link rel="preload" href="${esc(portada)}" as="image">` : '',
+    precarga_portada: !cssUrl(portada) ? '' : !cssUrl(portadaMovil) ? `<link rel="preload" href="${esc(portada)}" as="image">`
+      : `<link rel="preload" href="${esc(portadaMovil)}" as="image" media="(max-width: 599px)">\n  <link rel="preload" href="${esc(portada)}" as="image" media="(min-width: 600px)">`,
     flotante_secciones: usadas.map(sec =>
       `      <li><a href="#g-${esc(sec.id)}">${esc(sec.filtro)}</a></li>`).join('\n'),
     filtros: usadas.map(sec =>
@@ -153,16 +157,16 @@ export function renderizar({ plantilla, sitio, secciones, servicios }) {
           </div>
           <div class="grid">
 
-${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo)).join('\n\n')}
+${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo, ligera)).join('\n\n')}
 
           </div>
         </section>`).join('\n\n'),
     fotos: (sitio.galeria.fotos || []).filter(f => cssUrl(f.imagen)).map(f =>
-      `          <li class="m-item"><a class="m-foto" data-visor="galeria" href="${esc(f.imagen)}"><img src="${esc(f.imagen)}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`
+      `          <li class="m-item"><a class="m-foto" data-visor="galeria" href="${esc(f.imagen)}"><img src="${esc(ligera(f.imagen))}" alt="${esc(f.descripcion)}" loading="lazy" decoding="async"></a></li>`
     ).join('\n'),
     indice: visibles.map(s => `            <li><a href="#${esc(s.id)}">${esc(s.nombre_completo)}</a></li>`).join('\n'),
     catalogo_texto: parrafos(sitio.catalogo.texto, '        '),
-    portada_estilo: esc(sitio.portada.imagen ? '--img-hero: ' + cssUrl(sitio.portada.imagen) : ''),
+    portada_estilo: esc(sitio.portada.imagen ? '--img-hero: ' + cssUrl(sitio.portada.imagen) + (cssUrl(portadaMovil) ? '; --img-hero-movil: ' + cssUrl(portadaMovil) : '') : ''),
     contacto_estilo: esc(sitio.contacto.imagen ? '--img-contacto: ' + cssUrl(sitio.contacto.imagen) : '')
   };
   const datos = {

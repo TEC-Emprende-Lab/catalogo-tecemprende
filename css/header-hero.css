@@ -32,6 +32,9 @@
 
 /* Hero */
 .hero { position: relative; color: #fff; background: linear-gradient(rgba(26, 22, 18, .66), rgba(26, 22, 18, .66)), var(--img-hero) center 55% / cover, var(--terracota); }
+@media screen and (max-width: 599px) {
+  .hero { background-image: linear-gradient(rgba(26, 22, 18, .66), rgba(26, 22, 18, .66)), var(--img-hero-movil, var(--img-hero)); }
+}
 .hero .container { padding-top: 88px; padding-bottom: 80px; }
 .eyebrow { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--sand-l); }
 .hero h1 { margin: 0; max-width: 760px; font-size: clamp(36px, 6vw, 58px); font-weight: 700; line-height: 1.08; letter-spacing: -.6px; }
