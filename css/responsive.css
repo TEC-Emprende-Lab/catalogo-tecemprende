@@ -71,3 +71,5 @@
   .brand-logo { height: 24px; }
   .top-nav { display: none; }
 }
+/* En tabletas la franja no cabe con la dirección: se omite ahí, sigue en la sección de contacto */
+@media (min-width: 768px) and (max-width: 1023px) { .topbar .tb-dir { display: none; } }
