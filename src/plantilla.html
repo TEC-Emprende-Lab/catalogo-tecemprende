@@ -26,18 +26,18 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=53">
-  <link rel="stylesheet" href="css/base.css?v=53">
-  <link rel="stylesheet" href="css/header-hero.css?v=53">
-  <link rel="stylesheet" href="css/catalog.css?v=53">
-  <link rel="stylesheet" href="css/sections.css?v=53">
-  <link rel="stylesheet" href="css/responsive.css?v=53">
-  <link rel="stylesheet" href="css/accessible.css?v=53">
-  <link rel="stylesheet" href="css/band.css?v=53">
-  <link rel="stylesheet" href="css/spacing.css?v=53">
-  <link rel="stylesheet" href="css/cards.css?v=53">
-  <link rel="stylesheet" href="css/motion.css?v=53">
-  <link rel="stylesheet" href="css/navidad.css?v=53">
+  <link rel="stylesheet" href="css/fonts.css?v=55">
+  <link rel="stylesheet" href="css/base.css?v=55">
+  <link rel="stylesheet" href="css/header-hero.css?v=55">
+  <link rel="stylesheet" href="css/catalog.css?v=55">
+  <link rel="stylesheet" href="css/sections.css?v=55">
+  <link rel="stylesheet" href="css/responsive.css?v=55">
+  <link rel="stylesheet" href="css/accessible.css?v=55">
+  <link rel="stylesheet" href="css/band.css?v=55">
+  <link rel="stylesheet" href="css/spacing.css?v=55">
+  <link rel="stylesheet" href="css/cards.css?v=55">
+  <link rel="stylesheet" href="css/motion.css?v=55">
+  <link rel="stylesheet" href="css/navidad.css?v=55">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -66,6 +66,17 @@
     <img class="entrada-logo" src="assets/logo-tec-emprende-lab.svg" alt="" width="422" height="97">
   </div>
 
+
+  <div class="topbar" role="region" aria-label="Datos de contacto">
+    <div class="container">
+      <ul class="topbar-list" aria-label="Contacto rápido">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a target="_top" href="mailto:{{ contacto.correo }}">{{ contacto.correo }}</a></li>
+        <li class="tb-dir"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><a target="_blank" rel="noopener" href="{{ contacto.mapa }}">{{ contacto.direccion }}</a></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a target="_top" href="tel:{{ tel_enlace }}"><span class="tb-label">Teléfono: </span>{{ contacto.telefono }}</a></li>
+      </ul>
+      <p class="topbar-inst">Instituto Tecnológico de Costa Rica</p>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="container">
@@ -254,6 +265,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=53" defer></script>
+  <script src="js/main.js?v=55" defer></script>
 </body>
 </html>

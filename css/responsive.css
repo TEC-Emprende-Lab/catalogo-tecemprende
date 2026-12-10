@@ -5,6 +5,7 @@
   :root { --header-h: 56px; }
   html { scroll-padding-top: calc(var(--header-h) + 12px); }
   body { font-size: 17px; }
+  .topbar { display: none; }
   .brand-logo { height: 28px; }
   .site-header .container { gap: 8px; }
 }
