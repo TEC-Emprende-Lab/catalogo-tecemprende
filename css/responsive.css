@@ -71,15 +71,3 @@
   .brand-logo { height: 24px; }
   .top-nav { display: none; }
 }
-/* En celular el logo va centrado desde el inicio, con un borde crema que sigue su silueta (y la del gorro).
-   Al deslizar, ese crema se abre desde el logo hasta formar la barra. Sin JavaScript la barra queda fija */
-@media screen and (max-width: 767px) {
-  .site-header .brand, .site-header.centrado .brand { grid-column: 2; justify-self: center; transform: none; }
-  .js .site-header { background: transparent; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .js .site-header::before { content: ""; position: absolute; inset: 0 0 -1px; z-index: -1; background: var(--cream); border-bottom: 1px solid var(--border); opacity: 0; clip-path: ellipse(18% 40% at 50% 50%); transition: clip-path .55s cubic-bezier(.4, 0, .2, 1), opacity .25s; }
-  .js .site-header.scrolled::before { opacity: 1; clip-path: ellipse(100% 260% at 50% 50%); }
-  .js .site-header .brand { filter: drop-shadow(3px 0 0 var(--cream)) drop-shadow(-3px 0 0 var(--cream)) drop-shadow(0 3px 0 var(--cream)) drop-shadow(0 -3px 0 var(--cream)) drop-shadow(2px 2px 0 var(--cream)) drop-shadow(-2px -2px 0 var(--cream)) drop-shadow(2px -2px 0 var(--cream)) drop-shadow(-2px 2px 0 var(--cream)); }
-  .js .hero { margin-top: calc(-1 * var(--header-h)); padding-top: var(--header-h); }
-  .js .hero .guirnalda { top: var(--header-h); }
-}
-@media (prefers-reduced-motion: reduce) { .js .site-header::before { transition: none; } }
