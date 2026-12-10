@@ -38,7 +38,11 @@ if (errores.length) {
 }
 
 const plantilla = readFileSync(join(raiz, 'src/plantilla.html'), 'utf8');
-const html = renderizar({ plantilla, sitio, secciones, servicios });
+/* Versiones livianas de las fotos: solo las que existen; las demás usan la original */
+const ligeras = existsSync(join(raiz, 'content/ligeras.json'))
+  ? Object.fromEntries(Object.entries(leerJson('content/ligeras.json')).filter(([, r]) => existsSync(join(raiz, r))))
+  : {};
+const html = renderizar({ plantilla, sitio, secciones, servicios, ligeras });
 
 const dist = join(raiz, 'dist');
 rmSync(dist, { recursive: true, force: true });

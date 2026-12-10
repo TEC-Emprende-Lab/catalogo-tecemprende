@@ -30,6 +30,9 @@ content/
   servicios/*.json    Un archivo por servicio (el nombre del archivo es su identificador: #tecnico, #costos…)
   secciones.json      Secciones del catálogo y sus filtros, en orden
   sitio.json          Portada, encabezado del catálogo, galería, contacto y pie
+  ligeras.json        Versiones livianas (*-m.webp) de la portada para celular y de las fotos de galería y
+                      espacio. Una foto sin versión liviana usa la original. Si reemplaza una foto sin
+                      cambiarle el nombre, borre su línea aquí
 src/plantilla.html    Estructura de la página, con marcas {{ dato }} que se llenan al publicar
 tools/
   render.mjs          Llena la plantilla con los datos y valida (sin dependencias)
