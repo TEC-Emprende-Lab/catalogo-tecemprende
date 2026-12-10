@@ -67,6 +67,113 @@
     }
   }
 
+  /* El botón de WhatsApp se une a su tarjeta en Contacto: viaja siguiéndola, se convierte en el círculo
+     del ícono y encaja encima. Al alejarse, sale de ahí y vuelve a su esquina */
+  var waFlotante = document.querySelector('.wa-flotante');
+  var waTarjeta = document.querySelector('.contact-item.wa');
+  if (waFlotante && waTarjeta && 'IntersectionObserver' in window) {
+    var waTexto = waFlotante.querySelector('span');
+    var waDibujo = waFlotante.querySelector('svg');
+    var waDestino = waTarjeta.querySelector('.ico');
+    var casa = null;
+    var anchoTexto = 0;
+    var meta = 0;
+    var avance = 0;
+    var cuadro = 0;
+    var antes = 0;
+    var mezcla = function (a, b, p) { return a + (b - a) * p; };
+    var reposo = function () {
+      [waFlotante, waTexto, waDibujo].forEach(function (el) { el.removeAttribute('style'); });
+    };
+    /* La posición del destino se lee en cada cuadro, así sigue a la tarjeta aunque se siga deslizando */
+    var pintar = function (p) {
+      var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2;
+      var d = waDestino.getBoundingClientRect();
+      var marca = waDestino.querySelector('svg').getBoundingClientRect().width;
+      var dy = Math.max(-d.height, Math.min(window.innerHeight, d.top));
+      var ancho = mezcla(casa.width, d.width, e);
+      var alto = mezcla(casa.height, d.height, e);
+      var s = waFlotante.style;
+      s.right = s.bottom = 'auto';
+      s.left = mezcla(casa.left + casa.width / 2, d.left + d.width / 2, e) - ancho / 2 + 'px';
+      s.top = mezcla(casa.top + casa.height / 2, dy + d.height / 2, e) - alto / 2 + 'px';
+      s.width = ancho + 'px';
+      s.height = alto + 'px';
+      s.minHeight = s.padding = '0';
+      s.justifyContent = 'center';
+      s.gap = 8 * (1 - e) + 'px';
+      s.borderWidth = 2 * (1 - e) + 'px';
+      s.boxShadow = '0 6px 20px rgba(26, 22, 18, ' + .3 * (1 - e) + ')';
+      waTexto.style.maxWidth = anchoTexto * (1 - e) + 'px';
+      waTexto.style.opacity = Math.max(0, 1 - 2 * e);
+      waDibujo.style.width = waDibujo.style.height = mezcla(26, marca, e) + 'px';
+    };
+    var llegar = function () {
+      waFlotante.classList.toggle('espera', meta === 1);
+      waTarjeta.classList.toggle('unido', meta === 1);
+      if (!meta) reposo();
+    };
+    var paso = function (ahora) {
+      var delta = antes ? ahora - antes : 16;
+      antes = ahora;
+      avance = Math.max(0, Math.min(1, avance + (meta ? delta : -delta) / 700));
+      pintar(avance);
+      if (avance !== meta) { cuadro = requestAnimationFrame(paso); return; }
+      cuadro = 0;
+      llegar();
+    };
+    new IntersectionObserver(function (entries) {
+      var nueva = entries[entries.length - 1].intersectionRatio >= .6 ? 1 : 0;
+      if (nueva === meta) return;
+      meta = nueva;
+      if (flotante) flotante.classList.toggle('unido', meta === 1);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { avance = meta; llegar(); return; }
+      if (!cuadro) {
+        reposo();
+        casa = waFlotante.getBoundingClientRect();
+        anchoTexto = waTexto.offsetWidth;
+        antes = 0;
+        cuadro = requestAnimationFrame(paso);
+      }
+      waFlotante.classList.remove('espera');
+      waTarjeta.classList.remove('unido');
+      pintar(avance);
+    }, { threshold: [0, .6], rootMargin: '-60px 0px 0px 0px' }).observe(waTarjeta);
+  }
+
+  /* El logo pasa al centro del encabezado al bajar de la portada a los servicios; el menú se acomoda dos a cada lado */
+  var cabecera = document.querySelector('.site-header');
+  var marca = cabecera && cabecera.querySelector('.brand');
+  var portada = document.querySelector('.hero');
+  if (marca && portada && 'IntersectionObserver' in window) {
+    var medirLogo = function () {
+      var enlaces = cabecera.querySelectorAll('.top-nav a');
+      var logoX = cabecera.clientWidth / 2 - (marca.offsetLeft + marca.offsetWidth / 2);
+      var izqX = 0;
+      var derX = 0;
+      var cabe = true;
+      /* Dos enlaces a cada lado del logo, a la misma distancia */
+      if (enlaces.length === 4 && enlaces[0].offsetWidth) {
+        var mitad = cabecera.clientWidth / 2;
+        var hueco = marca.offsetWidth / 2 + 28;
+        izqX = mitad - hueco - (enlaces[1].offsetLeft + enlaces[1].offsetWidth);
+        derX = mitad + hueco - enlaces[2].offsetLeft;
+        cabe = enlaces[0].offsetLeft + izqX >= 8 && enlaces[3].offsetLeft + enlaces[3].offsetWidth + derX <= cabecera.clientWidth - 8;
+      }
+      cabecera.style.setProperty('--logo-x', logoX + 'px');
+      cabecera.style.setProperty('--izq-x', izqX + 'px');
+      cabecera.style.setProperty('--der-x', derX + 'px');
+      cabecera.classList.toggle('sin-menu', !cabe);
+    };
+    medirLogo();
+    window.addEventListener('resize', medirLogo);
+    window.addEventListener('load', medirLogo);
+    new IntersectionObserver(function (entries) {
+      medirLogo();
+      cabecera.classList.toggle('centrado', !entries[0].isIntersecting);
+    }, { rootMargin: '-' + (cabecera.offsetHeight + 40) + 'px 0px 0px 0px' }).observe(portada);
+  }
+
   var input = document.getElementById('buscador');
   var counter = document.getElementById('contador');
   var emptyBox = document.getElementById('sin-resultados');
