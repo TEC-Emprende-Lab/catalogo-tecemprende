@@ -26,18 +26,18 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=50">
-  <link rel="stylesheet" href="css/base.css?v=50">
-  <link rel="stylesheet" href="css/header-hero.css?v=50">
-  <link rel="stylesheet" href="css/catalog.css?v=50">
-  <link rel="stylesheet" href="css/sections.css?v=50">
-  <link rel="stylesheet" href="css/responsive.css?v=50">
-  <link rel="stylesheet" href="css/accessible.css?v=50">
-  <link rel="stylesheet" href="css/band.css?v=50">
-  <link rel="stylesheet" href="css/spacing.css?v=50">
-  <link rel="stylesheet" href="css/cards.css?v=50">
-  <link rel="stylesheet" href="css/motion.css?v=50">
-  <link rel="stylesheet" href="css/navidad.css?v=50">
+  <link rel="stylesheet" href="css/fonts.css?v=51">
+  <link rel="stylesheet" href="css/base.css?v=51">
+  <link rel="stylesheet" href="css/header-hero.css?v=51">
+  <link rel="stylesheet" href="css/catalog.css?v=51">
+  <link rel="stylesheet" href="css/sections.css?v=51">
+  <link rel="stylesheet" href="css/responsive.css?v=51">
+  <link rel="stylesheet" href="css/accessible.css?v=51">
+  <link rel="stylesheet" href="css/band.css?v=51">
+  <link rel="stylesheet" href="css/spacing.css?v=51">
+  <link rel="stylesheet" href="css/cards.css?v=51">
+  <link rel="stylesheet" href="css/motion.css?v=51">
+  <link rel="stylesheet" href="css/navidad.css?v=51">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -66,16 +66,6 @@
     <img class="entrada-logo" src="assets/logo-tec-emprende-lab.svg" alt="" width="422" height="97">
   </div>
 
-  <div class="topbar" role="region" aria-label="Datos de contacto">
-    <div class="container">
-      <ul class="topbar-list" aria-label="Contacto rápido">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a target="_top" href="mailto:{{ contacto.correo }}">{{ contacto.correo }}</a></li>
-        <li class="tb-dir"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><a target="_blank" rel="noopener" href="{{ contacto.mapa }}">{{ contacto.direccion }}</a></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a target="_top" href="tel:{{ tel_enlace }}"><span class="tb-label">Teléfono: </span>{{ contacto.telefono }}</a></li>
-      </ul>
-      <p class="topbar-inst">Instituto Tecnológico de Costa Rica</p>
-    </div>
-  </div>
 
   <header class="site-header">
     <div class="container">
@@ -83,14 +73,11 @@
         <img class="brand-logo" src="assets/logo-tec-emprende-lab.svg" alt="TEC Emprende Lab" width="422" height="97">
       </a>
       <nav class="top-nav" aria-label="Principal">
+        <a href="#inicio">Inicio</a>
         <a href="#servicios">Servicios</a>
         <a href="#galeria">Galería</a>
+        <a href="#contacto">Contacto</a>
       </nav>
-      <div class="header-actions">
-        <a class="social wa" target="_blank" rel="noopener" href="{{ wa_enlace }}" aria-label="Escribir por WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
-        <a class="social ig" target="_blank" rel="noopener" href="{{ pie.instagram }}" aria-label="Instagram de TEC Emprende Lab"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-        <a class="btn btn-pill" href="#contacto">Contacto</a>
-      </div>
     </div>
   </header>
 
@@ -170,6 +157,11 @@
           <h2 id="t-contacto">{{ contacto.titulo }}</h2>
           <p class="intro">{{ contacto.texto }}</p>
           <ul class="contact-list">
+            <li class="contact-item wa">
+              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+              <span class="txt"><span class="lbl">WhatsApp</span><a target="_blank" rel="noopener" class="val" href="{{ wa_enlace }}">{{ contacto.whatsapp }}</a></span>
+              <button type="button" class="btn copy" data-copy="{{ contacto.whatsapp }}" data-label="Número copiado"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
+            </li>
             <li class="contact-item">
               <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
               <span class="txt"><span class="lbl">Correo</span><a target="_top" class="val" href="mailto:{{ contacto.correo }}">{{ contacto.correo }}</a></span>
@@ -179,11 +171,6 @@
               <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
               <span class="txt"><span class="lbl">Teléfono</span><a target="_top" class="val" href="tel:{{ tel_enlace }}">{{ contacto.telefono }}</a></span>
               <button type="button" class="btn copy" data-copy="{{ contacto.telefono }}" data-label="Teléfono copiado"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
-            </li>
-            <li class="contact-item">
-              <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
-              <span class="txt"><span class="lbl">WhatsApp</span><a target="_blank" rel="noopener" class="val" href="{{ wa_enlace }}">{{ contacto.whatsapp }}</a></span>
-              <button type="button" class="btn copy" data-copy="{{ contacto.whatsapp }}" data-label="Número copiado"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copiar</button>
             </li>
             <li class="contact-item">
               <span class="ico"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
@@ -252,18 +239,21 @@
   </dialog>
 
   <!-- Botón flotante: ir a una sección. <details> funciona aunque no haya JavaScript.
-       Sin opciones de contacto: ya están en el encabezado y al final de la página. -->
+       Sin opciones de contacto: están en el botón de WhatsApp y al final de la página. -->
+  <a class="wa-flotante" target="_blank" rel="noopener" href="{{ wa_enlace }}" aria-label="Escribinos por WhatsApp al {{ contacto.whatsapp }}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Escribinos</span></a>
+
   <details class="flotante">
     <summary><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="flotante-txt">Secciones</span></summary>
     <ul>
 {{{ flotante_secciones }}}
       <li class="flotante-sep"><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
       <li><a href="#inicio"><svg class="icon arriba" aria-hidden="true"><use href="#i-back"/></svg>Volver arriba</a></li>
     </ul>
   </details>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=50" defer></script>
+  <script src="js/main.js?v=51" defer></script>
 </body>
 </html>

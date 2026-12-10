@@ -1,34 +1,24 @@
 /* Encabezado fijo, portada y barra de filtros */
 
 /* Franja superior de contacto (se desplaza con la página; el encabezado de abajo queda fijo) */
-.topbar { background: var(--black); color: var(--cream); font-size: 13px; line-height: 1.4; }
-.topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
-.topbar-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
-.topbar-list li { display: flex; align-items: center; gap: 8px; }
-.topbar .icon { width: 16px; height: 16px; color: var(--orange); }
-.topbar a { display: inline-block; min-height: 24px; padding: 3px 0; color: var(--cream); text-decoration: none; font-weight: 500; }
-.topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.topbar a:focus-visible { outline-color: var(--cream); }
-.topbar-inst { margin: 0; font-weight: 500; white-space: nowrap; }
 
 /* Encabezado fijo: logo, menú, redes y botón destacado */
 .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: rgba(250, 245, 236, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-.site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+/* Rejilla de tres columnas: el menú queda centrado en la página, no en el espacio que deja el logo */
+.site-header .container { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
+.site-header .brand { justify-self: start; }
+/* Al pasar la portada, el logo va al centro (las distancias las calcula main.js) */
+.brand, .top-nav a { transition: transform .5s cubic-bezier(.4, 0, .2, 1), opacity .3s, visibility .3s; }
+.site-header.centrado .brand { transform: translateX(var(--logo-x, 0)); }
+.site-header.centrado .top-nav a:nth-child(-n+2) { transform: translateX(var(--izq-x, 0)); }
+.site-header.centrado .top-nav a:nth-child(n+3) { transform: translateX(var(--der-x, 0)); }
+.site-header.centrado.sin-menu .top-nav a { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .brand, .top-nav a { transition: none; } }
 .brand { display: flex; align-items: center; flex: none; text-decoration: none; }
 .brand-logo { display: block; height: 34px; width: auto; }
 .top-nav { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; }
 .top-nav a { padding: 8px 16px; border-radius: var(--radius-md); color: var(--black); font-size: 15px; font-weight: 500; text-decoration: none; }
 .top-nav a:hover { background: var(--cream-2); }
-.header-actions { display: flex; align-items: center; gap: 8px; flex: none; }
-.social { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; color: #fff; transition: transform .15s, background-color .15s; }
-.social .icon { width: 20px; height: 20px; }
-.social:hover { transform: translateY(-1px); }
-.social.wa { background: #128C7E; }
-.social.wa:hover { background: #075E54; }
-.social.ig { background: #C13584; }
-.social.ig:hover { background: #8E2A62; }
-.btn-pill { min-height: 40px; padding: 8px 22px; border-radius: var(--radius-pill); border-color: var(--orange-d); background: var(--orange-d); color: #fff; font-size: 15px; font-weight: 600; }
-.btn-pill:hover { border-color: var(--black); background: var(--black); }
 
 /* Hero */
 .hero { position: relative; color: #fff; background: linear-gradient(rgba(26, 22, 18, .66), rgba(26, 22, 18, .66)), var(--img-hero) center 55% / cover, var(--terracota); }

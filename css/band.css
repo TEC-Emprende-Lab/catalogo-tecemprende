@@ -134,13 +134,13 @@
   .contact-item .val { font-size: 15px; }
 }
 
-/* Botón flotante con accesos rápidos, abajo a la derecha */
-.flotante { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90; }
+/* Botón flotante con accesos rápidos, abajo a la izquierda; el de WhatsApp va a la derecha */
+.flotante { position: fixed; left: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90; }
 .flotante summary { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 56px; min-height: 56px; padding: 0 20px; border: 2px solid var(--white); border-radius: var(--radius-pill); background: var(--orange-d); color: var(--white); font-size: 15px; font-weight: 600; list-style: none; cursor: pointer; box-shadow: 0 8px 24px rgba(26, 22, 18, .35); }
 .flotante summary::-webkit-details-marker { display: none; }
 .flotante summary .icon { width: 24px; height: 24px; }
 .flotante[open] summary { background: var(--black); }
-.flotante ul { position: absolute; right: 0; bottom: calc(100% + 12px); width: 230px; max-height: calc(100vh - 160px); overflow: auto; margin: 0; padding: 8px; list-style: none; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 14px 36px rgba(26, 22, 18, .3); }
+.flotante ul { position: absolute; left: 0; bottom: calc(100% + 12px); width: 230px; max-height: calc(100vh - 160px); overflow: auto; margin: 0; padding: 8px; list-style: none; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 14px 36px rgba(26, 22, 18, .3); }
 .flotante[open] ul { animation: rise .25s ease both; }
 .flotante a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: var(--radius-md); color: var(--black); font-size: 17px; text-decoration: none; }
 .flotante a:hover { background: var(--tint); }
@@ -149,8 +149,20 @@
 .flotante-sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
 .site-footer { padding-bottom: 96px; }
 @media (max-width: 599px) {
-  .flotante.espera:not([open]) { visibility: hidden; }
+  .flotante.espera:not([open]), .flotante.unido:not([open]) { visibility: hidden; }
   .flotante summary { padding: 0; width: 56px; }
   .flotante-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+.wa-flotante { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 22px; border: 2px solid var(--white); border-radius: var(--radius-pill); background: #0F7A6E; color: #fff; font-size: 17px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(26, 22, 18, .3); }
+.wa-flotante.espera { visibility: hidden; }
+/* La tarjeta de WhatsApp recibe al botón: se marca en verde */
+.contact-item.wa.unido { border-color: #0F7A6E; box-shadow: 0 0 0 3px #0F7A6E, 0 8px 24px rgba(30, 10, 5, .28); }
+.contact-item.wa.unido .ico { background: #0F7A6E; color: #fff; animation: wa-recibe .45s ease both; }
+@keyframes wa-recibe { 50% { transform: scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .contact-item.wa.unido .ico { animation: none; } }
+.wa-flotante:hover { background: #075E54; }
+.wa-flotante .icon { width: 26px; height: 26px; }
+.wa-flotante span { overflow: hidden; white-space: nowrap; }
+.wa-flotante .icon { flex: none; }
+@media print { .wa-flotante { display: none; } }
 @media print { .flotante { display: none; } }
