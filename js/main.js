@@ -439,8 +439,17 @@
   dlg.addEventListener('cancel', function (e) { e.preventDefault(); closeDlg(); });
   document.getElementById('dlg-prev').addEventListener('click', function () { step(-1); });
   document.getElementById('dlg-next').addEventListener('click', function () { step(1); });
+  /* Compartir: usa el menú del teléfono; si no existe o está bloqueado (iframe), copia el enlace */
+  function compartir(url, titulo) {
+    function copiar() { copyText(url, 'Enlace copiado'); }
+    if (!navigator.share) { copiar(); return; }
+    navigator.share({ title: titulo, url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copiar(); });
+  }
   document.getElementById('dlg-link').addEventListener('click', function () {
-    copyText(location.href.split('#')[0] + '#' + current.id, 'Enlace copiado');
+    compartir(location.href.split('#')[0] + '#' + current.id, current.getAttribute('data-subject') + ' | TEC Emprende Lab');
+  });
+  document.getElementById('compartir-sitio').addEventListener('click', function () {
+    compartir(location.href.split('#')[0], document.title);
   });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });
   dlg.addEventListener('close', function () {
