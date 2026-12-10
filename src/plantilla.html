@@ -26,18 +26,18 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=52">
-  <link rel="stylesheet" href="css/base.css?v=52">
-  <link rel="stylesheet" href="css/header-hero.css?v=52">
-  <link rel="stylesheet" href="css/catalog.css?v=52">
-  <link rel="stylesheet" href="css/sections.css?v=52">
-  <link rel="stylesheet" href="css/responsive.css?v=52">
-  <link rel="stylesheet" href="css/accessible.css?v=52">
-  <link rel="stylesheet" href="css/band.css?v=52">
-  <link rel="stylesheet" href="css/spacing.css?v=52">
-  <link rel="stylesheet" href="css/cards.css?v=52">
-  <link rel="stylesheet" href="css/motion.css?v=52">
-  <link rel="stylesheet" href="css/navidad.css?v=52">
+  <link rel="stylesheet" href="css/fonts.css?v=53">
+  <link rel="stylesheet" href="css/base.css?v=53">
+  <link rel="stylesheet" href="css/header-hero.css?v=53">
+  <link rel="stylesheet" href="css/catalog.css?v=53">
+  <link rel="stylesheet" href="css/sections.css?v=53">
+  <link rel="stylesheet" href="css/responsive.css?v=53">
+  <link rel="stylesheet" href="css/accessible.css?v=53">
+  <link rel="stylesheet" href="css/band.css?v=53">
+  <link rel="stylesheet" href="css/spacing.css?v=53">
+  <link rel="stylesheet" href="css/cards.css?v=53">
+  <link rel="stylesheet" href="css/motion.css?v=53">
+  <link rel="stylesheet" href="css/navidad.css?v=53">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -229,10 +229,9 @@
   <dialog id="contacto-rapido" aria-labelledby="qc-titulo">
     <div class="qc-body">
       <button type="button" class="qc-close" id="qc-cerrar" aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-      <h2 id="qc-titulo">Consultar</h2>
-      <p class="qc-sub" id="qc-sub">Elegí cómo querés comunicarte con TEC Emprende Lab.</p>
+      <h2 id="qc-titulo">Correo o teléfono</h2>
+      <p class="qc-sub" id="qc-sub">Elegí cómo querés comunicarte.</p>
       <div class="qc-list">
-        <a target="_blank" rel="noopener" class="qc-item wa" id="qc-wa" href="{{ wa_enlace }}"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><strong>WhatsApp</strong><span>{{ contacto.whatsapp }}</span></div></a>
         <a target="_top" class="qc-item" id="qc-mail" href="mailto:{{ contacto.correo }}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><div><strong>Correo electrónico</strong><span>{{ contacto.correo }}</span></div></a>
         <a target="_top" class="qc-item" id="qc-tel" href="tel:{{ tel_enlace }}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><div><strong>Llamar por teléfono</strong><span>{{ contacto.telefono }}</span></div></a>
       </div>
@@ -255,6 +254,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=52" defer></script>
+  <script src="js/main.js?v=53" defer></script>
 </body>
 </html>

@@ -450,12 +450,8 @@
 
   /* Contacto rápido */
   var qc = document.getElementById('contacto-rapido');
-  var qcWa = document.getElementById('qc-wa');
-  var waBase = qcWa.getAttribute('href').split('?')[0]; /* el número viene de content/sitio.json */
   function openQuick(subject, mailHref) {
-    var msg = 'Hola, quisiera información sobre: ' + subject;
     document.getElementById('qc-sub').textContent = 'Consulta sobre: ' + subject;
-    qcWa.setAttribute('href', waBase + '?text=' + encodeURIComponent(msg));
     document.getElementById('qc-mail').setAttribute('href', mailHref);
     if (!qc.open) qc.showModal();
   }
