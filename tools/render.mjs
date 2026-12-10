@@ -77,7 +77,7 @@ function detalleHtml(bloques = []) {
   return out.join('\n');
 }
 
-function tarjetaHtml(s, seccion, correo, ligera) {
+function tarjetaHtml(s, seccion, correo, ligera, wa) {
   const datos = s.datos || [];
   const conPrecio = datos.some(d => d.precio);
   const asunto = encodeURIComponent('Consulta sobre: ' + s.nombre_completo);
@@ -105,7 +105,7 @@ ${espacio}${detalleHtml(s.detalle)}
               </div>
               <div class="card-actions">
                 ${accion}
-                <a target="_top" class="btn cta" href="mailto:${esc(correo)}?subject=${asunto}" aria-label="Consultar: ${esc(s.titulo)}">Consultar</a>${s.calendly ? `
+                <a target="_blank" rel="noopener" class="btn cta" href="${esc(wa + '?text=' + encodeURIComponent('Hola, quisiera información sobre: ' + s.nombre_completo))}" data-correo="mailto:${esc(correo)}?subject=${asunto}" aria-label="Consultar por WhatsApp: ${esc(s.titulo)}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar</a>${s.calendly ? `
                 <button type="button" class="como" aria-haspopup="dialog" aria-label="Cómo funciona: ${esc(s.titulo)}">Cómo funciona</button>` : ''}
               </div>
             </div>
@@ -120,6 +120,7 @@ export function renderizar({ plantilla, sitio, secciones, servicios, ligeras = {
   const visibles = servicios.filter(s => s.visible !== false)
     .sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || a.id.localeCompare(b.id));
   const correo = sitio.contacto.correo;
+  const waEnlace = 'https://wa.me/506' + soloDigitos(sitio.contacto.whatsapp);
   const usadas = (secciones.secciones || []).filter(sec => visibles.some(s => s.area === sec.id));
 
   /* Datos del Lab para buscadores (schema.org): salen de content/sitio.json */
@@ -157,7 +158,7 @@ export function renderizar({ plantilla, sitio, secciones, servicios, ligeras = {
           </div>
           <div class="grid">
 
-${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo, ligera)).join('\n\n')}
+${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo, ligera, waEnlace)).join('\n\n')}
 
           </div>
         </section>`).join('\n\n'),
@@ -172,7 +173,7 @@ ${visibles.filter(s => s.area === sec.id).map(s => tarjetaHtml(s, sec, correo, l
   const datos = {
     ...sitio,
     tel_enlace: '+506' + soloDigitos(sitio.contacto.telefono),
-    wa_enlace: 'https://wa.me/506' + soloDigitos(sitio.contacto.whatsapp)
+    wa_enlace: waEnlace
   };
 
   return plantilla

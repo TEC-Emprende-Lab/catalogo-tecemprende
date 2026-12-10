@@ -26,18 +26,18 @@
   <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- ?v= evita que los navegadores usen CSS/JS viejos de la caché: súbalo (v=3, v=4...) cada vez que cambie un CSS o el JS -->
-  <link rel="stylesheet" href="css/fonts.css?v=51">
-  <link rel="stylesheet" href="css/base.css?v=51">
-  <link rel="stylesheet" href="css/header-hero.css?v=51">
-  <link rel="stylesheet" href="css/catalog.css?v=51">
-  <link rel="stylesheet" href="css/sections.css?v=51">
-  <link rel="stylesheet" href="css/responsive.css?v=51">
-  <link rel="stylesheet" href="css/accessible.css?v=51">
-  <link rel="stylesheet" href="css/band.css?v=51">
-  <link rel="stylesheet" href="css/spacing.css?v=51">
-  <link rel="stylesheet" href="css/cards.css?v=51">
-  <link rel="stylesheet" href="css/motion.css?v=51">
-  <link rel="stylesheet" href="css/navidad.css?v=51">
+  <link rel="stylesheet" href="css/fonts.css?v=52">
+  <link rel="stylesheet" href="css/base.css?v=52">
+  <link rel="stylesheet" href="css/header-hero.css?v=52">
+  <link rel="stylesheet" href="css/catalog.css?v=52">
+  <link rel="stylesheet" href="css/sections.css?v=52">
+  <link rel="stylesheet" href="css/responsive.css?v=52">
+  <link rel="stylesheet" href="css/accessible.css?v=52">
+  <link rel="stylesheet" href="css/band.css?v=52">
+  <link rel="stylesheet" href="css/spacing.css?v=52">
+  <link rel="stylesheet" href="css/cards.css?v=52">
+  <link rel="stylesheet" href="css/motion.css?v=52">
+  <link rel="stylesheet" href="css/navidad.css?v=52">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -216,8 +216,9 @@
     </div>
     <div class="dlg-actions">
       <a target="_blank" rel="noopener" class="btn btn-primary" id="dlg-cal" href="https://calendly.com/incubaciontec-r8c/30min" hidden><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Agendar reunión</a>
-      <a class="btn btn-primary" id="dlg-cta" href="#"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Consultar</a>
+      <a target="_blank" rel="noopener" class="btn btn-primary" id="dlg-cta" href="{{ wa_enlace }}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar</a>
       <button type="button" class="btn" id="dlg-link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>Copiar enlace</button>
+      <button type="button" class="dlg-otras" id="dlg-otras" aria-haspopup="dialog">Prefiero correo o teléfono</button>
     </div>
     <div class="dlg-nav">
       <button type="button" class="btn prev" id="dlg-prev"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Anterior</button>
@@ -254,6 +255,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/main.js?v=51" defer></script>
+  <script src="js/main.js?v=52" defer></script>
 </body>
 </html>

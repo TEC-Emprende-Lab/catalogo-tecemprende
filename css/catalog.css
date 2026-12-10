@@ -91,6 +91,7 @@ dialog::backdrop { background: rgba(26, 22, 18, .6); }
 .dlg-body .desc { margin: 0 0 16px; }
 .dlg-body .detail { display: block !important; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px 4px; margin-bottom: 8px; }
 .dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 28px 16px; }
+.dlg-otras { flex-basis: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--black); font: inherit; font-size: 15px; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .dlg-nav { display: flex; justify-content: space-between; gap: 8px; padding: 12px 28px; border-top: 1px solid var(--border); background: var(--cream-2); }
 .dlg-nav .btn { min-height: 40px; }
 .dlg-nav .next .icon { transform: scaleX(-1); }
