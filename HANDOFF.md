@@ -135,12 +135,10 @@ El detalle completo está en `git log`.
 7. Revisar en la prueba el borde del QR, el degradado de la mancha, el fondo de células y la línea punteada de corte.
 8. Imprimir el tiraje.
 
-### Catálogo web: datos por confirmar
+### Catálogo web
 
-1. Conversatorios Catalíticos: dice "para proyectos incubados". ¿Es así o es abierto?
-2. Reunión de 30 minutos: ¿es "Sin costo"?
-3. Preincubación: ¿cómo mostrar el IVA? Hoy dice "₡20.000 + IVA", distinto de los cursos.
-4. Probar el deslizamiento de tarjetas con el dedo en un celular real.
+1. Preincubación dice "Precio por definir": poner el monto cuando se conozca.
+2. Probar el deslizamiento de tarjetas con el dedo en un celular real.
 
 ### Configuración
 
