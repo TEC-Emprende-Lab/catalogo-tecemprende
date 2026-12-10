@@ -84,3 +84,7 @@
   .js .gallery .m-item { opacity: 1; filter: none; transform: none; }
   .gallery p::after { content: " Deslizá para ver más."; font-weight: 600; color: var(--orange-d); }
 }
+/* Botón para compartir el catálogo: solo con JavaScript */
+.site-footer .compartir { display: none; }
+.js .site-footer .compartir { display: inline-flex; margin-top: 10px; border-color: var(--cream-3); background: transparent; color: var(--cream); }
+.js .site-footer .compartir:hover { background: rgba(250, 245, 236, .12); }
