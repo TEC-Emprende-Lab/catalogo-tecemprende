@@ -99,9 +99,6 @@
 #contacto-rapido .qc-item .icon { width: 26px; height: 26px; color: var(--orange-d); flex: none; }
 #contacto-rapido .qc-item strong { display: block; font-size: 17px; }
 #contacto-rapido .qc-item span { font-size: 15px; color: var(--gray); }
-#contacto-rapido .qc-item.wa { background: var(--orange-d); border-color: var(--orange-d); color: var(--white); }
-#contacto-rapido .qc-item.wa .icon, #contacto-rapido .qc-item.wa span { color: var(--white); }
-#contacto-rapido .qc-item.wa:hover { background: var(--orange-d); }
 @media (max-width: 599px) { #contacto-rapido { max-width: none; } }
 .dlg-body .incluye:empty { display: none; }
 @media (max-width: 599px) {
@@ -148,8 +145,9 @@
 .flotante .arriba { transform: rotate(90deg); }
 .flotante-sep { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
 .site-footer { padding-bottom: 96px; }
+/* En celular, también acostado, no tapa los botones de la portada ni la tarjeta de WhatsApp */
+@media (max-width: 599px), (max-height: 500px) { .flotante.espera:not([open]), .flotante.unido:not([open]) { visibility: hidden; } }
 @media (max-width: 599px) {
-  .flotante.espera:not([open]), .flotante.unido:not([open]) { visibility: hidden; }
   .flotante summary { padding: 0; width: 56px; }
   .flotante-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }

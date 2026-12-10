@@ -1,6 +1,15 @@
 /* Encabezado fijo, portada y barra de filtros */
 
 /* Franja superior de contacto (se desplaza con la página; el encabezado de abajo queda fijo) */
+.topbar { background: var(--black); color: var(--cream); font-size: 13px; line-height: 1.4; }
+.topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+.topbar-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; margin: 0; padding: 0; list-style: none; }
+.topbar-list li { display: flex; align-items: center; gap: 8px; }
+.topbar .icon { width: 16px; height: 16px; color: var(--orange); }
+.topbar a { display: inline-block; min-height: 24px; padding: 3px 0; color: var(--cream); text-decoration: none; font-weight: 500; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.topbar a:focus-visible { outline-color: var(--cream); }
+.topbar-inst { margin: 0; font-weight: 500; white-space: nowrap; }
 
 /* Encabezado fijo: logo, menú, redes y botón destacado */
 .site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: rgba(250, 245, 236, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }

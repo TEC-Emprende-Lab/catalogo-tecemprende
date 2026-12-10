@@ -450,26 +450,18 @@
 
   /* Contacto rápido */
   var qc = document.getElementById('contacto-rapido');
-  var qcWa = document.getElementById('qc-wa');
-  var waBase = qcWa.getAttribute('href').split('?')[0]; /* el número viene de content/sitio.json */
   function openQuick(subject, mailHref) {
-    var msg = 'Hola, quisiera información sobre: ' + subject;
     document.getElementById('qc-sub').textContent = 'Consulta sobre: ' + subject;
-    qcWa.setAttribute('href', waBase + '?text=' + encodeURIComponent(msg));
     document.getElementById('qc-mail').setAttribute('href', mailHref);
     if (!qc.open) qc.showModal();
   }
   document.getElementById('qc-cerrar').addEventListener('click', function () { qc.close(); });
   qc.addEventListener('click', function (e) { if (e.target === qc) qc.close(); });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a.cta, #dlg-cta');
-    if (!a) return;
-    var href = a.getAttribute('href') || '';
-    if (href.indexOf('mailto:') !== 0) return;
-    e.preventDefault(); e.stopPropagation();
-    var card = a.id === 'dlg-cta' ? current : a.closest('.card');
-    openQuick(card ? card.getAttribute('data-subject') : 'TEC Emprende Lab', href);
-  }, true);
+  /* «Consultar» abre WhatsApp directo; desde el detalle se puede elegir correo o teléfono */
+  document.getElementById('dlg-otras').addEventListener('click', function () {
+    var cta = current && current.querySelector('.cta');
+    if (cta) openQuick(current.getAttribute('data-subject'), cta.getAttribute('data-correo'));
+  });
 
   var sx = 0, sy = 0;
   dlg.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
