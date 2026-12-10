@@ -4,13 +4,13 @@
 :root { --ease: cubic-bezier(.22, .61, .36, 1); --dur-entrada: .5s; --dur-mouse: .25s; }
 
 /* ---------- Entrada del sitio: el logo con una onda suave ---------- */
-.entrada { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden; background: var(--cream); animation: entrada-salir .5s var(--ease) 2.2s forwards; }
-.entrada-logo { position: relative; z-index: 1; width: min(62vw, 420px); height: auto; animation: entrada-logo .9s var(--ease) .1s both; }
+.entrada { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden; background: var(--cream); animation: entrada-salir .35s var(--ease) .85s forwards; }
+.entrada-logo { position: relative; z-index: 1; width: min(62vw, 420px); height: auto; animation: entrada-logo .45s var(--ease) .05s both; }
 .entrada-onda { position: absolute; left: 50%; top: 50%; width: min(90vw, 620px); aspect-ratio: 1; border-radius: 50%; opacity: 0;
   background: radial-gradient(circle, rgba(213, 75, 27, 0) 52%, rgba(213, 75, 27, .16) 64%, rgba(213, 75, 27, 0) 71%);
-  animation: entrada-onda 1.9s var(--ease) .35s both; }
-.entrada-onda:nth-of-type(2) { animation-delay: .6s; }
-.entrada-onda:nth-of-type(3) { animation-delay: .85s; }
+  animation: entrada-onda 1s var(--ease) .15s both; }
+.entrada-onda:nth-of-type(2) { animation-delay: .27s; }
+.entrada-onda:nth-of-type(3) { animation-delay: .39s; }
 @keyframes entrada-logo { from { opacity: 0; transform: translateY(10px) scale(.965); } to { opacity: 1; transform: none; } }
 @keyframes entrada-onda {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(.15); }
@@ -19,10 +19,10 @@
 }
 @keyframes entrada-salir { to { opacity: 0; visibility: hidden; } }
 /* La portada entra cuando el logo se retira */
-.hero .eyebrow { animation: rise var(--dur-entrada) var(--ease) 2.3s backwards; }
-.hero h1 { animation: rise var(--dur-entrada) var(--ease) 2.38s backwards; }
-.hero .lead { animation: rise var(--dur-entrada) var(--ease) 2.46s backwards; }
-.hero-actions { animation: rise var(--dur-entrada) var(--ease) 2.54s backwards; }
+.hero .eyebrow { animation: rise var(--dur-entrada) var(--ease) .9s backwards; }
+.hero h1 { animation: rise var(--dur-entrada) var(--ease) .96s backwards; }
+.hero .lead { animation: rise var(--dur-entrada) var(--ease) 1.02s backwards; }
+.hero-actions { animation: rise var(--dur-entrada) var(--ease) 1.08s backwards; }
 .sin-entrada .entrada { display: none; }
 .sin-entrada .hero .eyebrow, .sin-entrada .hero h1, .sin-entrada .hero .lead, .sin-entrada .hero-actions { animation-delay: 0s; }
 
