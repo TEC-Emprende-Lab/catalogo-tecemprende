@@ -75,3 +75,12 @@
   .search kbd { display: none; }
 }
 
+/* En celular la galería se desliza de lado, en dos filas, para no alargar la página */
+@media screen and (max-width: 599px) {
+  .mosaico { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 72%; gap: 10px; margin: 0 -16px; padding: 6px 16px 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .mosaico::-webkit-scrollbar { display: none; }
+  .mosaico .m-item { min-width: 0; margin: 0; scroll-snap-align: start; }
+  .mosaico .m-foto img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .js .gallery .m-item { opacity: 1; filter: none; transform: none; }
+  .gallery p::after { content: " Deslizá para ver más."; font-weight: 600; color: var(--orange-d); }
+}
