@@ -40,6 +40,6 @@ body:has(.guirnalda) { --gorro: url("data:image/svg+xml,%3Csvg xmlns='http://www
 body:has(.guirnalda) .brand { position: relative; }
 body:has(.guirnalda) .brand::after { content: ""; position: absolute; left: -5%; top: -10%; width: 17%; aspect-ratio: 30 / 26; background: var(--gorro) center / contain no-repeat; transform: rotate(-8deg); pointer-events: none; }
 body:has(.guirnalda) .entrada::after { --w: min(62vw, 420px); content: ""; position: absolute; z-index: 2; width: calc(var(--w) * .17); aspect-ratio: 30 / 26;
-  left: calc(50% - var(--w) * .55); top: calc(50% - var(--w) * .138); background: var(--gorro) center / contain no-repeat; rotate: -8deg; animation: entrada-logo .9s var(--ease) .1s both; }
+  left: calc(50% - var(--w) * .55); top: calc(50% - var(--w) * .138); background: var(--gorro) center / contain no-repeat; rotate: -8deg; animation: entrada-logo .45s var(--ease) .05s both; }
 
 @media (max-width: 599px) { .pausa-adornos { right: 84px; } }
