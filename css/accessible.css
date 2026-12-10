@@ -3,6 +3,9 @@
 /* Versión sencilla y accesible: texto grande, contraste alto y una sola cuadrícula uniforme */
 :root { --gray: #564F40; }
 :focus-visible { outline: 3px solid var(--orange-d); outline-offset: 3px; }
+/* Sobre fondos oscuros el borde va claro; en los botones flotantes, doble, porque pasan sobre cualquier fondo */
+.hero :focus-visible, .site-footer :focus-visible { outline-color: var(--cream); }
+.wa-flotante:focus-visible, .flotante summary:focus-visible { outline-color: var(--black); box-shadow: 0 0 0 9px var(--cream); }
 body { font-size: 17px; line-height: 1.7; }
 .btn { min-height: 48px; font-size: 17px; padding: 10px 20px; }
 .top-nav a { font-size: 17px; }
