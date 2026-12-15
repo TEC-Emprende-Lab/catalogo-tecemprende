@@ -56,6 +56,7 @@ export function validar({ sitio, secciones, servicios }) {
     falta(areas.has(s.area), `${n}: la sección "${s.area}" no existe.`);
     falta(cssUrl(s.imagen), `${n}: falta la foto o la ruta no es válida.`);
     if (s.calendly) falta(/^https:\/\//.test(s.calendly), `${n}: el enlace de agenda debe empezar con https://.`);
+    if (s.matricula) falta(/^https:\/\//.test(s.matricula), `${n}: el enlace de matrícula debe empezar con https://.`);
   }
   return errores;
 }
@@ -104,7 +105,7 @@ ${s.beca_titulo || s.beca_texto ? `              <p class="beca"><strong>${esc(s
 ${espacio}${detalleHtml(s.detalle)}
               </div>
               <div class="card-actions">
-                ${accion}
+${s.matricula ? `                <a target="_blank" rel="noopener" class="btn mat" href="${esc(s.matricula)}" aria-label="Matricular en la tienda de FUNDATEC: ${esc(s.titulo)}">Matricular</a>\n` : ''}                ${accion}
                 <a target="_blank" rel="noopener" class="btn cta" href="${esc(wa + '?text=' + encodeURIComponent('Hola, quisiera información sobre: ' + s.nombre_completo))}" data-correo="mailto:${esc(correo)}?subject=${asunto}" aria-label="Consultar por WhatsApp: ${esc(s.titulo)}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Consultar</a>${s.calendly ? `
                 <button type="button" class="como" aria-haspopup="dialog" aria-label="Cómo funciona: ${esc(s.titulo)}">Cómo funciona</button>` : ''}
               </div>

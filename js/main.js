@@ -395,7 +395,10 @@
     dcta.setAttribute('href', cta.getAttribute('href'));
     var hasCal = !!card.querySelector('.cal');
     dcal.hidden = !hasCal;
-    dcta.classList.toggle('btn-primary', !hasCal);
+    var mat = card.querySelector('.mat'), dmat = document.getElementById('dlg-mat');
+    dmat.hidden = !mat;
+    if (mat) dmat.setAttribute('href', mat.getAttribute('href'));
+    dcta.classList.toggle('btn-primary', !hasCal && !mat);
     var vis = visibleCards(), i = vis.indexOf(card);
     document.getElementById('dlg-prev').disabled = i <= 0;
     document.getElementById('dlg-next').disabled = i === -1 || i >= vis.length - 1;

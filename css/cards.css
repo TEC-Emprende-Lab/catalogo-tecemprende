@@ -73,3 +73,11 @@
   }
 }
 @keyframes carta { 0%, 100% { transform: scale(.94); } 50% { transform: none; } }
+/* Cursos con matrícula: «Matricular» es la acción principal; «Ver detalles» pasa a secundaria */
+.card-actions .mat { background: var(--orange-d); border-color: var(--orange-d); color: #fff; }
+.card-actions .mat:hover { background: var(--black); border-color: var(--black); }
+.band .svc:not(.svc-tec) .card-actions:has(.mat) .more { background: transparent; border-color: var(--border); color: var(--black); }
+.band .svc:not(.svc-tec) .card-actions:has(.mat) .more:hover { background: var(--cream-2); border-color: var(--orange-d); }
+.js .card-actions .mat { order: 0; }
+/* Aviso «Matrícula abierta» sobre el título de los cursos */
+.svc-cursos .ribbon { display: block; width: fit-content; margin: 0 0 12px; padding: 4px 14px; border-radius: var(--radius-pill); background: var(--sand); color: var(--maroon-d); font-size: 15px; font-weight: 600; }
