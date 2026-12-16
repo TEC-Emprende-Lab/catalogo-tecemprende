@@ -97,7 +97,7 @@ El secreto nunca va en el repositorio.
 
 ## Incrustar en Google Sites
 
-Insertar > **Insertar enlace** (o Incorporar > pestaña URL) y pega la dirección de Vercel. Los enlaces de correo y teléfono ya salen del marco (`target="_top"`).
+Insertar > **Insertar enlace** (o Incorporar > pestaña URL) y pegá la dirección de Vercel. Los enlaces de correo y teléfono ya salen del marco (`target="_top"`).
 
 ## Versión de un solo archivo
 

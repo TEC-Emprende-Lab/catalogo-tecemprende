@@ -32,6 +32,8 @@ dialog .dlg-img { background-position: var(--pos, center); }
 .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
 .more { display: none; }
 .js .more { display: inline-flex; }
+/* Sin JavaScript «Agendar reunión» sigue visible: es un enlace, no necesita la ventana */
+.more.cal { display: inline-flex; }
 
 .empty { display: none; margin: 8px 0 0; padding: 36px 20px; text-align: center; background: var(--white); border: 1px dashed var(--border); border-radius: var(--radius-lg); }
 .empty.show { display: block; }
@@ -106,3 +108,13 @@ dialog::backdrop { background: rgba(26, 22, 18, .6); }
 @media screen and (scripting: enabled) {
   .card:not(.ver) .thumb, .contact-media:not(.ver) { background-image: none; }
 }
+/* La acción principal y Anterior/Siguiente quedan fijas al pie de la ventana */
+.dlg-pie { position: sticky; bottom: 0; z-index: 1; background: var(--cream-2); border-top: 1px solid var(--border); }
+.dlg-principal { display: flex; gap: 8px; padding: 12px 28px 0; }
+.dlg-principal .btn { flex: 1; justify-content: center; min-height: 48px; }
+.dlg-principal .btn[hidden] { display: none; }
+.dlg-principal .btn:not(.btn-primary) { background: var(--cream); }
+.dlg-pie .dlg-nav { border-top: 0; }
+dialog { scroll-padding-bottom: 150px; }
+@media (max-width: 767px) { .dlg-principal { padding-left: 18px; padding-right: 18px; } .dlg-pie .dlg-nav { position: static; } }
+@media (max-height: 500px) { .dlg-pie { position: static; } }

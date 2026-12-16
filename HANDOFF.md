@@ -1,6 +1,6 @@
 # Handoff: catálogo y volantes de TEC Emprende Lab
 
-Actualizado el 10 de diciembre de 2026.
+Actualizado el 16 de diciembre de 2026.
 
 > El repositorio es público: no anotés acá claves, tokens ni datos personales.
 
@@ -13,8 +13,8 @@ Actualizado el 10 de diciembre de 2026.
 
 ### Catálogo web
 
-- Publicado en https://catalogo-tecemprende.vercel.app, versión de archivos `?v=48`.
-- Incluye lo último: tarjetas que se deslizan de lado en celular.
+- Publicado en https://catalogo-tecemprende.vercel.app, versión de archivos `?v=67`.
+- Incluye lo último: botón Matricular y «Matrícula abierta» en los cursos (campos `matricula` y `cinta`), botón Compartir, galería deslizable en celular, WhatsApp en la página 404 y acciones fijas al pie del detalle.
 - Rama de trabajo `voseo`. El sitio en `main` está al día.
 - Tema navideño activo (`"navidad": true` en `content/sitio.json`).
 - El administrador `/admin` **no permite iniciar sesión**: faltan las variables de entorno en Vercel.
