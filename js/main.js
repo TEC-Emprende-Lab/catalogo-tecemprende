@@ -195,7 +195,10 @@
       (c.querySelector('.incluye') || {}).textContent,
       c.querySelector('.facts').textContent,
       c.querySelector('.detail').textContent,
-      c.getAttribute('data-area-label')
+      c.getAttribute('data-area-label'),
+      (c.querySelector('.ribbon') || {}).textContent,
+      (c.querySelector('.mat') || {}).textContent,
+      c.getAttribute('data-palabras')
     ].join(' '));
   });
 
@@ -395,6 +398,7 @@
     dcta.setAttribute('href', cta.getAttribute('href'));
     var hasCal = !!card.querySelector('.cal');
     dcal.hidden = !hasCal;
+    if (hasCal) dcal.setAttribute('href', card.querySelector('.cal').getAttribute('href'));
     var mat = card.querySelector('.mat'), dmat = document.getElementById('dlg-mat');
     dmat.hidden = !mat;
     if (mat) dmat.setAttribute('href', mat.getAttribute('href'));
